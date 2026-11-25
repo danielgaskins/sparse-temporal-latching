@@ -1,0 +1,26 @@
+# Secrets & local env
+.env
+.env.*
+!.env.example
+
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Heavy ML & Video artifacts (stored in 30 TB Google Drive via gdrive-cli / rclone)
+.cache/
+checkpoints/
+activations/
+rollouts/
+*.pt
+*.safetensors
+*.npz
+*.mp4
+*.tar.gz
+!figures/**/*.png
+!results/**/*.json
