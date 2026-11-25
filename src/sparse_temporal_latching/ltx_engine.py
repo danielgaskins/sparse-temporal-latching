@@ -172,7 +172,7 @@ class LTXMechanisticEngine:
         recorded_masks: dict[float, torch.Tensor] = {}
         tweedie_frames_by_sigma: dict[float, list[Image.Image]] = {}
 
-        step_Holder = {"sigma": 1.0}
+        step_Holder: dict[str, Any] = {"sigma": 1.0, "prev_latents": None}
         blocks = self.pipe.transformer.transformer_blocks
         extra_handles: list[Any] = []
 
@@ -213,14 +213,23 @@ class LTXMechanisticEngine:
                 breaker_state.current_sigma = next_sigma
 
             latents = callback_kwargs.get("latents")
-            # Optional Tweedie / Euler clean preview decoding at requested sigmas (Critique 3!)
+            prev_z = step_Holder.get("prev_latents")
+            # Exact single-step Tweedie / Euler clean preview `z_hat_0 = z_before - sigma_cur * (z_after - z_before) / (sigma_next - sigma_cur)`!
             if latents is not None and capture_tweedie_sigmas:
                 nearest_tw = min(capture_tweedie_sigmas, key=lambda s: abs(s - cur_sigma))
-                if abs(nearest_tw - cur_sigma) <= 0.05 and nearest_tw not in tweedie_frames_by_sigma:
+                if abs(nearest_tw - cur_sigma) <= 0.05 and nearest_tw not in tweedie_frames_by_sigma and prev_z is not None:
                     try:
-                        tweedie_frames_by_sigma[nearest_tw] = self._decode_latents_preview(latents)
+                        ds = next_sigma - cur_sigma
+                        if abs(ds) > 1e-5:
+                            v_guided = (latents.to(torch.float32) - prev_z.to(torch.float32)) / ds
+                            z_hat_0 = (prev_z.to(torch.float32) - cur_sigma * v_guided).to(latents.dtype)
+                        else:
+                            z_hat_0 = latents
+                        tweedie_frames_by_sigma[nearest_tw] = self._decode_latents_preview(z_hat_0)
                     except Exception:
                         pass
+            if latents is not None and capture_tweedie_sigmas:
+                step_Holder["prev_latents"] = latents.detach().clone()
 
             # Optional Spatio-Temporal Skip Guidance (STG) perturbation on mid-layer self-attention!
             if latents is not None and stg_scale > 0.0 and 0.18 <= cur_sigma <= 0.92:
