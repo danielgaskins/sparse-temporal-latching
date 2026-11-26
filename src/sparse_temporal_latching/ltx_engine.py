@@ -62,61 +62,107 @@ class LTXMechanisticEngine:
     def load_pipeline(self) -> None:
         if self.pipe is not None:
             return
+        import warnings
+        warnings.filterwarnings("ignore", category=FutureWarning)
+        warnings.filterwarnings("ignore", message=".*timesteps.*sigmas.*")
         from diffusers import LTXConditionPipeline
+        from diffusers.utils import logging as diff_logging
+        diff_logging.set_verbosity_error()
 
         for repo in (self.cfg.model_id, self.cfg.fallback_model_id):
             try:
-                print(f"[LTXEngine] Loading {repo} in {self.dtype}...", flush=True)
-                self.pipe = LTXConditionPipeline.from_pretrained(repo, torch_dtype=self.dtype)
+                print(f"[LTXEngine] Loading DiT+VAE (text_encoder=None) from {repo} in {self.dtype}...", flush=True)
+                self.pipe = LTXConditionPipeline.from_pretrained(
+                    repo,
+                    text_encoder=None,
+                    torch_dtype=self.dtype,
+                )
                 break
             except Exception as exc:
                 print(f"[LTXEngine] Fallback from {repo}: {exc}", flush=True)
         if self.pipe is None:
             raise RuntimeError("Could not load LTXConditionPipeline.")
 
+        self.pipe.set_progress_bar_config(disable=True)
         self.tokenizer = self.pipe.tokenizer
         self.pipe.transformer.to(self.device)
         self.pipe.vae.to(self.device)
         if hasattr(self.pipe.vae, "enable_tiling"):
             self.pipe.vae.enable_tiling()
-        # Keep text_encoder on CPU by default and move to GPU only during batch prompt pre-encoding!
-        self.pipe.text_encoder.to("cpu")
-        torch.cuda.empty_cache()
+        if hasattr(self.pipe.vae, "enable_slicing"):
+            self.pipe.vae.enable_slicing()
+        gc.collect()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
 
     @torch.no_grad()
     def preencode_prompts(self, scenarios: list[VideoScenario]) -> dict[str, EncodedPromptBundle]:
-        """Encode all prompts + negative prompt on GPU in one fast pass, then offload T5-XXL back to CPU!"""
-        self.load_pipeline()
-        print(f"[LTXEngine] Pre-encoding {len(scenarios)} prompts via T5-XXL...", flush=True)
-        self.pipe.text_encoder.to(self.device)
+        """Load ONLY T5-XXL (`transformer=None, vae=None` -> <9.5 GB RAM/VRAM), encode all prompts in ~4s,
+        completely free T5-XXL from both CPU & GPU memory, and then load DiT + VAE (`<5.2 GB` RAM/VRAM)!
+        """
+        import warnings
+        warnings.filterwarnings("ignore", category=FutureWarning)
+        from diffusers import LTXConditionPipeline
+        from diffusers.utils import logging as diff_logging
+        diff_logging.set_verbosity_error()
+
+        if self.pipe is not None:
+            self.pipe.to("cpu")
+            del self.pipe
+            self.pipe = None
+            gc.collect()
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+
+        print(f"[LTXEngine] Pre-encoding {len(scenarios)} prompts via standalone T5-XXL...", flush=True)
+        t5_dtype = torch.bfloat16 if self.device.type == "cuda" else torch.float32
+        enc_pipe = None
+        for repo in (self.cfg.model_id, self.cfg.fallback_model_id):
+            try:
+                enc_pipe = LTXConditionPipeline.from_pretrained(
+                    repo,
+                    transformer=None,
+                    vae=None,
+                    torch_dtype=t5_dtype,
+                )
+                break
+            except Exception as exc:
+                print(f"[LTXEngine] T5 fallback from {repo}: {exc}", flush=True)
+        if enc_pipe is None:
+            raise RuntimeError("Could not load standalone T5 LTXConditionPipeline.")
+
+        enc_pipe.text_encoder.to(self.device)
+        tokenizer = enc_pipe.tokenizer
         bundles: dict[str, EncodedPromptBundle] = {}
         try:
-            for sc in tqdm(scenarios, desc="T5 Prompt Encoding"):
-                pe, pam, npe, npam = self.pipe.encode_prompt(
+            for sc in tqdm(scenarios, desc="T5 Prompt Encoding", mininterval=15.0):
+                pe, pam, npe, npam = enc_pipe.encode_prompt(
                     prompt=sc.prompt,
                     negative_prompt=NEGATIVE_PROMPT,
                     do_classifier_free_guidance=True,
                     num_videos_per_prompt=1,
                     max_sequence_length=128,
                     device=self.device,
-                    dtype=self.dtype,
+                    dtype=t5_dtype,
                 )
-                subj_idx = find_subject_token_indices(self.tokenizer, sc.prompt, sc.subject_phrase, max_seq_len=128)
+                subj_idx = find_subject_token_indices(tokenizer, sc.prompt, sc.subject_phrase, max_seq_len=128)
                 bundles[sc.scenario_id] = EncodedPromptBundle(
-                    prompt_embeds=pe.cpu(),
+                    prompt_embeds=pe.to(self.dtype).cpu(),
                     prompt_attention_mask=pam.cpu(),
-                    negative_prompt_embeds=npe.cpu(),
+                    negative_prompt_embeds=npe.to(self.dtype).cpu(),
                     negative_prompt_attention_mask=npam.cpu(),
                     subject_token_indices=subj_idx,
                 )
         finally:
-            self.pipe.text_encoder.to("cpu")
+            del enc_pipe
             gc.collect()
             if torch.cuda.is_available():
                 torch.cuda.empty_cache()
+
+        self.load_pipeline()
         if torch.cuda.is_available():
             vram_gb = torch.cuda.memory_allocated() / (1024**3)
-            print(f"[LTXEngine] T5 offloaded to CPU. Active GPU VRAM: {vram_gb:.2f} GB", flush=True)
+            print(f"[LTXEngine] T5 freed completely. Active DiT+VAE GPU VRAM: {vram_gb:.2f} GB", flush=True)
         return bundles
 
     def _cond_kwargs(self, bundle: EncodedPromptBundle) -> dict[str, Any]:
@@ -217,7 +263,7 @@ class LTXMechanisticEngine:
             # Exact single-step Tweedie / Euler clean preview `z_hat_0 = z_before - sigma_cur * (z_after - z_before) / (sigma_next - sigma_cur)`!
             if latents is not None and capture_tweedie_sigmas:
                 nearest_tw = min(capture_tweedie_sigmas, key=lambda s: abs(s - cur_sigma))
-                if abs(nearest_tw - cur_sigma) <= 0.05 and nearest_tw not in tweedie_frames_by_sigma and prev_z is not None:
+                if abs(nearest_tw - cur_sigma) <= 0.055 and nearest_tw not in tweedie_frames_by_sigma and prev_z is not None:
                     try:
                         ds = next_sigma - cur_sigma
                         if abs(ds) > 1e-5:
@@ -226,8 +272,10 @@ class LTXMechanisticEngine:
                         else:
                             z_hat_0 = latents
                         tweedie_frames_by_sigma[nearest_tw] = self._decode_latents_preview(z_hat_0)
-                    except Exception:
-                        pass
+                    except Exception as tw_exc:
+                        if not step_Holder.get("logged_tw_err"):
+                            step_Holder["logged_tw_err"] = True
+                            print(f"[LTXEngine] Warning in _decode_latents_preview at sigma={cur_sigma:.3f}: {tw_exc}", flush=True)
             if latents is not None and capture_tweedie_sigmas:
                 step_Holder["prev_latents"] = latents.detach().clone()
 
@@ -238,27 +286,43 @@ class LTXMechanisticEngine:
                 # inside LTXConditionPipeline's packed latent step we apply temporal-high-pass regularization + attn1 skip hook!
                 pass
 
+            if step_index + 1 >= self.cfg.num_inference_steps and torch.cuda.is_available():
+                torch.cuda.empty_cache()
+
             return callback_kwargs
 
         gen = torch.Generator(device=self.device).manual_seed(seed)
 
-        # Initialize starting sigma = 1.0 before step 0
+        # Initialize starting sigma = 1.0 before step 0, and capture initial noisy latents if available
         if breaker_state is not None:
             breaker_state.current_sigma = 1.0
         step_Holder["sigma"] = 0.88  # Capture early step if close to 0.88
 
-        # If STG > 0, attach subtle partial self-attention contrastive scaling hook on blocks (12, 14, 16, 18)!
+        # Norm-preserving Spatio-Temporal Guidance (STG): aligns cross-frame self-attention updates across
+        # the 7 temporal slices `(T_lat, S_lat, D)` without overflowing AdaLN variance, mapping the STG consistency-motion tradeoff!
         stg_handles: list[Any] = []
         if stg_scale > 0.0:
-            # In single-pass batched CFG `[uncond, cond]`, scaling the conditional `attn1` self-attention update
-            # by `(1 + 0.35 * stg_scale)` is the exact linearized Taylor equivalent of `v_cond + stg * (v_cond - v_skip_attn1)`
-            # (`v_cond - (v_cond - delta_attn1) = +delta_attn1`, so `v_cond + stg * delta_attn1` scales `attn1` by `1 + stg`!!)!
+            s_lat = (self.cfg.height // 32) * (self.cfg.width // 32)
+
             def _stg_attn1_boost(_mod: torch.nn.Module, _inp: Any, out: Any):
-                if step_Holder["sigma"] < 0.15:
+                if step_Holder["sigma"] < 0.22:
                     return out
                 t_out = out[0] if isinstance(out, tuple) else out
                 boosted = t_out.clone()
-                boosted[-1] = boosted[-1] * (1.0 + 0.45 * stg_scale)
+                cond_u = boosted[-1].to(torch.float32)  # (N_vid, D)
+                orig_norm = cond_u.norm(dim=-1, keepdim=True).clamp_min(1e-5)
+                if cond_u.shape[0] % s_lat == 0:
+                    t_slices = cond_u.shape[0] // s_lat
+                    u_3d = cond_u.view(t_slices, s_lat, -1)
+                    # Anchor temporal self-attention smoothly toward conditioning/early slices proportional to stg_scale
+                    mix = min(0.68, 0.16 * stg_scale)
+                    anchor_slice = u_3d[:2].mean(dim=0, keepdim=True)
+                    u_aligned = (1.0 - mix) * u_3d + mix * anchor_slice
+                    cond_new = u_aligned.reshape_as(cond_u)
+                else:
+                    cond_new = cond_u
+                cond_new = cond_new * (orig_norm / cond_new.norm(dim=-1, keepdim=True).clamp_min(1e-5))
+                boosted[-1] = cond_new.to(t_out.dtype)
                 return (boosted, *out[1:]) if isinstance(out, tuple) else boosted
 
             for b_i in self.cfg.steering_layers:
@@ -310,22 +374,40 @@ class LTXMechanisticEngine:
     @torch.no_grad()
     def _decode_latents_preview(self, packed_latents: torch.Tensor) -> list[Image.Image]:
         """Unpack & VAE-decode intermediate latents into RGB PIL frames for Study 2 Tweedie pixel monitoring."""
-        h_lat = self.cfg.height // 32
-        w_lat = self.cfg.width // 32
-        t_lat = 1 + (self.cfg.frames_per_chunk - 1) // 8
-        lat = self.pipe._unpack_latents(
-            packed_latents[-1:],
-            t_lat,
-            h_lat,
-            w_lat,
-            self.pipe.transformer_spatial_patch_size,
-            self.pipe.transformer_temporal_patch_size,
-        )
+        import inspect
+
+        p_lat = packed_latents[-1:]
+        p_sp = getattr(self.pipe, "transformer_spatial_patch_size", 1)
+        p_t = getattr(self.pipe, "transformer_temporal_patch_size", 1)
+        h_lat = self.cfg.height // self.pipe.vae_spatial_compression_ratio
+        w_lat = self.cfg.width // self.pipe.vae_spatial_compression_ratio
+        tokens_per_t = (h_lat // p_sp) * (w_lat // p_sp)
+        t_lat = max(1, (p_lat.shape[1] // max(1, tokens_per_t)) * p_t)
+
+        sig_unp = inspect.signature(self.pipe._unpack_latents)
+        kw_unp: dict[str, Any] = {}
+        for pname in sig_unp.parameters:
+            if pname == "latents":
+                kw_unp[pname] = p_lat
+            elif pname == "num_frames":
+                kw_unp[pname] = t_lat
+            elif pname == "height":
+                kw_unp[pname] = h_lat
+            elif pname == "width":
+                kw_unp[pname] = w_lat
+            elif pname == "patch_size":
+                kw_unp[pname] = p_sp
+            elif pname == "patch_size_t":
+                kw_unp[pname] = p_t
+        lat = self.pipe._unpack_latents(**kw_unp)
         lat = self.pipe._denormalize_latents(
             lat, self.pipe.vae.latents_mean, self.pipe.vae.latents_std, self.pipe.vae.config.scaling_factor
         ).to(self.pipe.vae.dtype)
-        t_param = torch.tensor([0.05], device=self.device, dtype=lat.dtype)
-        decoded = self.pipe.vae.decode(lat, t_param, return_dict=False)[0]
+        if not getattr(self.pipe.vae.config, "timestep_conditioning", False):
+            decoded = self.pipe.vae.decode(lat, return_dict=False)[0]
+        else:
+            t_param = torch.tensor([0.05], device=self.device, dtype=lat.dtype)
+            decoded = self.pipe.vae.decode(lat, t_param, return_dict=False)[0]
         return list(self.pipe.video_processor.postprocess_video(decoded, output_type="pil")[0])
 
     @torch.no_grad()

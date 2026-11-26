@@ -1,0 +1,123 @@
+{
+  "tau_sae": 0.29928,
+  "tau_dense": 0.74199,
+  "n_val_controls": 4,
+  "n_test_controls": 4,
+  "n_drift_trajectories": 16,
+  "pareto_summary": {
+    "unsteered": {
+      "chunk3_dinov2_sim": 0.7819,
+      "chunk3_clip_sim": 0.3197,
+      "chunk3_temporal_stability": 0.963,
+      "chunk3_motion_degree": 0.6501,
+      "gate_trigger_drift_pct": 0.0,
+      "gate_false_trigger_benign_pct": 0.0,
+      "benign_control_motion": 0.0718
+    },
+    "stg_medium": {
+      "chunk3_dinov2_sim": 0.8032,
+      "chunk3_clip_sim": 0.3216,
+      "chunk3_temporal_stability": 0.975,
+      "chunk3_motion_degree": 0.4655,
+      "gate_trigger_drift_pct": 0.0,
+      "gate_false_trigger_benign_pct": 100.0,
+      "benign_control_motion": null
+    },
+    "stg_high": {
+      "chunk3_dinov2_sim": 0.7595,
+      "chunk3_clip_sim": 0.3158,
+      "chunk3_temporal_stability": 0.9884,
+      "chunk3_motion_degree": 0.2962,
+      "gate_trigger_drift_pct": 0.0,
+      "gate_false_trigger_benign_pct": 100.0,
+      "benign_control_motion": null
+    },
+    "always_dense": {
+      "chunk3_dinov2_sim": 0.6745,
+      "chunk3_clip_sim": 0.3285,
+      "chunk3_temporal_stability": 0.9206,
+      "chunk3_motion_degree": 0.9313,
+      "gate_trigger_drift_pct": 100.0,
+      "gate_false_trigger_benign_pct": 100.0,
+      "benign_control_motion": 0.132
+    },
+    "closed_dense": {
+      "chunk3_dinov2_sim": 0.7819,
+      "chunk3_clip_sim": 0.3197,
+      "chunk3_temporal_stability": 0.963,
+      "chunk3_motion_degree": 0.6501,
+      "gate_trigger_drift_pct": 0.0,
+      "gate_false_trigger_benign_pct": 0.0,
+      "benign_control_motion": 0.0718
+    },
+    "closed_sae_sharp": {
+      "chunk3_dinov2_sim": 0.7793,
+      "chunk3_clip_sim": 0.3201,
+      "chunk3_temporal_stability": 0.9623,
+      "chunk3_motion_degree": 0.7274,
+      "gate_trigger_drift_pct": 68.8,
+      "gate_false_trigger_benign_pct": 0.0,
+      "benign_control_motion": 0.0718
+    },
+    "closed_sae": {
+      "chunk3_dinov2_sim": 0.7819,
+      "chunk3_clip_sim": 0.3207,
+      "chunk3_temporal_stability": 0.9611,
+      "chunk3_motion_degree": 0.7175,
+      "gate_trigger_drift_pct": 62.5,
+      "gate_false_trigger_benign_pct": 0.0,
+      "benign_control_motion": 0.0718
+    },
+    "closed_sae_smooth_warble": {
+      "chunk3_dinov2_sim": 0.7787,
+      "chunk3_clip_sim": 0.3204,
+      "chunk3_temporal_stability": 0.9614,
+      "chunk3_motion_degree": 0.7218,
+      "gate_trigger_drift_pct": 62.5,
+      "gate_false_trigger_benign_pct": 0.0,
+      "benign_control_motion": 0.0718
+    }
+  },
+  "taxonomy_dinov2_chunk3": {
+    "character_identity": {
+      "unsteered": 0.761,
+      "stg_medium": 0.7967,
+      "stg_high": 0.7888,
+      "always_dense": 0.6648,
+      "closed_dense": 0.761,
+      "closed_sae_sharp": 0.8007,
+      "closed_sae": 0.756,
+      "closed_sae_smooth_warble": 0.7476
+    },
+    "rigid_object_geometry": {
+      "unsteered": 0.7768,
+      "stg_medium": 0.7823,
+      "stg_high": 0.6283,
+      "always_dense": 0.6332,
+      "closed_dense": 0.7768,
+      "closed_sae_sharp": 0.7116,
+      "closed_sae": 0.7708,
+      "closed_sae_smooth_warble": 0.7701
+    },
+    "articulated_fluid_physics": {
+      "unsteered": 0.8251,
+      "stg_medium": 0.8509,
+      "stg_high": 0.8781,
+      "always_dense": 0.7706,
+      "closed_dense": 0.8251,
+      "closed_sae_sharp": 0.8246,
+      "closed_sae": 0.8198,
+      "closed_sae_smooth_warble": 0.8155
+    },
+    "camera_occlusion_reentry": {
+      "unsteered": 0.7646,
+      "stg_medium": 0.783,
+      "stg_high": 0.7429,
+      "always_dense": 0.6295,
+      "closed_dense": 0.7646,
+      "closed_sae_sharp": 0.7803,
+      "closed_sae": 0.781,
+      "closed_sae_smooth_warble": 0.7818
+    }
+  }
+}

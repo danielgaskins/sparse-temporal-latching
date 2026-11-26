@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, spatiotemporal JumpReLU SAE checkpoint, or closed-loop circuit-breaker code, please cite it using the metadata below."
+title: "Sparse Temporal Latching: Preventing Long-Horizon Identity and Physics Drift in Video Diffusion Transformers via Subject-Routed SAE Circuit Breakers"
+type: software
+version: 1.0.0
+date-released: "2026-11-25"
+license: MIT
+url: "https://danielgaskins.com/sparse-temporal-latching.html"
+repository-code: "https://github.com/danielgaskins/sparse-temporal-latching"
+authors:
+  - family-names: Gaskins
+    given-names: Daniel
+    email: hello@danielgaskins.com
+    website: "https://danielgaskins.com/"
+keywords:
+  - video diffusion transformers
+  - mechanistic interpretability
+  - sparse autoencoders
+  - JumpReLU
+  - LTX-Video
+  - temporal consistency
+  - circuit breakers
+  - world models

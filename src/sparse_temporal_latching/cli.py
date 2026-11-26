@@ -8,6 +8,7 @@ import sys
 
 from .config import DEFAULT_CONFIG
 from .pipeline import (
+    refresh_probes_study1_and_study2,
     run_study1_sae_and_depth,
     run_study2_silent_drift,
     run_study3_circuit_breaker,
@@ -25,7 +26,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     s1 = sub.add_parser("run-study1", help="Run Study 1: Spacetime activation caching, 16k JumpReLU SAE training, and 7-layer depth sweep.")
     s1.add_argument("--n-train-clips", type=int, default=DEFAULT_CONFIG.n_sae_train_clips)
-    s1.add_argument("--n-depth-pairs", type=int, default=36)
+    s1.add_argument("--n-depth-pairs", type=int, default=40)
+    s1.add_argument("--recalibrate", action="store_true", help="Warm-polish existing 16k SAE checkpoint & recompute token-level attribution + matched-conditioning depth sweep.")
 
     s2 = sub.add_parser("run-study2", help="Run Study 2: Tweedie clean-preview intra-chunk lead time & inter-chunk Silent Drift.")
     s2.add_argument("--n-trajectories", type=int, default=40)
@@ -33,6 +35,9 @@ def build_parser() -> argparse.ArgumentParser:
     s3 = sub.add_parser("run-study3", help="Run Study 3: Closed-Loop Subject-Routed SAE Circuit Breaker vs. STG & Dense baselines.")
     s3.add_argument("--n-eval-drift", type=int, default=DEFAULT_CONFIG.n_eval_drift_scenarios)
     s3.add_argument("--n-eval-controls", type=int, default=DEFAULT_CONFIG.n_eval_benign_controls)
+
+    rp = sub.add_parser("refresh-probes", help="Evaluate per-clip standardized 7-layer depth sweep & instance-indexed SAE Study 2 probes + latency.")
+    rp.add_argument("--n-trajectories", type=int, default=32)
 
     sub.add_parser("plot-all", help="Render 300-DPI publication figures from results/*.json.")
 
@@ -56,7 +61,12 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.cmd == "run-study1":
-        res = run_study1_sae_and_depth(cfg, n_train_clips=args.n_train_clips, n_depth_probe_pairs=args.n_depth_pairs)
+        res = run_study1_sae_and_depth(
+            cfg,
+            n_train_clips=args.n_train_clips,
+            n_depth_probe_pairs=args.n_depth_pairs,
+            recalibrate=args.recalibrate,
+        )
         print(json.dumps({k: v for k, v in res.items() if k != "sae_attribution"}, indent=2))
         return 0
 
@@ -67,6 +77,11 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "run-study3":
         res = run_study3_circuit_breaker(cfg, n_eval_drift=args.n_eval_drift, n_eval_controls=args.n_eval_controls)
+        print(json.dumps(res, indent=2))
+        return 0
+
+    if args.cmd == "refresh-probes":
+        res = refresh_probes_study1_and_study2(cfg, n_trajectories=args.n_trajectories)
         print(json.dumps(res, indent=2))
         return 0
 

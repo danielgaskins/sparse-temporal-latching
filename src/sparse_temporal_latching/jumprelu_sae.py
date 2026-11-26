@@ -212,25 +212,30 @@ def attribute_identity_vs_drift_latents(
     sigma: float,
     top_k_identity: int = 64,
     top_k_drift: int = 48,
+    already_encoded_pools: tuple[torch.Tensor, torch.Tensor, torch.Tensor] | None = None,
+    token_sample_raw: torch.Tensor | None = None,
 ) -> LatentAttributionResult:
-    """Rank all 16k SAE latents along two orthogonal mechanistic axes:
-    1. **Subject Identity Persistence Score:** High activation & low intra-subject variance across stable
-       `Chunk 0 -> Chunk k` pairs (`cos_persistence * active_rate`).
-    2. **Temporal Drift / Warble Cohen's d:** Latents that spike specifically in high-drift chunks
-       (`drifted_acts`) while remaining silent in Chunk 0 and stable continuations (`stable_acts`).
+    """Rank all 16k SAE latents along two orthogonal mechanistic axes.
+    Crucially, because JumpReLU is nonlinear (`JumpReLU(E[h]) != E[JumpReLU(h)]`), sparse encoding
+    MUST happen on individual 3D spacetime tokens BEFORE pooling across spatial subject masks (`already_encoded_pools`),
+    while `R^2` and `mean_l0` are evaluated on unpooled individual spacetime tokens (`token_sample_raw`).
     """
-    f_c0 = sae.encode(chunk0_acts, sigma)      # (N_clips, D_sae)
-    f_dr = sae.encode(drifted_acts, sigma)     # (N_drift, D_sae)
-    f_st = sae.encode(stable_acts, sigma)      # (N_stable, D_sae)
+    if already_encoded_pools is not None:
+        f_c0, f_dr, f_st = already_encoded_pools
+    else:
+        f_c0 = sae.encode(chunk0_acts, sigma)
+        f_dr = sae.encode(drifted_acts, sigma)
+        f_st = sae.encode(stable_acts, sigma)
 
-    # Explained variance R^2 on standardized Chunk 0 states
+    tok_ref = token_sample_raw if token_sample_raw is not None else chunk0_acts
     b_idx = int(sae.standardizer.nearest_bin_idx(sigma).item())
-    h_std = sae.standardizer.normalize(chunk0_acts, b_idx).to(torch.float32)
-    h_hat = sae.decode_standardized(f_c0)
+    h_std = sae.standardizer.normalize(tok_ref, b_idx).to(torch.float32)
+    f_tok = sae.encode(tok_ref, sigma)
+    h_hat = sae.decode_standardized(f_tok)
     total_var = ((h_std - h_std.mean(dim=0, keepdim=True)) ** 2).sum().clamp_min(1e-8)
     resid_var = ((h_std - h_hat) ** 2).sum()
     r2 = float(1.0 - (resid_var / total_var).item())
-    mean_l0 = float((f_c0 > 0).to(torch.float32).sum(dim=-1).mean().item())
+    mean_l0 = float((f_tok > 0).to(torch.float32).sum(dim=-1).mean().item())
 
     # 1. Identity persistence on matched Chunk 0 vs Stable continuations
     n_pair = min(f_c0.shape[0], f_st.shape[0])

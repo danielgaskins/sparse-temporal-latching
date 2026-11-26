@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import time
 
 
 def resolve_rclone_bin() -> str | None:
@@ -58,14 +59,19 @@ class DriveArtifactStore:
         rel = self.rel_str(p)
         dst = f"{self.remote_uri}/{rel}"
         op = ("moveto" if evict_local else "copyto") if p.is_file() else ("move" if evict_local else "copy")
-        res = subprocess.run(
-            [self.rclone, op, str(p), dst, "--drive-chunk-size", "64M", "--transfers", "8", "-q"],
-            check=False,
-        )
-        return res.returncode == 0
+        for delay in (0, 6, 15, 28, 45):
+            if delay > 0:
+                time.sleep(delay)
+            res = subprocess.run(
+                [self.rclone, op, str(p), dst, "--drive-chunk-size", "128M", "--tpslimit", "3", "--tpslimit-burst", "3", "--transfers", "2", "-q"],
+                check=False,
+            )
+            if res.returncode == 0:
+                return True
+        return False
 
     def pull_if_missing(self, local_path: str | Path) -> bool:
-        """Restore `local_path` from Google Drive if it does not already exist locally."""
+        """Restore `local_path` from Google Drive if it does not already exist locally (with backoff for shared client_id quota)."""
         p = Path(local_path).expanduser().resolve()
         if p.exists():
             return True
@@ -76,8 +82,16 @@ class DriveArtifactStore:
         src = f"{self.remote_uri}/{rel}"
         p.parent.mkdir(parents=True, exist_ok=True)
         op = "copyto" if p.suffix else "copy"
-        res = subprocess.run(
-            [self.rclone, op, src, str(p), "--drive-chunk-size", "64M", "--transfers", "8", "-q"],
-            check=False,
-        )
-        return res.returncode == 0 and p.exists()
+        for idx, delay in enumerate((0, 6, 15, 30, 50)):
+            if delay > 0:
+                time.sleep(delay)
+            res = subprocess.run(
+                [self.rclone, op, src, str(p), "--drive-chunk-size", "128M", "--tpslimit", "3", "--tpslimit-burst", "3", "--transfers", "2", "-q"],
+                check=False,
+            )
+            if res.returncode == 0 and p.exists():
+                return True
+            # If file genuinely doesn't exist on remote yet (not a rate limit), don't burn 90s retrying non-critical optional files
+            if idx == 0 and p.name in ("study3_circuit_breaker.json",):
+                break
+        return p.exists()

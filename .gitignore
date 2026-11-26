@@ -22,5 +22,6 @@ rollouts/
 *.npz
 *.mp4
 *.tar.gz
+!paper/*_arxiv_source.tar.gz
 !figures/**/*.png
 !results/**/*.json

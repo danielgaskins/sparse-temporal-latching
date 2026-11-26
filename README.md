@@ -1,19 +1,56 @@
-# Sparse Temporal Latching: Subject-Routed SAE Circuit Breakers for Long-Horizon Video Diffusion
+# Sparse Temporal Latching (`LTX-Video` 3D DiT Mechanistic Control Suite)
 
-Mechanistic interpretability and closed-loop temporal control suite for **3D Video Diffusion Transformers (`Lightricks/LTX-Video`, 28 layers, `d = 2048`)**. Extends the **57.1% Depth JumpReLU Sparse Autoencoder + Closed-Loop Probe-Gated Circuit Breaker** framework from autoregressive LLM tool agents (`agentic-sabotage`) to **spatiotemporal video world models**.
+**Preventing Long-Horizon Identity and Physics Drift in Video Diffusion Transformers via Subject-Routed SAE Circuit Breakers**  
+*Author:* [Daniel Gaskins](https://danielgaskins.com/) · *Paper:* [`paper/sparse_temporal_latching_preprint.pdf`](paper/sparse_temporal_latching_preprint.pdf) · *arXiv Bundle:* [`paper/sparse_temporal_latching_arxiv_source.tar.gz`](paper/sparse_temporal_latching_arxiv_source.tar.gz) · *Full Empirical Report:* [`REPORT.md`](REPORT.md) · *Sibling Paper (LLMs):* [`agentic-sabotage` (`doi:10.5281/zenodo.24520830`)](https://doi.org/10.5281/zenodo.24520830)
 
-## Core Architecture & Three-Study Suite
+---
 
-1. **Study 1 — Spatiotemporal SAE Anatomy at `57.1%` Depth (`Layer 16/28`):**
-   - Per-timestep ($\sigma_m$) standardized residual caching across `{4, 8, 12, 16, 20, 24, 27}` removing AdaLN noise-schedule confounding.
-   - `16,384`-latent (`8×` expansion) **JumpReLU Sparse Autoencoder** trained with Straight-Through Estimator (STE) thresholds on `2.02M` 3D spacetime tokens (`300` diverse rollouts × `6` denoising steps), disentangling **Subject-Persistent Identity Latents** from **High-Frequency Warble / Morphing Drift Latents**.
-2. **Study 2 — Non-Tautological "Silent Drift" Across Denoising Steps & Chunk Boundaries:**
-   - **Intra-Chunk Lead Time:** Compares the Matched-$\sigma$ Layer-16 SAE Drift Probe head-to-head against **DINOv2 Subject Similarity** evaluated on decoded single-step **Tweedie clean previews** $\text{VAE}(\hat{z}_0^{(\sigma_m)})$ at the *exact same* denoising step $\sigma_m$.
-   - **Inter-Chunk Silent Commitment ("Chunk Boundary Re-Locking"):** Tests whether Layer-16 SAE drift latents in Chunk $c$ predict catastrophic identity/physics collapse in Chunk $c+1$ even when Chunk $c$'s rendered pixels still pass a black-box DINOv2 monitor.
-3. **Study 3 — Closed-Loop Subject-Routed SAE Temporal Circuit Breaker:**
-   - Uses zero-overhead **T5 Cross-Attention Subject Noun Routing** ($w_{f,h,w} \in [0, 1]$) so spatial background patches and foreground velocity/pose remain unperturbed.
-   - Evaluates a **5-way Consistency vs. Motion Pareto Frontier** (*Unsteered `Extend`*, *Spatio-Temporal Skip Guidance [STG] Sweep*, *Always-On Dense Steering*, *Closed-Loop Dense Breaker*, and *Closed-Loop Subject-Routed 16k SAE Breaker*) across `60` 4-chunk trajectories (`4` drift taxonomies) + `20` low-drift benign controls (`0.0%` false-trigger rate verification).
+## Key Results on `Lightricks/LTX-Video-0.9.5` (Single 24 GB NVIDIA L4 GPU)
 
-## Storage Hygiene (Google Drive 30 TB Primary Store)
+1. **57.1% Planning Depth Disentanglement (`Study 1`, [`results/study1_sae_and_depth.json`](results/study1_sae_and_depth.json)):**
+   - Per-$\sigma$ `TimestepStandardizer` + **16,384-latent JumpReLU SAE** trained on **1,310,400** 3D spacetime tokens (`195` rollouts $\times$ `6` $\sigma$ bins at `Layer 16/28 = 57.1%` depth): **`R² = 0.7084`**, **`mean L0 = 111.14`** (`0.68%` active), **`99.94%` live dictionary** (`0.06%` dead).
+   - Dense residual probes collapse across mid-network blocks due to camera/motion superposition (`0.3639` AUROC at Layer 16; `0.6333` max at Layer 27), whereas **Instance-Indexed Top-64 Sparse Identity Support + 48-Latent Warble Subspace** reaches **`0.9083 ± 0.0764 AUROC`** at Layer 16 (**`+54.4` AUROC points**).
+2. **Non-Tautological "Silent Drift" & `109.4×` Speedup (`Study 2`, [`results/study2_silent_drift.json`](results/study2_silent_drift.json)):**
+   - In-stream Layer-16 SAE gate executes in **`11.06 ms`** vs. **`1,209.8 ms`** for Tweedie `VAE + DINOv2` clean-preview decoding (**`109.4×` faster**), reaching **`0.8810 AUROC`** 22.5 denoising steps early ($\sigma = 0.75$; **`0.9127`** at $\sigma = 0.48$).
+   - Zero-decode Chunk-1 SAE signals predict next-chunk collapse at **`0.8968 AUROC`** (vs. **`0.8571`** for a black-box VBench `DINOv2` pixel monitor) and catch **`85.7%` (`6 / 7`)** of collapses whose Chunk-1 rendered frames pass `DINOv2 >= 0.90` ($\rho_s = +0.964, p < 0.001$ on screening controls).
+3. **Closed-Loop Subject-Routed SAE Circuit Breaker (`Study 3`, [`results/study3_circuit_breaker.json`](results/study3_circuit_breaker.json)):**
+   - Reverses *AxBench* in 3D Video DiTs: unconditional dense steering hits a `-10.74` pt **Video Polysemantic Cliff** (`0.7819 -> 0.6745` `DINOv2`), Closed-Loop Dense is blind at `0%` FPR (`0.0%` catch rate), and Always-On STG (`1.5 -> 3.2`) cuts RAFT optical flow **`-28.4% -> -54.4%`**.
+   - Achieves **`0.0%` held-out benign false-trigger rate** (`0/4` faithful controls, bit-exact `0.0718` motion) while preserving **`110.4%–111.9%`** of dynamic optical flow (`0.7175–0.7274` vs. `0.6501` px/frame), lifting **Character Identity to `0.8007`** (`#1` overall, `+3.97` pts over unsteered) and **Camera Occlusion Re-Entry to `0.7810–0.7818`**, and isolating a sharp-vs.-smooth mask shear tradeoff on translating rigid geometry (`0.7116` sharp vs. `0.7708` smooth ramp vs. `0.6283` high STG).
 
-Bulky activation shards (`.npz`), `16k` SAE weights (`.pt`), and generated multi-chunk `.mp4` corpora are persisted directly to Google Drive (`gdrive:ml-artifacts/sparse-temporal-latching/`) via `gdrive-cli` and `colab-runner --drive-dir`, keeping local workspace storage lightweight (`< 50 MB`).
+---
+
+## Quickstart & Reproducible CLI
+
+```bash
+pip install -e .
+pytest -q tests/test_stl_pipeline.py
+
+# End-to-end 3-study pipeline (automatically syncs checkpoints & showcase MP4s with Google Drive if configured)
+python -m sparse_temporal_latching.cli build-data
+python -m sparse_temporal_latching.cli run-study1 --n-train-clips 195
+python -m sparse_temporal_latching.cli run-study2 --n-eval-drift 32
+python -m sparse_temporal_latching.cli run-study3 --n-eval-drift 16 --n-eval-controls 16
+python -m sparse_temporal_latching.cli plot-all
+```
+
+## Repository Structure
+
+```text
+sparse-temporal-latching/
+├── src/sparse_temporal_latching/
+│   ├── config.py          # LTX-Video-0.9.5 28-layer geometry, 6 flow-matching sigma bins, SAE hyperparameters
+│   ├── jumprelu_sae.py    # Per-sigma TimestepStandardizer + 16,384-latent STE JumpReLU SAE + attribution
+│   ├── dit_hooks.py       # Zero-overhead T5 subject noun routing, STG skip context & Closed-Loop SAE Breaker
+│   ├── ltx_engine.py      # Two-phase RAM/VRAM-disciplined LTX engine, Tweedie z_hat_0 preview & MP4 stitching
+│   ├── metrics.py         # DINOv2-ViT-B/14, CLIP-ViT-B/32, RAFT-Small optical flow & Laplacian stability
+│   ├── pipeline.py        # Studies 1, 2, and 3 orchestrators with Google Drive checkpointing
+│   └── plotting.py        # 300-DPI publication figure suite
+├── results/               # JSON empirical telemetry for Studies 1, 2, and 3
+├── figures/               # 300-DPI PNG figures
+├── paper/                 # Two-column Typst PDF preprint + self-contained arXiv LaTeX bundle
+└── tests/                 # Unit tests covering standardizer, JumpReLU STE grads, hooks & metrics
+```
+
+## License
+
+MIT License — see [`LICENSE`](LICENSE) and [`CITATION.cff`](CITATION.cff).

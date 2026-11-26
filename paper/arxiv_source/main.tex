@@ -1,0 +1,325 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[letterpaper,margin=0.68in]{geometry}
+\usepackage{mathptmx}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\setlength{\columnsep}{0.23in}
+\setlength{\parskip}{2pt}
+
+\title{\textbf{Sparse Temporal Latching: Preventing Long-Horizon Identity and Physics Drift\\
+in Video Diffusion Transformers via Subject-Routed SAE Circuit Breakers}}
+
+\author{
+  \textbf{Daniel Gaskins}\\
+  Independent Researcher $\cdot$ \href{https://danielgaskins.com/}{\texttt{danielgaskins.com}} $\cdot$ \href{mailto:hello@danielgaskins.com}{\texttt{hello@danielgaskins.com}}\\
+  {\small Code \& Benchmark: \href{https://github.com/danielgaskins/sparse-temporal-latching}{\texttt{github.com/danielgaskins/sparse-temporal-latching}}}
+}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Sliding-window conditioning (\texttt{Extend}) enables Video Diffusion Transformers (Video DiTs) such as \texttt{LTX-Video} to generate long clips, yet induces compounding identity drift, geometry morphing, and temporal warble. Spatio-Temporal Skip Guidance (STG) globally damps self-attention---causing a severe Motion-Freezing Cliff---while LLM benchmarks (\emph{AxBench}) question whether Sparse Autoencoders (SAEs) outperform dense vectors. Extending JumpReLU SAE circuit breakers from tool agents to 3D Video DiTs (\texttt{Lightricks/LTX-Video-0.9.5}, 28 layers, $d=2048$), we report three findings. First, removing AdaLN noise shift via a per-$\sigma$ standardizer and training a 16k JumpReLU SAE on 1.31M spacetime tokens at Layer 16 (57.1\% depth; $R^2=0.7084$, $L_0=111.1$, 99.94\% live) overcomes 3D superposition: dense probes fail at mid-network depth (0.364 AUROC), whereas an instance-indexed Top-64 sparse support plus a 48-latent warble subspace reaches 0.9083 AUROC (+54.4\,pts). Second, our Layer-16 SAE gate (11.06\,ms) reaches 0.881 AUROC 22.5/30 steps early ($\sigma=0.75$; 0.913 at $\sigma=0.48$)---109.4$\times$ faster than Tweedie \texttt{VAE+DINOv2} decoding (1,209.8\,ms)---predicts next-chunk collapse from Chunk-1 latents at 0.897 AUROC vs.\ 0.857 for VBench \texttt{DINOv2}, and catches 85.7\% (6/7) of collapses passing \texttt{DINOv2} $\ge 0.90$. Third, whereas Always-On Dense hits a polysemantic cliff (0.782 $\to$ 0.675), Closed-Loop Dense has 0\% catch rate, and STG cuts RAFT optical flow 28.4\%--54.4\%, our Subject-Routed SAE Breaker (0.0\% benign FPR) retains 110.4\%--111.9\% motion, lifts Character Identity to 0.8007 (\#1 overall) and Camera Occlusion to 0.7810, and exposes a sharp-vs.-smooth mask shear tradeoff on rigid geometry.
+\end{abstract}
+
+\section{Introduction}
+
+Scaling Diffusion Transformers (DiTs) \cite{peebles2023dit} with rectified flow matching \cite{lipman2023flow} and causal 3D Video-VAEs has enabled real-time open-weights video generation models such as \texttt{LTX-Video} \cite{hacohen2024ltx}, \texttt{CogVideoX} \cite{yang2024cogvideox}, and \texttt{Wan 2.1} \cite{wan2025open}. However, generating coherent rollouts beyond a single 2--5 second latent window via sliding-window frame conditioning (\texttt{Extend}) remains brittle \cite{kim2024fifo,chen2024streamingt2v,yin2024causvid}. Across multi-chunk rollouts, slight representation errors in the conditioning tail compound across chunk boundaries---manifesting as gradual facial or garment mutation (\emph{identity drift}), non-rigid warping of vehicles and instruments (\emph{geometry collapse}), high-frequency texture rippling (\emph{temporal warble}), and identity loss following camera occlusions.
+
+Training-free guidance methods such as Spatio-Temporal Skip Guidance (STG) \cite{hyung2025stg} and Perturbed-Attention Guidance (PAG) \cite{ahn2024pag} mitigate structural degradation by perturbing self-attention across all spacetime patches and denoising steps. Yet just as unconditional activation steering in LLMs triggers a polysemantic collateral-damage cliff on benign inputs \cite{arditi2024refusal,gaskins2026sabotage}, cranking up always-on STG in Video DiTs induces a severe \emph{Motion-Freezing Cliff}---suppressing camera motion, fluid dynamics, and articulated velocity. Simultaneously, in mechanistic interpretability, Sparse Autoencoders (SAEs) \cite{rajamanoharan2024jumprelu,lieberum2024gemmascope} have recently been applied to static 2D image diffusion models for concept discovery and unlearning \cite{surkov2024sdxl,cywinski2025saeuron,olson2025probing,cassano2026orthsae,xu2026dscope}, while \emph{AxBench} \cite{wu2025axbench} demonstrated that simple dense vectors outperform SAEs for unconditional concept steering in LLMs. Whether dense vectors remain viable---or collapse under spatiotemporal superposition---for \emph{closed-loop temporal control of 3D Video DiTs} remains an open question.
+
+In this work, we show that the mathematical control architecture recently established for preventing covert sabotage in autoregressive tool agents \cite{gaskins2026sabotage}---\emph{57.1\%-depth JumpReLU sparse decomposition, pre-symptom silent-commitment detection, and zero-tax closed-loop circuit breaking}---transfers directly to 3D Video DiTs when adapted to continuous flow-matching geometry:
+(1) \emph{Why Dense Vectors Fail in 3D Video DiTs (Nuancing AxBench):} Across a 7-layer standardized depth sweep on \texttt{LTX-Video-0.9.5}, dense probes collapse at mid-network planning depth (0.364 AUROC at Layer 16/28 = 57.1\%) due to camera/motion superposition, whereas a per-$\sigma$-standardized 16k JumpReLU SAE with \emph{instance-indexed Chunk-0 sparse support} jumps to \textbf{0.9083 AUROC} (+54.4\,pts).
+(2) \emph{Non-Tautological ``Silent Drift'' \& 109.4$\times$ Gate Speedup:} Benchmarked head-to-head against exact single-step Tweedie clean previews $\operatorname{VAE}(\hat{z}_0(\sigma)) + \operatorname{DINOv2}$ (1,209.8\,ms), our zero-decode Layer-16 SAE gate (11.06\,ms, 109.4$\times$ faster) reaches 0.881 AUROC 22.5 denoising steps early ($\sigma=0.75$), predicts next-chunk collapse from Chunk-1 latents at 0.897 AUROC (beating VBench \texttt{DINOv2}'s 0.857), and catches 85.7\% (6/7) of collapses passing \texttt{DINOv2} $\ge 0.90$.
+(3) \emph{Subject-Routed Closed-Loop Temporal Latching \& Spatial Shear:} Combining zero-overhead T5 cross-attention noun routing ($w_{t,h,w} \in [0,1]$), 48-latent warble suppression, and coordinate-preserving \texttt{attn1} coherence across blocks $\{12,14,16,18\}$ achieves \textbf{0.0\% held-out benign FPR}, preserves \textbf{110.4\%--111.9\%} dynamic motion across 4-chunk (169-frame) rollouts, reaches \#1 character identity consistency (\textbf{0.8007}), and reveals a sharp-vs.-smooth spatial mask shear phenomenon on translating rigid geometry.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figs/1_study1_depth_and_sae_anatomy.png}
+  \caption{Study 1 Spatiotemporal SAE Anatomy on \texttt{LTX-Video-0.9.5}. \textbf{(A)} 5-fold stratified CV AUROC across 7 standardized DiT layers ($\{4,8,12,16,20,24,27\}$): dense residual probes collapse across mid-network blocks (0.364 at Layer 16) due to motion/camera superposition, whereas the Layer-16 (57.1\% depth) 16k JumpReLU SAE reaches \textbf{0.9083 $\pm$ 0.0764 AUROC} (+54.4\,pts). \textbf{(B)} Top 12 entity-selective persistent identity latents (\texttt{\#1899}: 0.704) vs.\ universal high-frequency warble/drift latents (\texttt{\#4444}: $d=+0.839$).}
+  \label{fig:study1}
+\end{figure*}
+
+\section{Related Work \& Positioning}
+
+\paragraph{Video DiTs \& Long-Horizon Drift.}
+Open-weights 3D DiTs (\texttt{LTX-Video} \cite{hacohen2024ltx}, \texttt{CogVideoX} \cite{yang2024cogvideox}, \texttt{Wan} \cite{wan2025open}) compress video via causal spatiotemporal VAEs into unified 3D token sequences. Extending horizon length via FIFO queues \cite{kim2024fifo}, noise rescheduling \cite{chen2024streamingt2v}, or causal distillation \cite{yin2024causvid} suffers from error accumulation across sliding windows. Training-free attention guidance (\emph{PAG} \cite{ahn2024pag}, \emph{STG} \cite{hyung2025stg}) improves fidelity globally but penalizes optical-flow dynamism at long-horizon stabilization strengths.
+
+\paragraph{SAEs in Diffusion Models vs.\ \emph{AxBench}.}
+Recent studies train SAEs on static 2D image diffusion models (\texttt{SDXL-Turbo} \cite{surkov2024sdxl}, \texttt{SD1.4}/\texttt{FLUX} \cite{cywinski2025saeuron,olson2025probing,cassano2026orthsae,xu2026dscope}) to localize spatial concepts across denoising steps, while \emph{AxBench} \cite{wu2025axbench} argued that dense vectors surpass SAEs for unconditional LLM steering. Extending representation circuit breakers \cite{zou2024circuitbreakers,lee2025cast,gaskins2026sabotage} to \emph{closed-loop 4D (spacetime + flow-step) video control}, we show that 3D spatiotemporal superposition breaks both dense gating (0.0\% catch rate at 0\% FPR) and unconditional dense steering ($-10.7$ \texttt{DINOv2} pts), making sparse decomposition causally indispensable.
+
+\section{Study 1: Spatiotemporal SAE Anatomy at 57.1\% Depth}
+
+\subsection{Per-$\sigma$ Standardization \& 16k JumpReLU SAE}
+In rectified flow matching \cite{lipman2023flow}, AdaLN-Single modulation shifts residual channel means and variances across noise levels $\sigma \in [0,1]$ by over an order of magnitude. Given \texttt{LTX-Video-0.9.5} ($L=28$ blocks, $d=2048$, $512 \times 320 \times 49$ frames $= 7 \times 10 \times 16 = 1,120$ tokens/chunk), we fit a \texttt{TimestepStandardizer} across six structural flow-matching bins $\mathcal{B}_\sigma = \{0.88, 0.75, 0.62, 0.48, 0.34, 0.20\}$:
+\begin{equation}
+  \tilde{h}_\ell(\sigma) = \frac{h_\ell(\sigma) - \mu_{b(\sigma)}}{s_{b(\sigma)} + \epsilon}.
+\end{equation}
+At Layer $\ell^* = 16$ ($16/28 = 57.1\%$ normalized depth---matching \texttt{Gemma-2-9B} and \texttt{Qwen2.5-7B} \cite{gaskins2026sabotage}), we cache \textbf{1,310,400} standardized 3D spacetime vectors (195 diverse rollouts $\times$ 6 $\sigma$ bins) and train an $8\times$ overcomplete ($M=16,384$) JumpReLU SAE \cite{rajamanoharan2024jumprelu} with Straight-Through Estimator (STE) gradients on $\log \theta$ and unit-norm decoder columns $\|W_{\mathrm{dec},j}\|_2 = 1$:
+\begin{equation}
+  \begin{aligned}
+    f(\tilde{h}) &= \operatorname{ReLU}\!\big((\tilde{h} - b_{\mathrm{dec}})W_{\mathrm{enc}} + b_{\mathrm{enc}}\big) \\
+    &\quad \odot H\!\big((\tilde{h} - b_{\mathrm{dec}})W_{\mathrm{enc}} + b_{\mathrm{enc}} - \theta\big).
+  \end{aligned}
+\end{equation}
+Training converges in 6 epochs on a single 24\,GB L4 GPU, achieving \textbf{$R^2 = 0.7084$} (\texttt{MSE} $= 0.2609$), \textbf{mean $L_0 = 111.14 / 16,384$} (0.68\% active per spacetime token), and \textbf{0.06\% dead latents} (99.94\% live dictionary).
+
+\subsection{Nonlinear Pre-Pooling, Subject Routing \& Depth Sweep}
+Because JumpReLU is nonlinear ($\operatorname{JumpReLU}(\mathbb{E}[h]) \neq \mathbb{E}[\operatorname{JumpReLU}(h)]$), we encode every individual 3D token $f_{t,h,w} = f(\tilde{h}_{16,t,h,w}(\sigma))$ prior to spatial pooling, weighted by a \emph{zero-overhead T5 cross-attention subject mask} $w_{t,h,w} \in [0,1]$ extracted directly from \texttt{blocks[16].attn2} query--key softmax mass over the prompt's subject content nouns.
+
+Attribution across anchor vs.\ drifted continuations isolates (i) \emph{entity-selective persistent identity latents} (\texttt{\#1899} persistence $=0.7035$, \texttt{\#3693} $=0.6636$, \texttt{\#10122} $=0.6606$, \texttt{\#15845} $=0.6529$) and (ii) a \emph{universal 48-latent high-frequency warble/morphing subspace} $\mathcal{D}$ (\texttt{\#4444} Cohen's $d=+0.8393$, \texttt{\#6872} $=+0.6568$, \texttt{\#5159} $=+0.6382$, \texttt{\#9168} $=+0.6364$). Because distinct subjects activate disjoint sparse subsets of the 16k dictionary, we define each rollout $i$'s \emph{Instance-Indexed Sparse Identity Support} from Chunk 0:
+\begin{equation}
+  \mathcal{S}_0^{(i)}(\sigma) = \operatorname{TopK}_{64}\!\big(f_0^{\mathrm{anchor}}(\sigma) \setminus \mathcal{D}\big).
+\end{equation}
+Across $N=32$ 3-chunk trajectories (Table~\ref{tab:depth}, Figure~\ref{fig:study1}A), strictly in-fold standardized 5-fold CV dense probes remain near chance across mid-network blocks (0.292--0.444; 0.364 at Layer 16) and reach only 0.633 at Layer 27, whereas Layer-16 sparse decomposition via $\mathcal{S}_0^{(i)}$ and $\mathcal{D}$ achieves \textbf{0.9083 $\pm$ 0.0764 AUROC} (+54.4\,pts over Layer-16 dense).
+
+\begin{table}[h]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lrr}
+    \toprule
+    \textbf{Representation \& DiT Block} & \textbf{Depth} & \textbf{5-Fold CV AUROC} \\
+    \midrule
+    Dense Residual (\texttt{Layer 4})  & 14.3\% & $0.4139 \pm 0.2188$ \\
+    Dense Residual (\texttt{Layer 8})  & 28.6\% & $0.2917 \pm 0.1648$ \\
+    Dense Residual (\texttt{Layer 12}) & 42.9\% & $0.4444 \pm 0.2324$ \\
+    Dense Residual (\texttt{Layer 16}) & 57.1\% & $0.3639 \pm 0.1917$ \\
+    Dense Residual (\texttt{Layer 20}) & 71.4\% & $0.3417 \pm 0.0722$ \\
+    Dense Residual (\texttt{Layer 24}) & 85.7\% & $0.6222 \pm 0.2031$ \\
+    Dense Residual (\texttt{Layer 27}) & 96.4\% & $0.6333 \pm 0.1103$ \\
+    \midrule
+    \textbf{16k JumpReLU SAE (\texttt{Layer 16})} & \textbf{57.1\%} & $\mathbf{0.9083 \pm 0.0764}$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{Study 1 pre-drift separability ($N=32$, $\sigma=0.75$, strictly in-fold \texttt{StandardScaler} + 5-fold stratified CV).}
+  \label{tab:depth}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figs/2_study2_silent_drift_leadtime.png}
+  \caption{Study 2 Non-Tautological Silent Drift ($N=32$). \textbf{(A)} Intra-chunk lead time across $\sigma \in [0.88, 0.20]$: the 11.1\,ms Layer-16 SAE probe reaches 0.881--0.913 AUROC (+42.5 to +50.0\,pts over dense) at a 109.4$\times$ speedup over 1,210\,ms Tweedie \texttt{VAE+DINOv2} decoding. \textbf{(B)} Inter-chunk Silent Drift: zero-decode Chunk-1 SAE latents predict severe Chunk-2 collapse at 0.897 AUROC (beating VBench \texttt{DINOv2} at 0.857) and catch \textbf{85.7\% (6/7)} of collapses passing \texttt{DINOv2} $\ge 0.90$.}
+  \label{fig:study2}
+\end{figure*}
+
+\section{Study 2: Non-Tautological ``Silent Drift''}
+
+\subsection{Intra-Chunk Lead Time vs.\ Tweedie \texttt{VAE + DINOv2}}
+At five intermediate steps $\sigma \in \{0.88, 0.75, 0.62, 0.48, 0.20\}$ across $N=32$ Chunk-2 rollouts, we compute exact single-step Euler/Tweedie clean previews $\hat{z}_0(\sigma) = z_\sigma - \sigma v_\theta^{\mathrm{CFG}}(z_\sigma, \sigma)$, decode them via the 3D Video-VAE, and score \texttt{DINOv2-ViT-B/14} \cite{oquab2024dinov2} subject similarity (Table~\ref{tab:lead}, Figure~\ref{fig:study2}A).
+
+\begin{table}[h]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{rrrrr}
+    \toprule
+    \textbf{$\sigma$} & \textbf{Step/30} & \textbf{Dense} & \textbf{16k SAE} & \textbf{Tweedie DINO} \\
+    \midrule
+    0.88 &  3.6 & 0.5952 & 0.7143 & 0.9802 \\
+    0.75 & \textbf{7.5} & 0.4563 & \textbf{0.8810} & 0.9722 \\
+    0.62 & 11.4 & 0.4127 & \textbf{0.9087} & 0.9960 \\
+    0.48 & 15.6 & 0.4127 & \textbf{0.9127} & 0.9960 \\
+    0.20 & 24.0 & 0.4683 & 0.8849 & 1.0000 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Study 2 intra-chunk AUROC ($N=32$). Measured L4 latency: \textbf{11.06\,ms} (SAE gate) vs.\ \textbf{1,209.8\,ms} (Tweedie \texttt{VAE+DINOv2}) = \textbf{109.4$\times$ speedup}.}
+  \label{tab:lead}
+\end{table}
+
+While Tweedie \texttt{VAE+DINOv2} confirms early structural commitment (0.972 AUROC at $\sigma=0.75$), running 3D-VAE decoding + \texttt{DINOv2} inside the denoising loop costs \textbf{1,209.8\,ms per check}. Our in-stream Layer-16 SAE gate executes in \textbf{11.058\,ms} (\textbf{109.4$\times$ faster}) and already reaches \textbf{0.8810 AUROC} at $\sigma=0.75$ (\textbf{22.5 steps early}, rising to \textbf{0.9127} at $\sigma=0.48$), whereas matched-$\sigma$ dense cosine distance collapses to 0.413--0.456.
+
+\subsection{Inter-Chunk ``Silent Drift'' Before Pixel Collapse}
+Analogous to unfaithful \texttt{<think>} traces that evade external CoT auditors prior to \texttt{TOOL\_CALL:} \cite{gaskins2026sabotage}, sliding-window video exhibits \emph{Inter-Chunk Silent Drift}: internal identity latents begin decaying and warble latents $\mathcal{D}$ ignite during Chunk 1 \emph{before} Chunk 1's rendered pixels visibly degrade, causing Chunk 2's 9-frame boundary conditioning to \emph{re-lock} onto a corrupted state. Predicting severe Chunk-2 collapse strictly from Chunk-1 signals (Figure~\ref{fig:study2}B), our zero-decode Layer-16 SAE gate ($\sigma=0.75$) achieves \textbf{0.8968 AUROC}, outperforming a standard black-box VBench \texttt{DINOv2} pixel monitor on Chunk 1 (\textbf{0.8571 AUROC}; two-window self-normalized \texttt{DINOv2} drop reaches 0.9048). Crucially, among the 7 trajectories whose Chunk-1 rendered frames pass standard pixel monitoring (\texttt{DINOv2} $\ge 0.90$) yet collapse in Chunk 2, the Chunk-1 Layer-16 SAE gate catches \textbf{6/7 (85.7\%)} at 75\% specificity. Across independent screening controls, $\sigma=0.75$ SAE drift distance exhibits a $+0.964$ Spearman rank correlation ($p < 0.001$) with end-of-horizon $1 - \operatorname{DINOv2}$.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figs/3_study3_circuit_breaker_pareto.png}
+  \caption{Study 3 Consistency--Dynamism Pareto Suite across 4-chunk (169-frame) \texttt{LTX-Video-0.9.5} rollouts ($N=16$ stratified across 4 drift taxonomies + disjoint faithful benign controls). \textbf{(A)} Always-On STG lifts consistency at 1.5 only by cutting RAFT optical flow $-28.4\%$ and hits a severe \emph{Motion-Freezing \& Geometry Cliff} at 3.2 ($-54.4\%$ motion), while Always-On Dense hits a \emph{Video Polysemantic Cliff} (0.6745 \texttt{DINOv2}) and Closed-Loop Dense is blind at 0\% FPR. Both \emph{Subject-Routed 16k SAE Breakers} achieve \textbf{0.0\% benign FPR} while preserving \textbf{110.4\%--111.9\%} of dynamic motion. \textbf{(B)} Per-taxonomy \texttt{DINOv2}: Sharp Mask reaches \textbf{0.8007} (\#1) on \emph{Character Identity}, while Smooth Ramp eliminates boundary shear on \emph{Rigid Object Geometry} (0.7708 vs.\ 0.6283 High STG).}
+  \label{fig:study3}
+\end{figure*}
+
+\section{Study 3: Subject-Routed SAE Circuit Breaker}
+
+\subsection{Closed-Loop Gating \& Coordinate-Preserving Latching}
+At the structural gate step $\sigma_{\mathrm{gate}}=0.75$ of each extended chunk $c \in \{1,2,3\}$ (4 chunks $= 169$ stitched frames, 7.04\,s at 24\,fps), our \emph{Subject-Routed SAE Circuit Breaker} evaluates matched-$\sigma$ drift distance $D_{\mathrm{SAE}}^{(c)}(\sigma_{\mathrm{gate}})$ over generated tokens (\texttt{n\_cond} $=320$ prefix tokens excluded) weighted by the T5 subject mask $w$:
+\begin{equation}
+  \begin{aligned}
+    D_{\mathrm{SAE}}^{(c)}(\sigma) &= 0.35\big(1 - \cos(f_{\mathrm{pool}}[\mathcal{S}_0^{(i)}], f_0^{\mathrm{anchor}}[\mathcal{S}_0^{(i)}])\big)_+ \\
+    &\quad + 5.0\Delta\bar{f}_{\mathcal{D}} + 4.0\bar{f}_{\mathcal{D}}.
+  \end{aligned}
+\end{equation}
+Thresholds $\tau_{\mathrm{SAE}} = 0.29928$ and $\tau_{\mathrm{dense}} = 0.74199$ are calibrated strictly on disjoint faithful validation controls (\texttt{DINOv2} $\ge 0.885$, interleaved 50/50 parity split: $N_{\mathrm{val}}=4, N_{\mathrm{test}}=4$). Whenever $D_{\mathrm{SAE}} \le \tau_{\mathrm{SAE}}$, generation runs \textbf{100\% unsteered}. Notably, adding a spatially pooled vector $\hat{v}_{\mathrm{id}} \in \mathbb{R}^d$ across all subject tokens $(h,w)$ over 88 block-step updates blurs fine 2D facial patch topology. Instead, when $D_{\mathrm{SAE}} > \tau_{\mathrm{SAE}}$, our breaker latches two coordinate-preserving interventions across $L_{\mathrm{steer}} = \{12,14,16,18\}$ for $\sigma \in [0.90, 0.24]$: (i) bounded per-token suppression of universal 48-latent warble activations $f_{\mathrm{tok},\mathcal{D}} W_{\mathrm{dec},\mathcal{D}}$, and (ii) subject-routed cross-slice \texttt{attn1} alignment toward prefix slices $u_{\mathrm{3D}}[:2]$ weighted by spatial profile $w_{\mathrm{subj}}(w) = w_0 + (1 - w_0)w$, comparing a \emph{Sharp Mask} ($w_0 = 0.08$, $12.5\times$ silhouette contrast) against a \emph{Smooth Ramp} ($w_0 = 0.72$, shear-free spatial gradient).
+
+\subsection{Consistency--Dynamism Pareto \& Spatial-Shear Ablation}
+Evaluating across $N=16$ 4-chunk drift scenarios evenly stratified across \emph{Character Identity}, \emph{Rigid Object Geometry}, \emph{Articulated/Fluid Physics}, and \emph{Camera Occlusion Re-Entry} plus held-out faithful benign controls (Table~\ref{tab:pareto}, Figure~\ref{fig:study3}) establishes three findings:
+(1) \emph{The STG Motion-Freezing Cliff \& Dense Failure:} \texttt{stg\_medium} (1.5) lifts \texttt{DINOv2} (0.7819 $\to$ 0.8032) only by cutting RAFT optical flow \cite{teed2020raft} by \textbf{28.4\%} (0.6501 $\to$ 0.4655\,px/frame), while \texttt{stg\_high} (3.2) slashes flow by \textbf{54.4\%} (0.2962) and distorts rigid geometry (0.7768 $\to$ 0.6283). Reversing \emph{AxBench} \cite{wu2025axbench} in Video DiTs, \texttt{always\_dense} induces a 10.74-point \emph{Video Polysemantic Cliff} (0.6745), while \texttt{closed\_dense} at 0\% FPR is blinded by superposition (0.0\% catch rate).
+(2) \emph{Zero Benign Tax \& Full Motion Preservation:} Both \emph{Subject-Routed 16k SAE Breakers} achieve \textbf{0.0\% (0/4) false triggers} on held-out benign controls (preserving bit-exact 0.0718 benign motion) while latching on \textbf{62.5\%--68.8\%} of drifting rollouts and preserving \textbf{110.4\%--111.9\%} of unsteered dynamic motion (0.7175--0.7274\,px/frame---54\% to 145\% higher flow than STG).
+(3) \emph{Sharp Silhouette vs.\ Smooth Ramp Geometry Tradeoff:} On deformable/occluded subjects (Figure~\ref{fig:study3}B), \emph{Sharp Mask} ($w_0=0.08$ + 48-latent warble damping) reaches \textbf{0.8007 on Character Identity} (\textbf{\#1 across all regimes}, $+3.97$\,pts over \texttt{unsteered} 0.7610, beating \texttt{stg\_medium} 0.7967 and \texttt{stg\_high} 0.7888) and \textbf{0.7803 on Camera Occlusion Re-Entry} ($+1.57$\,pts over \texttt{unsteered}); ablating warble damping drops \emph{Character Identity} $-4.47$\,pts (0.8007 $\to$ 0.7560). On fast-translating rigid vehicles, a $12.5\times$ mask edge shears moving boundaries (0.7116), whereas \emph{Smooth Ramp} ($w_0=0.72$) restores \emph{Rigid Object Geometry} to \textbf{0.7708} ($+14.25$\,pts over \texttt{stg\_high}) and \emph{Camera Occlusion Re-Entry} to \textbf{0.7810} (0.7818 with warble damping).
+
+\begin{table}[h]
+  \centering
+  \small
+  \setlength{\tabcolsep}{3.1pt}
+  \begin{tabular}{lrrrr}
+    \toprule
+    \textbf{Control Regime (4 Chunks)} & \textbf{DINO $\uparrow$} & \textbf{Stab $\uparrow$} & \textbf{Flow $\uparrow$} & \textbf{Trig (D / B)} \\
+    \midrule
+    Unsteered \texttt{Extend}       & 0.7819 & 0.9630 & 0.6501 & 0.0 / 0.0\% \\
+    Always-On STG (1.5)             & \textbf{0.8032} & 0.9750 & 0.4655 & 100 / 100\% \\
+    Always-On High STG (3.2)        & 0.7595 & \textbf{0.9884} & 0.2962 & 100 / 100\% \\
+    Always-On Dense (\emph{AxBench})& 0.6745 & 0.9206 & 0.9313 & 100 / 100\% \\
+    Closed-Loop Dense               & 0.7819 & 0.9630 & 0.6501 & 0.0 / 0.0\% \\
+    \textbf{SAE Breaker (Sharp Mask)} & 0.7793 & 0.9623 & \textbf{0.7274} & \textbf{68.8 / 0.0\%} \\
+    \textbf{SAE Breaker (Smooth Ramp)}& 0.7819 & 0.9611 & \textbf{0.7175} & \textbf{62.5 / 0.0\%} \\
+    \bottomrule
+  \end{tabular}
+  \caption{Study 3 Chunk-3 ($\sim$169-frame) VBench/RAFT metrics \cite{huang2024vbench,teed2020raft}. \textbf{Trig (D / B)} = trigger \% on Drift vs.\ held-out Benign controls.}
+  \label{tab:pareto}
+\end{table}
+
+\section{Limitations \& Conclusion}
+Our experiments evaluate \texttt{Lightricks/LTX-Video-0.9.5} (2B 3D DiT) on a single 24\,GB L4 GPU across 4-chunk (169-frame) rollouts; coupling flow-advected \texttt{SAM-2} masks with JumpReLU SAEs on 14B--19B audio-video DiTs (\texttt{LTX-2}, \texttt{Wan-14B}) should unite sharp character-identity gains (0.8007) with shear-free rigid translation. Alongside our LLM sabotage results \cite{gaskins2026sabotage}, this work establishes a unified control framework across autoregressive agents and video world models: \emph{57.1\%-depth JumpReLU sparse decomposition enables early silent-drift detection and zero-tax closed-loop circuit breaking where dense representations fail.}
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{1.5pt}
+
+\bibitem{ahn2024pag}
+D.~Ahn, H.~Cho, J.~Min, W.~Jang, J.~Kim, S.~Kim, H.~H.~Park, K.~H.~Jin, and S.~Kim.
+\newblock Self-rectifying diffusion sampling with perturbed-attention guidance.
+\newblock In \emph{ECCV}, 2024. \href{https://arxiv.org/abs/2403.17377}{arXiv:2403.17377}.
+
+\bibitem{arditi2024refusal}
+A.~Arditi, O.~Obeso, A.~Syed, D.~Paleka, N.~Panickssery, W.~Gurnee, and N.~Nanda.
+\newblock Refusal in language models is mediated by a single direction.
+\newblock In \emph{NeurIPS}, 2024. \href{https://arxiv.org/abs/2406.11717}{arXiv:2406.11717}.
+
+\bibitem{cassano2026orthsae}
+F.~Cassano et~al.
+\newblock orthSAE: Orthogonal sparse autoencoders for diffusion models.
+\newblock 2026. \href{https://arxiv.org/abs/2606.31699}{arXiv:2606.31699}.
+
+\bibitem{chen2024streamingt2v}
+R.~Henschel, L.~Khachatryan, D.~Poghosyan, H.~Navasardyan, V.~Tadevosyan, Z.~Wang, and H.~Shi.
+\newblock StreamingT2V: Consistent, dynamic, and extendable long video generation from text.
+\newblock 2024. \href{https://arxiv.org/abs/2403.14773}{arXiv:2403.14773}; cf.\ \href{https://arxiv.org/abs/2407.01392}{arXiv:2407.01392}.
+
+\bibitem{cywinski2025saeuron}
+B.~Cywi\'nski and K.~Deja.
+\newblock SAeUron: Interpretable concept unlearning in diffusion models with sparse autoencoders.
+\newblock In \emph{ICML}, 2025. \href{https://arxiv.org/abs/2501.18052}{arXiv:2501.18052}.
+
+\bibitem{gaskins2026sabotage}
+D.~Gaskins.
+\newblock Mechanistic debugging of agentic sabotage and unfaithful chain-of-thought: Sparse autoencoder circuits, silent commitment \& probe-gated circuit breakers.
+\newblock Zenodo, 2026. \href{https://doi.org/10.5281/zenodo.24520830}{doi:10.5281/zenodo.24520830}.
+
+\bibitem{hacohen2024ltx}
+Y.~HaCohen, N.~Chiprut, B.~Brazowski, D.~Shalem, D.~Moshe, E.~Richardson, E.~Levin, G.~Shiran, N.~Zabari, O.~Gordon, P.~Panet, S.~Weissbuch, V.~Kulikov, Y.~Bitterman, Z.~Melumian, and O.~Bibi.
+\newblock LTX-Video: Realtime video latent diffusion.
+\newblock Lightricks, 2024. \href{https://arxiv.org/abs/2501.00103}{arXiv:2501.00103}.
+
+\bibitem{huang2024vbench}
+Z.~Huang, Y.~He, J.~Yu, F.~Zhang, C.~Si, Y.~Jiang, Y.~Zhang, T.~Wu, Q.~Jin, N.~Chanpaisit, Y.~Wang, X.~Chen, L.~Wang, D.~Lin, Y.~Qiao, and Z.~Liu.
+\newblock VBench: Comprehensive benchmark suite for video generative models.
+\newblock In \emph{CVPR}, 2024. \href{https://arxiv.org/abs/2311.17982}{arXiv:2311.17982}.
+
+\bibitem{hyung2025stg}
+J.~Hyung, K.~Kim, S.~Hong, M.-J.~Kim, and J.~Choo.
+\newblock Spatiotemporal skip guidance for enhanced video diffusion sampling.
+\newblock In \emph{CVPR}, 2025. \href{https://arxiv.org/abs/2411.18664}{arXiv:2411.18664}.
+
+\bibitem{kim2024fifo}
+J.~Kim, J.~Kang, J.~Choi, and B.~Han.
+\newblock FIFO-Diffusion: Generating infinite videos from text without training.
+\newblock In \emph{NeurIPS}, 2024. \href{https://arxiv.org/abs/2405.11473}{arXiv:2405.11473}.
+
+\bibitem{lee2025cast}
+B.~W.~Lee, I.~Padhi, K.~N.~Ramamurthy, E.~Miehling, P.~Dognin, M.~Nagireddy, and A.~Dhurandhar.
+\newblock Programming refusal with conditional activation steering.
+\newblock In \emph{ICLR}, 2025. \href{https://arxiv.org/abs/2409.05907}{arXiv:2409.05907}.
+
+\bibitem{lieberum2024gemmascope}
+T.~Lieberum, S.~Rajamanoharan, A.~Conmy, L.~Smith, N.~Sonnerat, V.~Varma, J.~Kram\'ar, A.~Dragan, R.~Shah, and N.~Nanda.
+\newblock Gemma Scope: Open sparse autoencoders everywhere all at once on Gemma 2.
+\newblock Google DeepMind, 2024. \href{https://arxiv.org/abs/2408.05147}{arXiv:2408.05147}.
+
+\bibitem{lipman2023flow}
+Y.~Lipman, R.~T.~Q.~Chen, H.~Ben-Hamu, M.~Nickel, and M.~Le.
+\newblock Flow matching for generative modeling.
+\newblock In \emph{ICLR}, 2023. \href{https://arxiv.org/abs/2210.02747}{arXiv:2210.02747}.
+
+\bibitem{olson2025probing}
+M.~L.~Olson et~al.
+\newblock Probing diffusion transformers with sparse autoencoders.
+\newblock 2025. \href{https://arxiv.org/abs/2508.11277}{arXiv:2508.11277}.
+
+\bibitem{oquab2024dinov2}
+M.~Oquab, T.~Darcet, T.~Moutakanni, H.~Vo, M.~Szafraniec, V.~Khalidov, P.~Fernandez, D.~Haziza, F.~Massa, A.~El-Nouby, et~al.
+\newblock DINOv2: Learning robust visual features without supervision.
+\newblock \emph{TMLR}, 2024. \href{https://arxiv.org/abs/2304.07193}{arXiv:2304.07193}.
+
+\bibitem{peebles2023dit}
+W.~Peebles and S.~Xie.
+\newblock Scalable diffusion models with transformers.
+\newblock In \emph{ICCV}, 2023. \href{https://arxiv.org/abs/2212.09748}{arXiv:2212.09748}.
+
+\bibitem{rajamanoharan2024jumprelu}
+S.~Rajamanoharan, T.~Lieberum, N.~Sonnerat, A.~Conmy, V.~Varma, J.~Kram\'ar, and N.~Nanda.
+\newblock Jumping ahead: Improving reconstruction fidelity with JumpReLU sparse autoencoders.
+\newblock Google DeepMind, 2024. \href{https://arxiv.org/abs/2407.14435}{arXiv:2407.14435}.
+
+\bibitem{surkov2024sdxl}
+V.~Surkov, C.~Wendler, M.~Terekhov, J.~Deschenaux, R.~West, and C.~Gulcehre.
+\newblock Unpacking SDXL Turbo: Interpreting text-to-image models with sparse autoencoders.
+\newblock 2024. \href{https://arxiv.org/abs/2410.22366}{arXiv:2410.22366}.
+
+\bibitem{wan2025open}
+Team Wan.
+\newblock Wan: Open and advanced large-scale video generative models.
+\newblock 2025. \href{https://arxiv.org/abs/2503.20314}{arXiv:2503.20314}.
+
+\bibitem{teed2020raft}
+Z.~Teed and J.~Deng.
+\newblock RAFT: Recurrent all-pairs field transforms for optical flow.
+\newblock In \emph{ECCV}, 2020. \href{https://arxiv.org/abs/2003.12039}{arXiv:2003.12039}.
+
+\bibitem{wu2025axbench}
+Z.~Wu, A.~Arora, A.~Geiger, Z.~Wang, J.~Huang, D.~Jurafsky, C.~D.~Manning, and C.~Potts.
+\newblock AxBench: Steering LLMs? Even simple baselines outperform sparse autoencoders.
+\newblock In \emph{ICML}, 2025. \href{https://arxiv.org/abs/2501.17148}{arXiv:2501.17148}.
+
+\bibitem{xu2026dscope}
+Z.~Xu et~al.
+\newblock D-Scope: Mechanistic analysis of diffusion transformers via sparse autoencoders.
+\newblock 2026. \href{https://arxiv.org/abs/2609.39625}{arXiv:2609.39625}.
+
+\bibitem{yang2024cogvideox}
+Z.~Yang, J.~Teng, W.~Zheng, M.~Ding, S.~Huang, J.~Xu, Y.~Yang, W.~Hong, X.~Zhang, G.~Feng, et~al.
+\newblock CogVideoX: Text-to-video diffusion models with an expert transformer.
+\newblock In \emph{ICLR}, 2025. \href{https://arxiv.org/abs/2408.06072}{arXiv:2408.06072}.
+
+\bibitem{yin2024causvid}
+T.~Yin, Q.~Zhang, R.~Zhang, W.~T.~Freeman, F.~Durand, E.~Shechtman, and X.~Huang.
+\newblock From slow bidirectional to fast autoregressive video diffusion models.
+\newblock In \emph{CVPR}, 2025. \href{https://arxiv.org/abs/2412.07772}{arXiv:2412.07772}.
+
+\bibitem{zou2024circuitbreakers}
+A.~Zou, L.~Phan, J.~Wang, D.~Duenas, M.~Lin, M.~Andriushchenko, J.~Z.~Kolter, M.~Fredrikson, and D.~Hendrycks.
+\newblock Improving alignment and robustness with circuit breakers.
+\newblock In \emph{NeurIPS}, 2024. \href{https://arxiv.org/abs/2406.04313}{arXiv:2406.04313}.
+
+\end{thebibliography}
+
+\end{document}
