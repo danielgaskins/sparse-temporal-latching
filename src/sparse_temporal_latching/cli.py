@@ -41,7 +41,12 @@ def build_parser() -> argparse.ArgumentParser:
     rp.add_argument("--n-trajectories", type=int, default=32)
 
     es = sub.add_parser("export-showcase", help="Export 4-chunk matched-seed qualitative showcase MP4s & per-chunk telemetry.")
-    es.add_argument("--scenarios", nargs="+", default=["drift_002", "drift_047", "drift_016", "drift_015", "drift_000"])
+    es.add_argument(
+        "--scenarios",
+        nargs="+",
+        default=["drift_000", "drift_003", "drift_008", "drift_017", "drift_019", "drift_033", "drift_045"],
+    )
+    es.add_argument("--k-resample", type=int, default=6, help="Number of early-aborted SAE candidate seeds when gate trips.")
 
     sub.add_parser("plot-all", help="Render 300-DPI publication figures from results/*.json.")
 
@@ -90,7 +95,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.cmd == "export-showcase":
-        res = export_showcase_videos(cfg, scenario_ids=args.scenarios)
+        res = export_showcase_videos(cfg, scenario_ids=args.scenarios, k_resample=args.k_resample)
         print(json.dumps({"tau_sae": res["tau_sae"], "exported": list(res["scenarios"].keys())}, indent=2))
         return 0
 

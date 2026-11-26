@@ -87,6 +87,8 @@ We show that the exact control-theoretic framework established for preventing co
 
 ### Qualitative Filmstrip (`Chunk 0` Shared Anchor $\to$ `Chunk 3`, `169` Frames)
 
+Pairing our in-stream Layer-16 `16k` SAE gate with **Step-12 Zero-Decode Early-Abort Seed Latching** (`closed_sae_early_abort`, aborting drifting chunk noise draws at $\sigma = 0.58$ with zero 3D-VAE decodes on rejected seeds) yields unmistakable visual rescues on severe long-horizon collapses (**`+11.6` `DINOv2` pts** on `drift_033` high-velocity water spray, **`+5.3` pts** on `drift_017` quadruped stair locomotion) while avoiding both the **`-98%` High-STG Statue Freeze** (`0.04` vs. `1.74 px/frame` on `drift_008`) and the **Always-On Dense Video Polysemantic Cliff** (`0.497–0.585` melt).
+
 ![Qualitative Capabilities Showcase](figures/4_qualitative_showcase.png)
 
 ---

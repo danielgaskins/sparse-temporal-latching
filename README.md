@@ -21,6 +21,8 @@
 
 ## Qualitative Capabilities (`4` Chunks / `169` Frames on `LTX-Video-0.9.5`)
 
+- **Step-12 Zero-Decode SAE Early-Abort Seed Latching (`closed_sae_early_abort`):** Aborting drifting chunk noise seeds at Step `12/30` ($\sigma = 0.58$, zero 3D-VAE decodes on rejected candidates) via our in-stream Layer-16 `16k` SAE gate rescues severe long-horizon drift (**`+11.6` `DINOv2` pts** on high-velocity water-spray physics `drift_033`, **`+5.3` pts** on quadruped stair locomotion `drift_017`) while imposing **`0%` tax** on faithful chunks (`1.74 px/f` full mountain climb vs. `0.04 px/f` `-98%` High-STG statue freeze on `drift_008`).
+
 ![Qualitative Capabilities Filmstrip](figures/4_qualitative_showcase.png)
 
 ---

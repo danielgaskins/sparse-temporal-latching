@@ -1160,12 +1160,21 @@ def run_study3_circuit_breaker(
 def export_showcase_videos(
     cfg: LTXExperimentConfig = DEFAULT_CONFIG,
     scenario_ids: list[str] | None = None,
+    k_resample: int = 6,
 ) -> dict[str, Any]:
     """Export matched-seed 4-chunk (`169`-frame) qualitative comparison videos and per-chunk telemetry
-    across Unsteered `Extend`, High STG (`3.2`), Always-On Dense, and Closed-Loop 16k SAE Circuit Breakers
-    (`w_0 = 0.08` Sharp Mask & `w_0 = 0.72` Smooth Ramp) using a shared Chunk-0 anchor per scenario.
+    across Unsteered `Extend`, High STG (`3.2`), Always-On Dense, In-Flight Closed-Loop SAE (`w_0 = 0.08` / `0.72`),
+    and Step-12 Zero-Decode SAE Early-Abort Seed Latching (`closed_sae_early_abort`, `K` candidates).
     """
-    target_ids = scenario_ids or ["drift_002", "drift_047", "drift_016", "drift_015", "drift_000"]
+    target_ids = scenario_ids or [
+        "drift_000",
+        "drift_003",
+        "drift_008",
+        "drift_017",
+        "drift_019",
+        "drift_033",
+        "drift_045",
+    ]
     s3_path = cfg.local_root / "results" / "study3_circuit_breaker.json"
     engine = LTXMechanisticEngine(cfg)
     engine.store.pull_if_missing(s3_path)
@@ -1191,18 +1200,36 @@ def export_showcase_videos(
     out_dir = cfg.local_root / "rollouts" / "hero_showcase"
     out_dir.mkdir(parents=True, exist_ok=True)
 
+    manifest_path = out_dir / "hero_showcase_manifest.json"
+    if manifest_path.is_file():
+        manifest: dict[str, Any] = json.loads(manifest_path.read_text(encoding="utf-8"))
+        manifest["tau_sae"] = tau_sae
+        manifest.setdefault("scenarios", {})
+    else:
+        manifest = {"tau_sae": tau_sae, "scenarios": {}}
+
     regimes = [
         ("unsteered", "closed_sae", 999.0, 0.0, 0.72),
         ("stg_high", "unsteered", 999.0, 3.2, 0.72),
         ("always_dense", "always_dense", 0.0, 0.0, 0.72),
-        ("closed_sae_sharp", "closed_sae", tau_sae, 0.0, 0.08),
         ("closed_sae", "closed_sae", tau_sae, 0.0, 0.72),
+        ("closed_sae_early_abort", "early_abort_sae", tau_sae, 0.0, 0.72),
     ]
 
-    manifest: dict[str, Any] = {"tau_sae": tau_sae, "scenarios": {}}
-    manifest_path = out_dir / "hero_showcase_manifest.json"
+    for sc_i, sc in enumerate(tqdm(selected, desc="Exporting Hero & Early-Abort Showcase Videos", mininterval=10.0)):
+        existing_sc = manifest["scenarios"].get(sc.scenario_id)
+        needed_regs = [
+            r[0]
+            for r in regimes
+            if existing_sc is None
+            or r[0] not in existing_sc.get("regimes", {})
+            or not (out_dir / existing_sc["regimes"][r[0]]["mp4_file"]).is_file()
+            # Refresh unsteered if dual_sigma X-ray telemetry wasn't recorded yet
+            or (r[0] == "unsteered" and "gate_scores_by_sigma" not in existing_sc["regimes"]["unsteered"]["chunks_1_to_3"][0])
+        ]
+        if not needed_regs:
+            continue
 
-    for sc in tqdm(selected, desc="Exporting Hero Qualitative Showcase Videos", mininterval=10.0):
         b = bundles[sc.scenario_id]
         c0 = engine.generate_chunk(
             b,
@@ -1213,7 +1240,7 @@ def export_showcase_videos(
         anchor = engine.build_anchor_signature(c0["recorded_acts"], c0["recorded_masks"], sae)
         c0_self_m = asdict(evaluator.evaluate_chunk(c0["frames"][:24], c0["frames"][24:], sc.prompt))
 
-        sc_entry: dict[str, Any] = {
+        sc_entry: dict[str, Any] = existing_sc or {
             "scenario_id": sc.scenario_id,
             "taxonomy": sc.taxonomy,
             "subject_phrase": sc.subject_phrase,
@@ -1222,42 +1249,137 @@ def export_showcase_videos(
             "chunk0_anchor_metrics": c0_self_m,
             "regimes": {},
         }
+        sc_entry["chunk0_anchor_metrics"] = c0_self_m
 
         for reg_name, b_mode, tau_val, stg_val, w0_val in regimes:
+            if reg_name not in needed_regs:
+                continue
             chunks_frames = [c0["frames"]]
             tripped_chunks = 0
             latched_boundary = False
             per_chunk = []
 
             for ch_i in range(1, cfg.num_chunks):
-                st = ClosedLoopBreakerState(
-                    mode=b_mode,
-                    threshold_tau=tau_val,
-                    mask_floor_w0=w0_val,
-                    gate_sigma=cfg.gate_sigma,
-                )
-                if latched_boundary and b_mode == "closed_sae" and tau_val < 100.0:
-                    st.latched = True
-                    st.gate_checked = True
                 cond_seq = chunks_frames[-1][-cfg.cond_overlap_frames :]
-                ch = engine.generate_chunk(
-                    b,
-                    seed=sc.seed + ch_i * 1000,
-                    cond_frames=cond_seq,
-                    breaker=breaker if b_mode != "unsteered" else None,
-                    anchor=anchor,
-                    breaker_state=st,
-                    stg_scale=stg_val,
-                )
-                if st.latched and tau_val < 100.0:
-                    tripped_chunks += 1
-                    latched_boundary = True
-                chunks_frames.append(ch["frames"])
-                m = asdict(evaluator.evaluate_chunk(c0["frames"], ch["frames"][cfg.cond_overlap_frames :], sc.prompt))
-                m["chunk_idx"] = ch_i
-                m["latched"] = bool(st.latched and tau_val < 100.0)
-                m["gate_score_sigma_075"] = round(float(st.peak_drift_score), 5)
-                per_chunk.append(m)
+                base_seed = sc.seed + ch_i * 1000
+
+                if b_mode == "early_abort_sae":
+                    # Step-12 (sigma=0.58) Zero-Decode Layer-16 SAE Early-Abort & Seed Resampling!
+                    st0 = ClosedLoopBreakerState(
+                        mode="closed_sae",
+                        threshold_tau=tau_val,
+                        dual_gate_sigmas=(0.88, 0.75, 0.62),
+                        monitor_only=True,
+                    )
+                    ch_try0 = engine.generate_chunk(
+                        b,
+                        seed=base_seed,
+                        cond_frames=cond_seq,
+                        breaker=breaker,
+                        anchor=anchor,
+                        breaker_state=st0,
+                        early_abort_sigma=0.58,
+                        abort_only_if_latched=True,
+                    )
+                    s0 = 0.5 * st0.gate_scores_by_sigma.get(0.75, st0.peak_drift_score) + 0.5 * st0.gate_scores_by_sigma.get(0.62, st0.peak_drift_score)
+                    cand_scores = [float(s0)]
+                    chosen_k = 0
+                    steps_used = cfg.num_inference_steps
+
+                    if not ch_try0.get("aborted_early"):
+                        # Zero benign tax: Candidate 0 stayed faithful (<= tau_sae) and finished in 1 single unsteered pass!
+                        ch = ch_try0
+                        st_final = st0
+                        did_latch = False
+                    else:
+                        # Candidate 0 tripped (> tau_sae) & aborted early at sigma=0.58 (~12 steps, 0 VAE decodes)!
+                        tripped_chunks += 1
+                        did_latch = True
+                        for k_idx in range(1, max(2, k_resample)):
+                            stk = ClosedLoopBreakerState(
+                                mode="closed_sae",
+                                threshold_tau=999.0,
+                                dual_gate_sigmas=(0.88, 0.75, 0.62),
+                                monitor_only=True,
+                            )
+                            _ = engine.generate_chunk(
+                                b,
+                                seed=base_seed + k_idx * 7919,
+                                cond_frames=cond_seq,
+                                breaker=breaker,
+                                anchor=anchor,
+                                breaker_state=stk,
+                                early_abort_sigma=0.58,
+                                abort_only_if_latched=False,
+                            )
+                            sk = 0.5 * stk.gate_scores_by_sigma.get(0.75, stk.peak_drift_score) + 0.5 * stk.gate_scores_by_sigma.get(0.62, stk.peak_drift_score)
+                            cand_scores.append(float(sk))
+
+                        chosen_k = int(np.argmin(cand_scores))
+                        best_score = cand_scores[chosen_k]
+                        steps_used = 12 * len(cand_scores) + cfg.num_inference_steps
+                        st_final = ClosedLoopBreakerState(
+                            mode="closed_sae",
+                            threshold_tau=tau_val,
+                            mask_floor_w0=0.08 if sc.taxonomy == "character_identity" else 0.72,
+                            dual_gate_sigmas=(0.88, 0.75, 0.62),
+                            monitor_only=bool(best_score <= tau_val),
+                        )
+                        ch = engine.generate_chunk(
+                            b,
+                            seed=base_seed + chosen_k * 7919,
+                            cond_frames=cond_seq,
+                            breaker=breaker,
+                            anchor=anchor,
+                            breaker_state=st_final,
+                        )
+
+                    chunks_frames.append(ch["frames"])
+                    m = asdict(evaluator.evaluate_chunk(c0["frames"], ch["frames"][cfg.cond_overlap_frames :], sc.prompt))
+                    m["chunk_idx"] = ch_i
+                    m["latched"] = did_latch
+                    m["chosen_seed_k"] = chosen_k
+                    m["candidate_sae_scores"] = [round(x, 4) for x in cand_scores]
+                    m["dit_steps_used"] = steps_used
+                    m["gate_score_sigma_075"] = round(float(st_final.gate_scores_by_sigma.get(0.75, st_final.peak_drift_score)), 5)
+                    m["gate_scores_by_sigma"] = {str(k): v for k, v in st_final.gate_scores_by_sigma.items()}
+                    m["warble_by_sigma"] = {str(k): v for k, v in st_final.warble_by_sigma.items()}
+                    per_chunk.append(m)
+                else:
+                    use_dual = (0.88, 0.75, 0.62) if reg_name == "unsteered" else ()
+                    st = ClosedLoopBreakerState(
+                        mode=b_mode,
+                        threshold_tau=tau_val,
+                        mask_floor_w0=w0_val,
+                        gate_sigma=cfg.gate_sigma,
+                        dual_gate_sigmas=use_dual,
+                    )
+                    if latched_boundary and b_mode == "closed_sae" and tau_val < 100.0:
+                        st.latched = True
+                        st.gate_checked = True
+                    ch = engine.generate_chunk(
+                        b,
+                        seed=base_seed,
+                        cond_frames=cond_seq,
+                        breaker=breaker if b_mode != "unsteered" else None,
+                        anchor=anchor,
+                        breaker_state=st,
+                        stg_scale=stg_val,
+                    )
+                    if st.latched and tau_val < 100.0:
+                        tripped_chunks += 1
+                        latched_boundary = True
+                    chunks_frames.append(ch["frames"])
+                    m = asdict(evaluator.evaluate_chunk(c0["frames"], ch["frames"][cfg.cond_overlap_frames :], sc.prompt))
+                    m["chunk_idx"] = ch_i
+                    m["latched"] = bool(st.latched and tau_val < 100.0)
+                    g75 = st.gate_scores_by_sigma.get(0.75, st.peak_drift_score)
+                    m["gate_score_sigma_075"] = round(float(g75), 5)
+                    if st.gate_scores_by_sigma:
+                        m["gate_scores_by_sigma"] = {str(k): v for k, v in st.gate_scores_by_sigma.items()}
+                    if st.warble_by_sigma:
+                        m["warble_by_sigma"] = {str(k): v for k, v in st.warble_by_sigma.items()}
+                    per_chunk.append(m)
 
             mp4_name = f"{sc.scenario_id}_{sc.taxonomy}_{reg_name}.mp4"
             mp4_path = out_dir / mp4_name
@@ -1277,6 +1399,7 @@ def export_showcase_videos(
 
         manifest["scenarios"][sc.scenario_id] = sc_entry
         manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-        engine.store.push(out_dir)
+        if (sc_i + 1) % 3 == 0 or sc_i == len(selected) - 1:
+            engine.store.push(manifest_path)
 
     return manifest

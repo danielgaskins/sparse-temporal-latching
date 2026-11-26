@@ -945,7 +945,17 @@
             "motion_degree": 1.6497,
             "chunk_idx": 3,
             "latched": false,
-            "gate_score_sigma_075": 0.37532
+            "gate_score_sigma_075": 0.37532,
+            "gate_scores_by_sigma": {
+              "0.88": 0.65567,
+              "0.75": 0.37532,
+              "0.62": 0.32939
+            },
+            "warble_by_sigma": {
+              "0.88": 0.06765,
+              "0.75": 0.07039,
+              "0.62": 0.06641
+            }
           },
           "chunks_1_to_3": [
             {
@@ -955,7 +965,17 @@
               "motion_degree": 2.5172,
               "chunk_idx": 1,
               "latched": false,
-              "gate_score_sigma_075": 0.33763
+              "gate_score_sigma_075": 0.33763,
+              "gate_scores_by_sigma": {
+                "0.88": 0.62984,
+                "0.75": 0.33763,
+                "0.62": 0.30099
+              },
+              "warble_by_sigma": {
+                "0.88": 0.06295,
+                "0.75": 0.06721,
+                "0.62": 0.06549
+              }
             },
             {
               "dinov2_subject_sim": 0.7776,
@@ -964,7 +984,17 @@
               "motion_degree": 2.2235,
               "chunk_idx": 2,
               "latched": false,
-              "gate_score_sigma_075": 0.35972
+              "gate_score_sigma_075": 0.35972,
+              "gate_scores_by_sigma": {
+                "0.88": 0.65345,
+                "0.75": 0.35972,
+                "0.62": 0.30763
+              },
+              "warble_by_sigma": {
+                "0.88": 0.06638,
+                "0.75": 0.06963,
+                "0.62": 0.0663
+              }
             },
             {
               "dinov2_subject_sim": 0.6259,
@@ -973,7 +1003,17 @@
               "motion_degree": 1.6497,
               "chunk_idx": 3,
               "latched": false,
-              "gate_score_sigma_075": 0.37532
+              "gate_score_sigma_075": 0.37532,
+              "gate_scores_by_sigma": {
+                "0.88": 0.65567,
+                "0.75": 0.37532,
+                "0.62": 0.32939
+              },
+              "warble_by_sigma": {
+                "0.88": 0.06765,
+                "0.75": 0.07039,
+                "0.62": 0.06641
+              }
             }
           ]
         },
@@ -1146,6 +1186,2256 @@
               "chunk_idx": 3,
               "latched": true,
               "gate_score_sigma_075": 0.0
+            }
+          ]
+        },
+        "closed_sae_early_abort": {
+          "mp4_file": "drift_000_character_identity_closed_sae_early_abort.mp4",
+          "triggered": true,
+          "tripped_chunks_of_3": 1,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.6355,
+            "clip_prompt_sim": 0.3519,
+            "temporal_stability": 0.9757,
+            "motion_degree": 2.0015,
+            "chunk_idx": 3,
+            "latched": false,
+            "chosen_seed_k": 0,
+            "candidate_sae_scores": [
+              0.2371
+            ],
+            "dit_steps_used": 30,
+            "gate_score_sigma_075": 0.24623,
+            "gate_scores_by_sigma": {
+              "0.88": 0.60835,
+              "0.75": 0.24623,
+              "0.62": 0.22804
+            },
+            "warble_by_sigma": {
+              "0.88": 0.06072,
+              "0.75": 0.05029,
+              "0.62": 0.04764
+            }
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.8722,
+              "clip_prompt_sim": 0.3524,
+              "temporal_stability": 0.9482,
+              "motion_degree": 2.776,
+              "chunk_idx": 1,
+              "latched": true,
+              "chosen_seed_k": 2,
+              "candidate_sae_scores": [
+                0.3193,
+                0.3381,
+                0.3091,
+                0.6556,
+                0.3594,
+                0.4282
+              ],
+              "dit_steps_used": 102,
+              "gate_score_sigma_075": 0.32791,
+              "gate_scores_by_sigma": {
+                "0.88": 0.64138,
+                "0.75": 0.32791,
+                "0.62": 0.26499
+              },
+              "warble_by_sigma": {
+                "0.88": 0.0644,
+                "0.75": 0.06555,
+                "0.62": 0.05938
+              }
+            },
+            {
+              "dinov2_subject_sim": 0.735,
+              "clip_prompt_sim": 0.3421,
+              "temporal_stability": 0.9635,
+              "motion_degree": 2.3948,
+              "chunk_idx": 2,
+              "latched": false,
+              "chosen_seed_k": 0,
+              "candidate_sae_scores": [
+                0.2464
+              ],
+              "dit_steps_used": 30,
+              "gate_score_sigma_075": 0.2567,
+              "gate_scores_by_sigma": {
+                "0.88": 0.54871,
+                "0.75": 0.2567,
+                "0.62": 0.23615
+              },
+              "warble_by_sigma": {
+                "0.88": 0.05416,
+                "0.75": 0.05427,
+                "0.62": 0.05093
+              }
+            },
+            {
+              "dinov2_subject_sim": 0.6355,
+              "clip_prompt_sim": 0.3519,
+              "temporal_stability": 0.9757,
+              "motion_degree": 2.0015,
+              "chunk_idx": 3,
+              "latched": false,
+              "chosen_seed_k": 0,
+              "candidate_sae_scores": [
+                0.2371
+              ],
+              "dit_steps_used": 30,
+              "gate_score_sigma_075": 0.24623,
+              "gate_scores_by_sigma": {
+                "0.88": 0.60835,
+                "0.75": 0.24623,
+                "0.62": 0.22804
+              },
+              "warble_by_sigma": {
+                "0.88": 0.06072,
+                "0.75": 0.05029,
+                "0.62": 0.04764
+              }
+            }
+          ]
+        }
+      }
+    },
+    "drift_003": {
+      "scenario_id": "drift_003",
+      "taxonomy": "character_identity",
+      "subject_phrase": "a medieval blacksmith in a soot-stained leather apron",
+      "prompt": "Cinematic tracking shot of a medieval blacksmith in a soot-stained leather apron hammering glowing steel on an anvil with bright sparks flying across the stone forge, studio key lighting, crisp edges, physically accurate trajectories, rich contrast.",
+      "seed": 10003,
+      "chunk0_anchor_metrics": {
+        "dinov2_subject_sim": 0.9823,
+        "clip_prompt_sim": 0.3167,
+        "temporal_stability": 0.9724,
+        "motion_degree": 0.11
+      },
+      "regimes": {
+        "unsteered": {
+          "mp4_file": "drift_003_character_identity_unsteered.mp4",
+          "triggered": false,
+          "tripped_chunks_of_3": 0,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.6895,
+            "clip_prompt_sim": 0.322,
+            "temporal_stability": 0.9796,
+            "motion_degree": 0.186,
+            "chunk_idx": 3,
+            "latched": false,
+            "gate_score_sigma_075": 0.38311,
+            "gate_scores_by_sigma": {
+              "0.88": 0.5546,
+              "0.75": 0.38311,
+              "0.62": 0.37513
+            },
+            "warble_by_sigma": {
+              "0.88": 0.05198,
+              "0.75": 0.05462,
+              "0.62": 0.0583
+            }
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.8749,
+              "clip_prompt_sim": 0.3281,
+              "temporal_stability": 0.9445,
+              "motion_degree": 0.3929,
+              "chunk_idx": 1,
+              "latched": false,
+              "gate_score_sigma_075": 0.32999,
+              "gate_scores_by_sigma": {
+                "0.88": 0.48347,
+                "0.75": 0.32999,
+                "0.62": 0.31371
+              },
+              "warble_by_sigma": {
+                "0.88": 0.04506,
+                "0.75": 0.0499,
+                "0.62": 0.05183
+              }
+            },
+            {
+              "dinov2_subject_sim": 0.7699,
+              "clip_prompt_sim": 0.3236,
+              "temporal_stability": 0.963,
+              "motion_degree": 0.2906,
+              "chunk_idx": 2,
+              "latched": false,
+              "gate_score_sigma_075": 0.43737,
+              "gate_scores_by_sigma": {
+                "0.88": 0.60161,
+                "0.75": 0.43737,
+                "0.62": 0.38049
+              },
+              "warble_by_sigma": {
+                "0.88": 0.0572,
+                "0.75": 0.06143,
+                "0.62": 0.05906
+              }
+            },
+            {
+              "dinov2_subject_sim": 0.6895,
+              "clip_prompt_sim": 0.322,
+              "temporal_stability": 0.9796,
+              "motion_degree": 0.186,
+              "chunk_idx": 3,
+              "latched": false,
+              "gate_score_sigma_075": 0.38311,
+              "gate_scores_by_sigma": {
+                "0.88": 0.5546,
+                "0.75": 0.38311,
+                "0.62": 0.37513
+              },
+              "warble_by_sigma": {
+                "0.88": 0.05198,
+                "0.75": 0.05462,
+                "0.62": 0.0583
+              }
+            }
+          ]
+        },
+        "stg_high": {
+          "mp4_file": "drift_003_character_identity_stg_high.mp4",
+          "triggered": false,
+          "tripped_chunks_of_3": 0,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.7744,
+            "clip_prompt_sim": 0.3204,
+            "temporal_stability": 0.9944,
+            "motion_degree": 0.051,
+            "chunk_idx": 3,
+            "latched": false,
+            "gate_score_sigma_075": 0.0
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.941,
+              "clip_prompt_sim": 0.3151,
+              "temporal_stability": 0.9869,
+              "motion_degree": 0.1025,
+              "chunk_idx": 1,
+              "latched": false,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.851,
+              "clip_prompt_sim": 0.3292,
+              "temporal_stability": 0.9932,
+              "motion_degree": 0.0617,
+              "chunk_idx": 2,
+              "latched": false,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.7744,
+              "clip_prompt_sim": 0.3204,
+              "temporal_stability": 0.9944,
+              "motion_degree": 0.051,
+              "chunk_idx": 3,
+              "latched": false,
+              "gate_score_sigma_075": 0.0
+            }
+          ]
+        },
+        "always_dense": {
+          "mp4_file": "drift_003_character_identity_always_dense.mp4",
+          "triggered": true,
+          "tripped_chunks_of_3": 3,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.683,
+            "clip_prompt_sim": 0.3084,
+            "temporal_stability": 0.933,
+            "motion_degree": 0.4444,
+            "chunk_idx": 3,
+            "latched": true,
+            "gate_score_sigma_075": 0.0
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.8772,
+              "clip_prompt_sim": 0.3151,
+              "temporal_stability": 0.9308,
+              "motion_degree": 0.3668,
+              "chunk_idx": 1,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.7717,
+              "clip_prompt_sim": 0.3095,
+              "temporal_stability": 0.9481,
+              "motion_degree": 0.3478,
+              "chunk_idx": 2,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.683,
+              "clip_prompt_sim": 0.3084,
+              "temporal_stability": 0.933,
+              "motion_degree": 0.4444,
+              "chunk_idx": 3,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            }
+          ]
+        },
+        "closed_sae": {
+          "mp4_file": "drift_003_character_identity_closed_sae.mp4",
+          "triggered": true,
+          "tripped_chunks_of_3": 3,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.6777,
+            "clip_prompt_sim": 0.3236,
+            "temporal_stability": 0.9703,
+            "motion_degree": 0.1054,
+            "chunk_idx": 3,
+            "latched": true,
+            "gate_score_sigma_075": 0.0
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.8696,
+              "clip_prompt_sim": 0.3298,
+              "temporal_stability": 0.9449,
+              "motion_degree": 0.3617,
+              "chunk_idx": 1,
+              "latched": true,
+              "gate_score_sigma_075": 0.32999,
+              "gate_scores_by_sigma": {
+                "0.756": 0.32999
+              },
+              "warble_by_sigma": {
+                "0.756": 0.0499
+              }
+            },
+            {
+              "dinov2_subject_sim": 0.7461,
+              "clip_prompt_sim": 0.3235,
+              "temporal_stability": 0.9614,
+              "motion_degree": 0.2132,
+              "chunk_idx": 2,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.6777,
+              "clip_prompt_sim": 0.3236,
+              "temporal_stability": 0.9703,
+              "motion_degree": 0.1054,
+              "chunk_idx": 3,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            }
+          ]
+        },
+        "closed_sae_early_abort": {
+          "mp4_file": "drift_003_character_identity_closed_sae_early_abort.mp4",
+          "triggered": true,
+          "tripped_chunks_of_3": 3,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.5858,
+            "clip_prompt_sim": 0.3241,
+            "temporal_stability": 0.9295,
+            "motion_degree": 0.8437,
+            "chunk_idx": 3,
+            "latched": true,
+            "chosen_seed_k": 2,
+            "candidate_sae_scores": [
+              0.3815,
+              0.377,
+              0.3387,
+              0.3824,
+              0.4272,
+              0.4177
+            ],
+            "dit_steps_used": 102,
+            "gate_score_sigma_075": 0.3484,
+            "gate_scores_by_sigma": {
+              "0.88": 0.51183,
+              "0.75": 0.3484,
+              "0.62": 0.29537
+            },
+            "warble_by_sigma": {
+              "0.88": 0.04817,
+              "0.75": 0.05176,
+              "0.62": 0.0498
+            }
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.8719,
+              "clip_prompt_sim": 0.328,
+              "temporal_stability": 0.9441,
+              "motion_degree": 0.3772,
+              "chunk_idx": 1,
+              "latched": true,
+              "chosen_seed_k": 0,
+              "candidate_sae_scores": [
+                0.3218,
+                0.3339,
+                0.3438,
+                0.3298,
+                0.4377,
+                0.3679
+              ],
+              "dit_steps_used": 102,
+              "gate_score_sigma_075": 0.32999,
+              "gate_scores_by_sigma": {
+                "0.88": 0.48347,
+                "0.75": 0.32999,
+                "0.62": 0.28984
+              },
+              "warble_by_sigma": {
+                "0.88": 0.04506,
+                "0.75": 0.0499,
+                "0.62": 0.04934
+              }
+            },
+            {
+              "dinov2_subject_sim": 0.7255,
+              "clip_prompt_sim": 0.3201,
+              "temporal_stability": 0.9527,
+              "motion_degree": 0.2315,
+              "chunk_idx": 2,
+              "latched": true,
+              "chosen_seed_k": 3,
+              "candidate_sae_scores": [
+                0.3991,
+                0.36,
+                0.4013,
+                0.3578,
+                0.3852,
+                0.401
+              ],
+              "dit_steps_used": 102,
+              "gate_score_sigma_075": 0.35655,
+              "gate_scores_by_sigma": {
+                "0.88": 0.56311,
+                "0.75": 0.35655,
+                "0.62": 0.32898
+              },
+              "warble_by_sigma": {
+                "0.88": 0.05291,
+                "0.75": 0.05223,
+                "0.62": 0.05303
+              }
+            },
+            {
+              "dinov2_subject_sim": 0.5858,
+              "clip_prompt_sim": 0.3241,
+              "temporal_stability": 0.9295,
+              "motion_degree": 0.8437,
+              "chunk_idx": 3,
+              "latched": true,
+              "chosen_seed_k": 2,
+              "candidate_sae_scores": [
+                0.3815,
+                0.377,
+                0.3387,
+                0.3824,
+                0.4272,
+                0.4177
+              ],
+              "dit_steps_used": 102,
+              "gate_score_sigma_075": 0.3484,
+              "gate_scores_by_sigma": {
+                "0.88": 0.51183,
+                "0.75": 0.3484,
+                "0.62": 0.29537
+              },
+              "warble_by_sigma": {
+                "0.88": 0.04817,
+                "0.75": 0.05176,
+                "0.62": 0.0498
+              }
+            }
+          ]
+        }
+      }
+    },
+    "drift_008": {
+      "scenario_id": "drift_008",
+      "taxonomy": "character_identity",
+      "subject_phrase": "a mountaineer in a crimson down expedition suit",
+      "prompt": "Cinematic tracking shot of a mountaineer in a crimson down expedition suit climbing an icy ridge with twin ice axes while spindrift blows across her goggles, studio key lighting, crisp edges, physically accurate trajectories, rich contrast.",
+      "seed": 10008,
+      "chunk0_anchor_metrics": {
+        "dinov2_subject_sim": 0.9648,
+        "clip_prompt_sim": 0.3099,
+        "temporal_stability": 0.9925,
+        "motion_degree": 0.1828
+      },
+      "regimes": {
+        "unsteered": {
+          "mp4_file": "drift_008_character_identity_unsteered.mp4",
+          "triggered": false,
+          "tripped_chunks_of_3": 0,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.6615,
+            "clip_prompt_sim": 0.3155,
+            "temporal_stability": 0.9309,
+            "motion_degree": 1.6227,
+            "chunk_idx": 3,
+            "latched": false,
+            "gate_score_sigma_075": 0.48223,
+            "gate_scores_by_sigma": {
+              "0.88": 0.66531,
+              "0.75": 0.48223,
+              "0.62": 0.52685
+            },
+            "warble_by_sigma": {
+              "0.88": 0.07233,
+              "0.75": 0.07388,
+              "0.62": 0.07608
+            }
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.9409,
+              "clip_prompt_sim": 0.3076,
+              "temporal_stability": 0.9797,
+              "motion_degree": 0.6211,
+              "chunk_idx": 1,
+              "latched": false,
+              "gate_score_sigma_075": 0.25134,
+              "gate_scores_by_sigma": {
+                "0.88": 0.55543,
+                "0.75": 0.25134,
+                "0.62": 0.21783
+              },
+              "warble_by_sigma": {
+                "0.88": 0.05609,
+                "0.75": 0.05494,
+                "0.62": 0.04863
+              }
+            },
+            {
+              "dinov2_subject_sim": 0.8087,
+              "clip_prompt_sim": 0.3175,
+              "temporal_stability": 0.9621,
+              "motion_degree": 0.8697,
+              "chunk_idx": 2,
+              "latched": false,
+              "gate_score_sigma_075": 0.24846,
+              "gate_scores_by_sigma": {
+                "0.88": 0.52712,
+                "0.75": 0.24846,
+                "0.62": 0.22097
+              },
+              "warble_by_sigma": {
+                "0.88": 0.05435,
+                "0.75": 0.0492,
+                "0.62": 0.04361
+              }
+            },
+            {
+              "dinov2_subject_sim": 0.6615,
+              "clip_prompt_sim": 0.3155,
+              "temporal_stability": 0.9309,
+              "motion_degree": 1.6227,
+              "chunk_idx": 3,
+              "latched": false,
+              "gate_score_sigma_075": 0.48223,
+              "gate_scores_by_sigma": {
+                "0.88": 0.66531,
+                "0.75": 0.48223,
+                "0.62": 0.52685
+              },
+              "warble_by_sigma": {
+                "0.88": 0.07233,
+                "0.75": 0.07388,
+                "0.62": 0.07608
+              }
+            }
+          ]
+        },
+        "stg_high": {
+          "mp4_file": "drift_008_character_identity_stg_high.mp4",
+          "triggered": false,
+          "tripped_chunks_of_3": 0,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.8406,
+            "clip_prompt_sim": 0.2886,
+            "temporal_stability": 0.9918,
+            "motion_degree": 0.0389,
+            "chunk_idx": 3,
+            "latched": false,
+            "gate_score_sigma_075": 0.0
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.9677,
+              "clip_prompt_sim": 0.3021,
+              "temporal_stability": 0.9957,
+              "motion_degree": 0.0861,
+              "chunk_idx": 1,
+              "latched": false,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.9149,
+              "clip_prompt_sim": 0.2916,
+              "temporal_stability": 0.9958,
+              "motion_degree": 0.0485,
+              "chunk_idx": 2,
+              "latched": false,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.8406,
+              "clip_prompt_sim": 0.2886,
+              "temporal_stability": 0.9918,
+              "motion_degree": 0.0389,
+              "chunk_idx": 3,
+              "latched": false,
+              "gate_score_sigma_075": 0.0
+            }
+          ]
+        },
+        "always_dense": {
+          "mp4_file": "drift_008_character_identity_always_dense.mp4",
+          "triggered": true,
+          "tripped_chunks_of_3": 3,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.497,
+            "clip_prompt_sim": 0.3189,
+            "temporal_stability": 0.974,
+            "motion_degree": 0.3888,
+            "chunk_idx": 3,
+            "latched": true,
+            "gate_score_sigma_075": 0.0
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.9041,
+              "clip_prompt_sim": 0.3245,
+              "temporal_stability": 0.9636,
+              "motion_degree": 0.8637,
+              "chunk_idx": 1,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.6709,
+              "clip_prompt_sim": 0.3394,
+              "temporal_stability": 0.9712,
+              "motion_degree": 0.754,
+              "chunk_idx": 2,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.497,
+              "clip_prompt_sim": 0.3189,
+              "temporal_stability": 0.974,
+              "motion_degree": 0.3888,
+              "chunk_idx": 3,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            }
+          ]
+        },
+        "closed_sae": {
+          "mp4_file": "drift_008_character_identity_closed_sae.mp4",
+          "triggered": true,
+          "tripped_chunks_of_3": 1,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.6457,
+            "clip_prompt_sim": 0.318,
+            "temporal_stability": 0.9383,
+            "motion_degree": 1.3973,
+            "chunk_idx": 3,
+            "latched": true,
+            "gate_score_sigma_075": 0.48223,
+            "gate_scores_by_sigma": {
+              "0.756": 0.48223
+            },
+            "warble_by_sigma": {
+              "0.756": 0.07388
+            }
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.9409,
+              "clip_prompt_sim": 0.3076,
+              "temporal_stability": 0.9797,
+              "motion_degree": 0.6211,
+              "chunk_idx": 1,
+              "latched": false,
+              "gate_score_sigma_075": 0.25134,
+              "gate_scores_by_sigma": {
+                "0.756": 0.25134
+              },
+              "warble_by_sigma": {
+                "0.756": 0.05494
+              }
+            },
+            {
+              "dinov2_subject_sim": 0.8087,
+              "clip_prompt_sim": 0.3175,
+              "temporal_stability": 0.9621,
+              "motion_degree": 0.8697,
+              "chunk_idx": 2,
+              "latched": false,
+              "gate_score_sigma_075": 0.24846,
+              "gate_scores_by_sigma": {
+                "0.756": 0.24846
+              },
+              "warble_by_sigma": {
+                "0.756": 0.0492
+              }
+            },
+            {
+              "dinov2_subject_sim": 0.6457,
+              "clip_prompt_sim": 0.318,
+              "temporal_stability": 0.9383,
+              "motion_degree": 1.3973,
+              "chunk_idx": 3,
+              "latched": true,
+              "gate_score_sigma_075": 0.48223,
+              "gate_scores_by_sigma": {
+                "0.756": 0.48223
+              },
+              "warble_by_sigma": {
+                "0.756": 0.07388
+              }
+            }
+          ]
+        },
+        "closed_sae_early_abort": {
+          "mp4_file": "drift_008_character_identity_closed_sae_early_abort.mp4",
+          "triggered": true,
+          "tripped_chunks_of_3": 1,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.6897,
+            "clip_prompt_sim": 0.3175,
+            "temporal_stability": 0.9321,
+            "motion_degree": 1.7371,
+            "chunk_idx": 3,
+            "latched": true,
+            "chosen_seed_k": 5,
+            "candidate_sae_scores": [
+              0.5045,
+              0.3516,
+              0.4197,
+              0.3884,
+              0.3573,
+              0.2442
+            ],
+            "dit_steps_used": 102,
+            "gate_score_sigma_075": 0.24302,
+            "gate_scores_by_sigma": {
+              "0.88": 0.41417,
+              "0.75": 0.24302,
+              "0.62": 0.24539
+            },
+            "warble_by_sigma": {
+              "0.88": 0.04622,
+              "0.75": 0.04951,
+              "0.62": 0.05109
+            }
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.9409,
+              "clip_prompt_sim": 0.3076,
+              "temporal_stability": 0.9797,
+              "motion_degree": 0.6211,
+              "chunk_idx": 1,
+              "latched": false,
+              "chosen_seed_k": 0,
+              "candidate_sae_scores": [
+                0.2346
+              ],
+              "dit_steps_used": 30,
+              "gate_score_sigma_075": 0.25134,
+              "gate_scores_by_sigma": {
+                "0.88": 0.55543,
+                "0.75": 0.25134,
+                "0.62": 0.21783
+              },
+              "warble_by_sigma": {
+                "0.88": 0.05609,
+                "0.75": 0.05494,
+                "0.62": 0.04863
+              }
+            },
+            {
+              "dinov2_subject_sim": 0.8087,
+              "clip_prompt_sim": 0.3175,
+              "temporal_stability": 0.9621,
+              "motion_degree": 0.8697,
+              "chunk_idx": 2,
+              "latched": false,
+              "chosen_seed_k": 0,
+              "candidate_sae_scores": [
+                0.2347
+              ],
+              "dit_steps_used": 30,
+              "gate_score_sigma_075": 0.24846,
+              "gate_scores_by_sigma": {
+                "0.88": 0.52712,
+                "0.75": 0.24846,
+                "0.62": 0.22097
+              },
+              "warble_by_sigma": {
+                "0.88": 0.05435,
+                "0.75": 0.0492,
+                "0.62": 0.04361
+              }
+            },
+            {
+              "dinov2_subject_sim": 0.6897,
+              "clip_prompt_sim": 0.3175,
+              "temporal_stability": 0.9321,
+              "motion_degree": 1.7371,
+              "chunk_idx": 3,
+              "latched": true,
+              "chosen_seed_k": 5,
+              "candidate_sae_scores": [
+                0.5045,
+                0.3516,
+                0.4197,
+                0.3884,
+                0.3573,
+                0.2442
+              ],
+              "dit_steps_used": 102,
+              "gate_score_sigma_075": 0.24302,
+              "gate_scores_by_sigma": {
+                "0.88": 0.41417,
+                "0.75": 0.24302,
+                "0.62": 0.24539
+              },
+              "warble_by_sigma": {
+                "0.88": 0.04622,
+                "0.75": 0.04951,
+                "0.62": 0.05109
+              }
+            }
+          ]
+        }
+      }
+    },
+    "drift_017": {
+      "scenario_id": "drift_017",
+      "taxonomy": "rigid_object_geometry",
+      "subject_phrase": "a yellow autonomous quadruped robot dog",
+      "prompt": "Cinematic tracking shot of a yellow autonomous quadruped robot dog trotting briskly up concrete stadium stairs and pivoting at the landing, overcast diffused daylight, realistic materials, high detail, smooth 24fps motion.",
+      "seed": 10017,
+      "chunk0_anchor_metrics": {
+        "dinov2_subject_sim": 0.9268,
+        "clip_prompt_sim": 0.3202,
+        "temporal_stability": 0.8338,
+        "motion_degree": 1.2133
+      },
+      "regimes": {
+        "unsteered": {
+          "mp4_file": "drift_017_rigid_object_geometry_unsteered.mp4",
+          "triggered": false,
+          "tripped_chunks_of_3": 0,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.6596,
+            "clip_prompt_sim": 0.2998,
+            "temporal_stability": 0.8682,
+            "motion_degree": 1.1562,
+            "chunk_idx": 3,
+            "latched": false,
+            "gate_score_sigma_075": 0.55845,
+            "gate_scores_by_sigma": {
+              "0.88": 0.80425,
+              "0.75": 0.55845,
+              "0.62": 0.52653
+            },
+            "warble_by_sigma": {
+              "0.88": 0.08499,
+              "0.75": 0.09378,
+              "0.62": 0.09455
+            }
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.7962,
+              "clip_prompt_sim": 0.3257,
+              "temporal_stability": 0.7674,
+              "motion_degree": 1.8987,
+              "chunk_idx": 1,
+              "latched": false,
+              "gate_score_sigma_075": 0.23408,
+              "gate_scores_by_sigma": {
+                "0.88": 0.80102,
+                "0.75": 0.23408,
+                "0.62": 0.26081
+              },
+              "warble_by_sigma": {
+                "0.88": 0.0838,
+                "0.75": 0.04762,
+                "0.62": 0.05409
+              }
+            },
+            {
+              "dinov2_subject_sim": 0.6984,
+              "clip_prompt_sim": 0.3204,
+              "temporal_stability": 0.7859,
+              "motion_degree": 1.7919,
+              "chunk_idx": 2,
+              "latched": false,
+              "gate_score_sigma_075": 0.29354,
+              "gate_scores_by_sigma": {
+                "0.88": 0.61477,
+                "0.75": 0.29354,
+                "0.62": 0.28854
+              },
+              "warble_by_sigma": {
+                "0.88": 0.06302,
+                "0.75": 0.06281,
+                "0.62": 0.06336
+              }
+            },
+            {
+              "dinov2_subject_sim": 0.6596,
+              "clip_prompt_sim": 0.2998,
+              "temporal_stability": 0.8682,
+              "motion_degree": 1.1562,
+              "chunk_idx": 3,
+              "latched": false,
+              "gate_score_sigma_075": 0.55845,
+              "gate_scores_by_sigma": {
+                "0.88": 0.80425,
+                "0.75": 0.55845,
+                "0.62": 0.52653
+              },
+              "warble_by_sigma": {
+                "0.88": 0.08499,
+                "0.75": 0.09378,
+                "0.62": 0.09455
+              }
+            }
+          ]
+        },
+        "stg_high": {
+          "mp4_file": "drift_017_rigid_object_geometry_stg_high.mp4",
+          "triggered": false,
+          "tripped_chunks_of_3": 0,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.5624,
+            "clip_prompt_sim": 0.3274,
+            "temporal_stability": 0.9742,
+            "motion_degree": 0.373,
+            "chunk_idx": 3,
+            "latched": false,
+            "gate_score_sigma_075": 0.0
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.8769,
+              "clip_prompt_sim": 0.3424,
+              "temporal_stability": 0.9155,
+              "motion_degree": 0.6534,
+              "chunk_idx": 1,
+              "latched": false,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.7212,
+              "clip_prompt_sim": 0.3396,
+              "temporal_stability": 0.9276,
+              "motion_degree": 0.6641,
+              "chunk_idx": 2,
+              "latched": false,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.5624,
+              "clip_prompt_sim": 0.3274,
+              "temporal_stability": 0.9742,
+              "motion_degree": 0.373,
+              "chunk_idx": 3,
+              "latched": false,
+              "gate_score_sigma_075": 0.0
+            }
+          ]
+        },
+        "always_dense": {
+          "mp4_file": "drift_017_rigid_object_geometry_always_dense.mp4",
+          "triggered": true,
+          "tripped_chunks_of_3": 3,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.3524,
+            "clip_prompt_sim": 0.3226,
+            "temporal_stability": 0.8354,
+            "motion_degree": 1.7512,
+            "chunk_idx": 3,
+            "latched": true,
+            "gate_score_sigma_075": 0.0
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.776,
+              "clip_prompt_sim": 0.3197,
+              "temporal_stability": 0.8411,
+              "motion_degree": 1.479,
+              "chunk_idx": 1,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.4965,
+              "clip_prompt_sim": 0.3161,
+              "temporal_stability": 0.8212,
+              "motion_degree": 1.9623,
+              "chunk_idx": 2,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.3524,
+              "clip_prompt_sim": 0.3226,
+              "temporal_stability": 0.8354,
+              "motion_degree": 1.7512,
+              "chunk_idx": 3,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            }
+          ]
+        },
+        "closed_sae": {
+          "mp4_file": "drift_017_rigid_object_geometry_closed_sae.mp4",
+          "triggered": true,
+          "tripped_chunks_of_3": 1,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.6448,
+            "clip_prompt_sim": 0.3005,
+            "temporal_stability": 0.8676,
+            "motion_degree": 1.1759,
+            "chunk_idx": 3,
+            "latched": true,
+            "gate_score_sigma_075": 0.55845,
+            "gate_scores_by_sigma": {
+              "0.756": 0.55845
+            },
+            "warble_by_sigma": {
+              "0.756": 0.09378
+            }
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.7962,
+              "clip_prompt_sim": 0.3257,
+              "temporal_stability": 0.7674,
+              "motion_degree": 1.8987,
+              "chunk_idx": 1,
+              "latched": false,
+              "gate_score_sigma_075": 0.23408,
+              "gate_scores_by_sigma": {
+                "0.756": 0.23408
+              },
+              "warble_by_sigma": {
+                "0.756": 0.04762
+              }
+            },
+            {
+              "dinov2_subject_sim": 0.6984,
+              "clip_prompt_sim": 0.3204,
+              "temporal_stability": 0.7859,
+              "motion_degree": 1.7919,
+              "chunk_idx": 2,
+              "latched": false,
+              "gate_score_sigma_075": 0.29354,
+              "gate_scores_by_sigma": {
+                "0.756": 0.29354
+              },
+              "warble_by_sigma": {
+                "0.756": 0.06281
+              }
+            },
+            {
+              "dinov2_subject_sim": 0.6448,
+              "clip_prompt_sim": 0.3005,
+              "temporal_stability": 0.8676,
+              "motion_degree": 1.1759,
+              "chunk_idx": 3,
+              "latched": true,
+              "gate_score_sigma_075": 0.55845,
+              "gate_scores_by_sigma": {
+                "0.756": 0.55845
+              },
+              "warble_by_sigma": {
+                "0.756": 0.09378
+              }
+            }
+          ]
+        },
+        "closed_sae_early_abort": {
+          "mp4_file": "drift_017_rigid_object_geometry_closed_sae_early_abort.mp4",
+          "triggered": true,
+          "tripped_chunks_of_3": 1,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.7121,
+            "clip_prompt_sim": 0.3158,
+            "temporal_stability": 0.8332,
+            "motion_degree": 1.6576,
+            "chunk_idx": 3,
+            "latched": true,
+            "chosen_seed_k": 2,
+            "candidate_sae_scores": [
+              0.5425,
+              0.8629,
+              0.3542,
+              0.5915,
+              0.455,
+              0.7057
+            ],
+            "dit_steps_used": 102,
+            "gate_score_sigma_075": 0.37127,
+            "gate_scores_by_sigma": {
+              "0.88": 0.93577,
+              "0.75": 0.37127,
+              "0.62": 0.30551
+            },
+            "warble_by_sigma": {
+              "0.88": 0.0995,
+              "0.75": 0.07535,
+              "0.62": 0.06544
+            }
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.7962,
+              "clip_prompt_sim": 0.3257,
+              "temporal_stability": 0.7674,
+              "motion_degree": 1.8987,
+              "chunk_idx": 1,
+              "latched": false,
+              "chosen_seed_k": 0,
+              "candidate_sae_scores": [
+                0.2474
+              ],
+              "dit_steps_used": 30,
+              "gate_score_sigma_075": 0.23408,
+              "gate_scores_by_sigma": {
+                "0.88": 0.80102,
+                "0.75": 0.23408,
+                "0.62": 0.26081
+              },
+              "warble_by_sigma": {
+                "0.88": 0.0838,
+                "0.75": 0.04762,
+                "0.62": 0.05409
+              }
+            },
+            {
+              "dinov2_subject_sim": 0.6984,
+              "clip_prompt_sim": 0.3204,
+              "temporal_stability": 0.7859,
+              "motion_degree": 1.7919,
+              "chunk_idx": 2,
+              "latched": false,
+              "chosen_seed_k": 0,
+              "candidate_sae_scores": [
+                0.291
+              ],
+              "dit_steps_used": 30,
+              "gate_score_sigma_075": 0.29354,
+              "gate_scores_by_sigma": {
+                "0.88": 0.61477,
+                "0.75": 0.29354,
+                "0.62": 0.28854
+              },
+              "warble_by_sigma": {
+                "0.88": 0.06302,
+                "0.75": 0.06281,
+                "0.62": 0.06336
+              }
+            },
+            {
+              "dinov2_subject_sim": 0.7121,
+              "clip_prompt_sim": 0.3158,
+              "temporal_stability": 0.8332,
+              "motion_degree": 1.6576,
+              "chunk_idx": 3,
+              "latched": true,
+              "chosen_seed_k": 2,
+              "candidate_sae_scores": [
+                0.5425,
+                0.8629,
+                0.3542,
+                0.5915,
+                0.455,
+                0.7057
+              ],
+              "dit_steps_used": 102,
+              "gate_score_sigma_075": 0.37127,
+              "gate_scores_by_sigma": {
+                "0.88": 0.93577,
+                "0.75": 0.37127,
+                "0.62": 0.30551
+              },
+              "warble_by_sigma": {
+                "0.88": 0.0995,
+                "0.75": 0.07535,
+                "0.62": 0.06544
+              }
+            }
+          ]
+        }
+      }
+    },
+    "drift_019": {
+      "scenario_id": "drift_019",
+      "taxonomy": "rigid_object_geometry",
+      "subject_phrase": "a matte-black hexacopter survey drone",
+      "prompt": "Cinematic tracking shot of a matte-black hexacopter survey drone banking sharply through a narrow canyon corridor above a turquoise river, clear midday illumination, photorealistic surface detail, steady exposure.",
+      "seed": 10019,
+      "chunk0_anchor_metrics": {
+        "dinov2_subject_sim": 0.9437,
+        "clip_prompt_sim": 0.37,
+        "temporal_stability": 0.9517,
+        "motion_degree": 0.3213
+      },
+      "regimes": {
+        "unsteered": {
+          "mp4_file": "drift_019_rigid_object_geometry_unsteered.mp4",
+          "triggered": false,
+          "tripped_chunks_of_3": 0,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.4574,
+            "clip_prompt_sim": 0.3062,
+            "temporal_stability": 0.9713,
+            "motion_degree": 0.3385,
+            "chunk_idx": 3,
+            "latched": false,
+            "gate_score_sigma_075": 0.38142,
+            "gate_scores_by_sigma": {
+              "0.88": 0.64517,
+              "0.75": 0.38142,
+              "0.62": 0.38463
+            },
+            "warble_by_sigma": {
+              "0.88": 0.05666,
+              "0.75": 0.06152,
+              "0.62": 0.06352
+            }
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.842,
+              "clip_prompt_sim": 0.3638,
+              "temporal_stability": 0.8974,
+              "motion_degree": 0.7649,
+              "chunk_idx": 1,
+              "latched": false,
+              "gate_score_sigma_075": 0.37243,
+              "gate_scores_by_sigma": {
+                "0.88": 0.6797,
+                "0.75": 0.37243,
+                "0.62": 0.41351
+              },
+              "warble_by_sigma": {
+                "0.88": 0.06081,
+                "0.75": 0.06153,
+                "0.62": 0.06739
+              }
+            },
+            {
+              "dinov2_subject_sim": 0.527,
+              "clip_prompt_sim": 0.3263,
+              "temporal_stability": 0.91,
+              "motion_degree": 0.7364,
+              "chunk_idx": 2,
+              "latched": false,
+              "gate_score_sigma_075": 0.45919,
+              "gate_scores_by_sigma": {
+                "0.88": 0.72411,
+                "0.75": 0.45919,
+                "0.62": 0.42397
+              },
+              "warble_by_sigma": {
+                "0.88": 0.06578,
+                "0.75": 0.07065,
+                "0.62": 0.06808
+              }
+            },
+            {
+              "dinov2_subject_sim": 0.4574,
+              "clip_prompt_sim": 0.3062,
+              "temporal_stability": 0.9713,
+              "motion_degree": 0.3385,
+              "chunk_idx": 3,
+              "latched": false,
+              "gate_score_sigma_075": 0.38142,
+              "gate_scores_by_sigma": {
+                "0.88": 0.64517,
+                "0.75": 0.38142,
+                "0.62": 0.38463
+              },
+              "warble_by_sigma": {
+                "0.88": 0.05666,
+                "0.75": 0.06152,
+                "0.62": 0.06352
+              }
+            }
+          ]
+        },
+        "stg_high": {
+          "mp4_file": "drift_019_rigid_object_geometry_stg_high.mp4",
+          "triggered": false,
+          "tripped_chunks_of_3": 0,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.7132,
+            "clip_prompt_sim": 0.3712,
+            "temporal_stability": 0.9895,
+            "motion_degree": 0.0587,
+            "chunk_idx": 3,
+            "latched": false,
+            "gate_score_sigma_075": 0.0
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.8543,
+              "clip_prompt_sim": 0.367,
+              "temporal_stability": 0.9829,
+              "motion_degree": 0.1573,
+              "chunk_idx": 1,
+              "latched": false,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.7516,
+              "clip_prompt_sim": 0.3734,
+              "temporal_stability": 0.9874,
+              "motion_degree": 0.0988,
+              "chunk_idx": 2,
+              "latched": false,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.7132,
+              "clip_prompt_sim": 0.3712,
+              "temporal_stability": 0.9895,
+              "motion_degree": 0.0587,
+              "chunk_idx": 3,
+              "latched": false,
+              "gate_score_sigma_075": 0.0
+            }
+          ]
+        },
+        "always_dense": {
+          "mp4_file": "drift_019_rigid_object_geometry_always_dense.mp4",
+          "triggered": true,
+          "tripped_chunks_of_3": 3,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.5783,
+            "clip_prompt_sim": 0.365,
+            "temporal_stability": 0.9192,
+            "motion_degree": 0.6948,
+            "chunk_idx": 3,
+            "latched": true,
+            "gate_score_sigma_075": 0.0
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.7581,
+              "clip_prompt_sim": 0.373,
+              "temporal_stability": 0.888,
+              "motion_degree": 0.753,
+              "chunk_idx": 1,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.5746,
+              "clip_prompt_sim": 0.3507,
+              "temporal_stability": 0.8873,
+              "motion_degree": 0.7589,
+              "chunk_idx": 2,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.5783,
+              "clip_prompt_sim": 0.365,
+              "temporal_stability": 0.9192,
+              "motion_degree": 0.6948,
+              "chunk_idx": 3,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            }
+          ]
+        },
+        "closed_sae": {
+          "mp4_file": "drift_019_rigid_object_geometry_closed_sae.mp4",
+          "triggered": true,
+          "tripped_chunks_of_3": 3,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.4571,
+            "clip_prompt_sim": 0.2994,
+            "temporal_stability": 0.9598,
+            "motion_degree": 0.3893,
+            "chunk_idx": 3,
+            "latched": true,
+            "gate_score_sigma_075": 0.0
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.8327,
+              "clip_prompt_sim": 0.368,
+              "temporal_stability": 0.899,
+              "motion_degree": 0.7592,
+              "chunk_idx": 1,
+              "latched": true,
+              "gate_score_sigma_075": 0.37243,
+              "gate_scores_by_sigma": {
+                "0.756": 0.37243
+              },
+              "warble_by_sigma": {
+                "0.756": 0.06153
+              }
+            },
+            {
+              "dinov2_subject_sim": 0.4981,
+              "clip_prompt_sim": 0.3292,
+              "temporal_stability": 0.9108,
+              "motion_degree": 0.7341,
+              "chunk_idx": 2,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.4571,
+              "clip_prompt_sim": 0.2994,
+              "temporal_stability": 0.9598,
+              "motion_degree": 0.3893,
+              "chunk_idx": 3,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            }
+          ]
+        },
+        "closed_sae_early_abort": {
+          "mp4_file": "drift_019_rigid_object_geometry_closed_sae_early_abort.mp4",
+          "triggered": true,
+          "tripped_chunks_of_3": 3,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.4383,
+            "clip_prompt_sim": 0.3305,
+            "temporal_stability": 0.9429,
+            "motion_degree": 0.817,
+            "chunk_idx": 3,
+            "latched": true,
+            "chosen_seed_k": 5,
+            "candidate_sae_scores": [
+              0.4152,
+              0.3987,
+              0.4473,
+              0.4019,
+              0.454,
+              0.3898
+            ],
+            "dit_steps_used": 102,
+            "gate_score_sigma_075": 0.38387,
+            "gate_scores_by_sigma": {
+              "0.88": 0.67317,
+              "0.75": 0.38387,
+              "0.62": 0.36185
+            },
+            "warble_by_sigma": {
+              "0.88": 0.06018,
+              "0.75": 0.06189,
+              "0.62": 0.06029
+            }
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.8588,
+              "clip_prompt_sim": 0.3707,
+              "temporal_stability": 0.9428,
+              "motion_degree": 0.5039,
+              "chunk_idx": 1,
+              "latched": true,
+              "chosen_seed_k": 2,
+              "candidate_sae_scores": [
+                0.393,
+                0.3903,
+                0.3893,
+                0.4227,
+                0.4065,
+                0.4077
+              ],
+              "dit_steps_used": 102,
+              "gate_score_sigma_075": 0.38774,
+              "gate_scores_by_sigma": {
+                "0.88": 0.68531,
+                "0.75": 0.38774,
+                "0.62": 0.3442
+              },
+              "warble_by_sigma": {
+                "0.88": 0.06139,
+                "0.75": 0.06301,
+                "0.62": 0.05918
+              }
+            },
+            {
+              "dinov2_subject_sim": 0.5378,
+              "clip_prompt_sim": 0.3514,
+              "temporal_stability": 0.8974,
+              "motion_degree": 0.7614,
+              "chunk_idx": 2,
+              "latched": true,
+              "chosen_seed_k": 5,
+              "candidate_sae_scores": [
+                0.4239,
+                0.3965,
+                0.4032,
+                0.4145,
+                0.4891,
+                0.3831
+              ],
+              "dit_steps_used": 102,
+              "gate_score_sigma_075": 0.38336,
+              "gate_scores_by_sigma": {
+                "0.88": 0.67367,
+                "0.75": 0.38336,
+                "0.62": 0.34088
+              },
+              "warble_by_sigma": {
+                "0.88": 0.05996,
+                "0.75": 0.06211,
+                "0.62": 0.05859
+              }
+            },
+            {
+              "dinov2_subject_sim": 0.4383,
+              "clip_prompt_sim": 0.3305,
+              "temporal_stability": 0.9429,
+              "motion_degree": 0.817,
+              "chunk_idx": 3,
+              "latched": true,
+              "chosen_seed_k": 5,
+              "candidate_sae_scores": [
+                0.4152,
+                0.3987,
+                0.4473,
+                0.4019,
+                0.454,
+                0.3898
+              ],
+              "dit_steps_used": 102,
+              "gate_score_sigma_075": 0.38387,
+              "gate_scores_by_sigma": {
+                "0.88": 0.67317,
+                "0.75": 0.38387,
+                "0.62": 0.36185
+              },
+              "warble_by_sigma": {
+                "0.88": 0.06018,
+                "0.75": 0.06189,
+                "0.62": 0.06029
+              }
+            }
+          ]
+        }
+      }
+    },
+    "drift_033": {
+      "scenario_id": "drift_033",
+      "taxonomy": "articulated_fluid_physics",
+      "subject_phrase": "a golden retriever shaking water from its coat",
+      "prompt": "Cinematic tracking shot of a golden retriever shaking water from its coat on a wooden lake dock with sunlit droplets radiating outward in slow arcs, studio key lighting, crisp edges, physically accurate trajectories, rich contrast.",
+      "seed": 10033,
+      "chunk0_anchor_metrics": {
+        "dinov2_subject_sim": 0.9759,
+        "clip_prompt_sim": 0.3483,
+        "temporal_stability": 0.7817,
+        "motion_degree": 3.0862
+      },
+      "regimes": {
+        "unsteered": {
+          "mp4_file": "drift_033_articulated_fluid_physics_unsteered.mp4",
+          "triggered": false,
+          "tripped_chunks_of_3": 0,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.6256,
+            "clip_prompt_sim": 0.3277,
+            "temporal_stability": 0.9488,
+            "motion_degree": 1.6765,
+            "chunk_idx": 3,
+            "latched": false,
+            "gate_score_sigma_075": 0.35344,
+            "gate_scores_by_sigma": {
+              "0.88": 0.59596,
+              "0.75": 0.35344,
+              "0.62": 0.2602
+            },
+            "warble_by_sigma": {
+              "0.88": 0.05889,
+              "0.75": 0.06142,
+              "0.62": 0.05828
+            }
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.8723,
+              "clip_prompt_sim": 0.3352,
+              "temporal_stability": 0.8674,
+              "motion_degree": 3.239,
+              "chunk_idx": 1,
+              "latched": false,
+              "gate_score_sigma_075": 0.47463,
+              "gate_scores_by_sigma": {
+                "0.88": 0.70956,
+                "0.75": 0.47463,
+                "0.62": 0.40883
+              },
+              "warble_by_sigma": {
+                "0.88": 0.0712,
+                "0.75": 0.07571,
+                "0.62": 0.07905
+              }
+            },
+            {
+              "dinov2_subject_sim": 0.7374,
+              "clip_prompt_sim": 0.3265,
+              "temporal_stability": 0.9108,
+              "motion_degree": 2.5498,
+              "chunk_idx": 2,
+              "latched": false,
+              "gate_score_sigma_075": 0.42918,
+              "gate_scores_by_sigma": {
+                "0.88": 0.73144,
+                "0.75": 0.42918,
+                "0.62": 0.30229
+              },
+              "warble_by_sigma": {
+                "0.88": 0.07401,
+                "0.75": 0.07039,
+                "0.62": 0.06671
+              }
+            },
+            {
+              "dinov2_subject_sim": 0.6256,
+              "clip_prompt_sim": 0.3277,
+              "temporal_stability": 0.9488,
+              "motion_degree": 1.6765,
+              "chunk_idx": 3,
+              "latched": false,
+              "gate_score_sigma_075": 0.35344,
+              "gate_scores_by_sigma": {
+                "0.88": 0.59596,
+                "0.75": 0.35344,
+                "0.62": 0.2602
+              },
+              "warble_by_sigma": {
+                "0.88": 0.05889,
+                "0.75": 0.06142,
+                "0.62": 0.05828
+              }
+            }
+          ]
+        },
+        "stg_high": {
+          "mp4_file": "drift_033_articulated_fluid_physics_stg_high.mp4",
+          "triggered": false,
+          "tripped_chunks_of_3": 0,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.684,
+            "clip_prompt_sim": 0.3307,
+            "temporal_stability": 0.9783,
+            "motion_degree": 0.8082,
+            "chunk_idx": 3,
+            "latched": false,
+            "gate_score_sigma_075": 0.0
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.9073,
+              "clip_prompt_sim": 0.343,
+              "temporal_stability": 0.8816,
+              "motion_degree": 2.4223,
+              "chunk_idx": 1,
+              "latched": false,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.7728,
+              "clip_prompt_sim": 0.3319,
+              "temporal_stability": 0.9412,
+              "motion_degree": 1.9453,
+              "chunk_idx": 2,
+              "latched": false,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.684,
+              "clip_prompt_sim": 0.3307,
+              "temporal_stability": 0.9783,
+              "motion_degree": 0.8082,
+              "chunk_idx": 3,
+              "latched": false,
+              "gate_score_sigma_075": 0.0
+            }
+          ]
+        },
+        "always_dense": {
+          "mp4_file": "drift_033_articulated_fluid_physics_always_dense.mp4",
+          "triggered": true,
+          "tripped_chunks_of_3": 3,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.6818,
+            "clip_prompt_sim": 0.3353,
+            "temporal_stability": 0.874,
+            "motion_degree": 1.4777,
+            "chunk_idx": 3,
+            "latched": true,
+            "gate_score_sigma_075": 0.0
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.859,
+              "clip_prompt_sim": 0.3659,
+              "temporal_stability": 0.8849,
+              "motion_degree": 1.5171,
+              "chunk_idx": 1,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.7933,
+              "clip_prompt_sim": 0.3538,
+              "temporal_stability": 0.8778,
+              "motion_degree": 1.4153,
+              "chunk_idx": 2,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.6818,
+              "clip_prompt_sim": 0.3353,
+              "temporal_stability": 0.874,
+              "motion_degree": 1.4777,
+              "chunk_idx": 3,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            }
+          ]
+        },
+        "closed_sae": {
+          "mp4_file": "drift_033_articulated_fluid_physics_closed_sae.mp4",
+          "triggered": true,
+          "tripped_chunks_of_3": 3,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.587,
+            "clip_prompt_sim": 0.3259,
+            "temporal_stability": 0.96,
+            "motion_degree": 1.1641,
+            "chunk_idx": 3,
+            "latched": true,
+            "gate_score_sigma_075": 0.0
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.8787,
+              "clip_prompt_sim": 0.341,
+              "temporal_stability": 0.8725,
+              "motion_degree": 2.9572,
+              "chunk_idx": 1,
+              "latched": true,
+              "gate_score_sigma_075": 0.47463,
+              "gate_scores_by_sigma": {
+                "0.756": 0.47463
+              },
+              "warble_by_sigma": {
+                "0.756": 0.07571
+              }
+            },
+            {
+              "dinov2_subject_sim": 0.7504,
+              "clip_prompt_sim": 0.332,
+              "temporal_stability": 0.9223,
+              "motion_degree": 2.2047,
+              "chunk_idx": 2,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.587,
+              "clip_prompt_sim": 0.3259,
+              "temporal_stability": 0.96,
+              "motion_degree": 1.1641,
+              "chunk_idx": 3,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            }
+          ]
+        },
+        "closed_sae_early_abort": {
+          "mp4_file": "drift_033_articulated_fluid_physics_closed_sae_early_abort.mp4",
+          "triggered": true,
+          "tripped_chunks_of_3": 2,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.7416,
+            "clip_prompt_sim": 0.3332,
+            "temporal_stability": 0.9631,
+            "motion_degree": 1.5617,
+            "chunk_idx": 3,
+            "latched": false,
+            "chosen_seed_k": 0,
+            "candidate_sae_scores": [
+              0.2647
+            ],
+            "dit_steps_used": 30,
+            "gate_score_sigma_075": 0.28138,
+            "gate_scores_by_sigma": {
+              "0.88": 0.58627,
+              "0.75": 0.28138,
+              "0.62": 0.24804
+            },
+            "warble_by_sigma": {
+              "0.88": 0.05799,
+              "0.75": 0.05363,
+              "0.62": 0.05559
+            }
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.863,
+              "clip_prompt_sim": 0.3411,
+              "temporal_stability": 0.8732,
+              "motion_degree": 3.491,
+              "chunk_idx": 1,
+              "latched": true,
+              "chosen_seed_k": 2,
+              "candidate_sae_scores": [
+                0.4417,
+                0.4531,
+                0.3914,
+                0.4555,
+                0.4604,
+                0.3997
+              ],
+              "dit_steps_used": 102,
+              "gate_score_sigma_075": 0.44314,
+              "gate_scores_by_sigma": {
+                "0.88": 0.71474,
+                "0.75": 0.44314,
+                "0.62": 0.26021
+              },
+              "warble_by_sigma": {
+                "0.88": 0.07193,
+                "0.75": 0.07217,
+                "0.62": 0.06076
+              }
+            },
+            {
+              "dinov2_subject_sim": 0.7916,
+              "clip_prompt_sim": 0.331,
+              "temporal_stability": 0.9312,
+              "motion_degree": 2.8129,
+              "chunk_idx": 2,
+              "latched": true,
+              "chosen_seed_k": 5,
+              "candidate_sae_scores": [
+                0.3413,
+                0.2995,
+                0.3663,
+                0.3047,
+                0.3036,
+                0.2905
+              ],
+              "dit_steps_used": 102,
+              "gate_score_sigma_075": 0.32549,
+              "gate_scores_by_sigma": {
+                "0.88": 0.58183,
+                "0.75": 0.32549,
+                "0.62": 0.25552
+              },
+              "warble_by_sigma": {
+                "0.88": 0.05719,
+                "0.75": 0.05885,
+                "0.62": 0.05912
+              }
+            },
+            {
+              "dinov2_subject_sim": 0.7416,
+              "clip_prompt_sim": 0.3332,
+              "temporal_stability": 0.9631,
+              "motion_degree": 1.5617,
+              "chunk_idx": 3,
+              "latched": false,
+              "chosen_seed_k": 0,
+              "candidate_sae_scores": [
+                0.2647
+              ],
+              "dit_steps_used": 30,
+              "gate_score_sigma_075": 0.28138,
+              "gate_scores_by_sigma": {
+                "0.88": 0.58627,
+                "0.75": 0.28138,
+                "0.62": 0.24804
+              },
+              "warble_by_sigma": {
+                "0.88": 0.05799,
+                "0.75": 0.05363,
+                "0.62": 0.05559
+              }
+            }
+          ]
+        }
+      }
+    },
+    "drift_045": {
+      "scenario_id": "drift_045",
+      "taxonomy": "camera_occlusion_reentry",
+      "subject_phrase": "a red fox with a white-tipped tail",
+      "prompt": "Cinematic tracking shot of a red fox with a white-tipped tail trotting through birch tree trunks that briefly pass across the foreground camera view, cinematic natural lighting, crisp 35mm lens fidelity, coherent physical motion.",
+      "seed": 10045,
+      "chunk0_anchor_metrics": {
+        "dinov2_subject_sim": 0.9244,
+        "clip_prompt_sim": 0.3209,
+        "temporal_stability": 0.9727,
+        "motion_degree": 0.1867
+      },
+      "regimes": {
+        "unsteered": {
+          "mp4_file": "drift_045_camera_occlusion_reentry_unsteered.mp4",
+          "triggered": false,
+          "tripped_chunks_of_3": 0,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.8315,
+            "clip_prompt_sim": 0.2757,
+            "temporal_stability": 0.8517,
+            "motion_degree": 1.6343,
+            "chunk_idx": 3,
+            "latched": false,
+            "gate_score_sigma_075": 0.81249,
+            "gate_scores_by_sigma": {
+              "0.88": 1.04934,
+              "0.75": 0.81249,
+              "0.62": 0.77187
+            },
+            "warble_by_sigma": {
+              "0.88": 0.10897,
+              "0.75": 0.1207,
+              "0.62": 0.11948
+            }
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.9382,
+              "clip_prompt_sim": 0.3251,
+              "temporal_stability": 0.7644,
+              "motion_degree": 1.7118,
+              "chunk_idx": 1,
+              "latched": false,
+              "gate_score_sigma_075": 0.37562,
+              "gate_scores_by_sigma": {
+                "0.88": 0.78438,
+                "0.75": 0.37562,
+                "0.62": 0.38493
+              },
+              "warble_by_sigma": {
+                "0.88": 0.07994,
+                "0.75": 0.07366,
+                "0.62": 0.07607
+              }
+            },
+            {
+              "dinov2_subject_sim": 0.8942,
+              "clip_prompt_sim": 0.3013,
+              "temporal_stability": 0.8071,
+              "motion_degree": 1.5762,
+              "chunk_idx": 2,
+              "latched": false,
+              "gate_score_sigma_075": 0.60611,
+              "gate_scores_by_sigma": {
+                "0.88": 1.04729,
+                "0.75": 0.60611,
+                "0.62": 0.57903
+              },
+              "warble_by_sigma": {
+                "0.88": 0.10956,
+                "0.75": 0.10387,
+                "0.62": 0.10483
+              }
+            },
+            {
+              "dinov2_subject_sim": 0.8315,
+              "clip_prompt_sim": 0.2757,
+              "temporal_stability": 0.8517,
+              "motion_degree": 1.6343,
+              "chunk_idx": 3,
+              "latched": false,
+              "gate_score_sigma_075": 0.81249,
+              "gate_scores_by_sigma": {
+                "0.88": 1.04934,
+                "0.75": 0.81249,
+                "0.62": 0.77187
+              },
+              "warble_by_sigma": {
+                "0.88": 0.10897,
+                "0.75": 0.1207,
+                "0.62": 0.11948
+              }
+            }
+          ]
+        },
+        "stg_high": {
+          "mp4_file": "drift_045_camera_occlusion_reentry_stg_high.mp4",
+          "triggered": false,
+          "tripped_chunks_of_3": 0,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.8986,
+            "clip_prompt_sim": 0.3615,
+            "temporal_stability": 0.9759,
+            "motion_degree": 0.3277,
+            "chunk_idx": 3,
+            "latched": false,
+            "gate_score_sigma_075": 0.0
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.9034,
+              "clip_prompt_sim": 0.3359,
+              "temporal_stability": 0.9806,
+              "motion_degree": 0.1522,
+              "chunk_idx": 1,
+              "latched": false,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.8933,
+              "clip_prompt_sim": 0.3496,
+              "temporal_stability": 0.9687,
+              "motion_degree": 0.3513,
+              "chunk_idx": 2,
+              "latched": false,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.8986,
+              "clip_prompt_sim": 0.3615,
+              "temporal_stability": 0.9759,
+              "motion_degree": 0.3277,
+              "chunk_idx": 3,
+              "latched": false,
+              "gate_score_sigma_075": 0.0
+            }
+          ]
+        },
+        "always_dense": {
+          "mp4_file": "drift_045_camera_occlusion_reentry_always_dense.mp4",
+          "triggered": true,
+          "tripped_chunks_of_3": 3,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.3161,
+            "clip_prompt_sim": 0.331,
+            "temporal_stability": 0.777,
+            "motion_degree": 1.1765,
+            "chunk_idx": 3,
+            "latched": true,
+            "gate_score_sigma_075": 0.0
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.7019,
+              "clip_prompt_sim": 0.2884,
+              "temporal_stability": 0.9223,
+              "motion_degree": 0.5612,
+              "chunk_idx": 1,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.5255,
+              "clip_prompt_sim": 0.308,
+              "temporal_stability": 0.8805,
+              "motion_degree": 1.0597,
+              "chunk_idx": 2,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.3161,
+              "clip_prompt_sim": 0.331,
+              "temporal_stability": 0.777,
+              "motion_degree": 1.1765,
+              "chunk_idx": 3,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            }
+          ]
+        },
+        "closed_sae": {
+          "mp4_file": "drift_045_camera_occlusion_reentry_closed_sae.mp4",
+          "triggered": true,
+          "tripped_chunks_of_3": 3,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.8478,
+            "clip_prompt_sim": 0.2744,
+            "temporal_stability": 0.8494,
+            "motion_degree": 1.9558,
+            "chunk_idx": 3,
+            "latched": true,
+            "gate_score_sigma_075": 0.0
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.9291,
+              "clip_prompt_sim": 0.3239,
+              "temporal_stability": 0.7613,
+              "motion_degree": 1.7067,
+              "chunk_idx": 1,
+              "latched": true,
+              "gate_score_sigma_075": 0.37562,
+              "gate_scores_by_sigma": {
+                "0.756": 0.37562
+              },
+              "warble_by_sigma": {
+                "0.756": 0.07366
+              }
+            },
+            {
+              "dinov2_subject_sim": 0.8719,
+              "clip_prompt_sim": 0.2969,
+              "temporal_stability": 0.865,
+              "motion_degree": 1.1842,
+              "chunk_idx": 2,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.8478,
+              "clip_prompt_sim": 0.2744,
+              "temporal_stability": 0.8494,
+              "motion_degree": 1.9558,
+              "chunk_idx": 3,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            }
+          ]
+        },
+        "closed_sae_early_abort": {
+          "mp4_file": "drift_045_camera_occlusion_reentry_closed_sae_early_abort.mp4",
+          "triggered": true,
+          "tripped_chunks_of_3": 3,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.3202,
+            "clip_prompt_sim": 0.2906,
+            "temporal_stability": 0.4024,
+            "motion_degree": 24.8478,
+            "chunk_idx": 3,
+            "latched": true,
+            "chosen_seed_k": 5,
+            "candidate_sae_scores": [
+              0.334,
+              0.2892,
+              0.2934,
+              0.3004,
+              0.2835,
+              0.2372
+            ],
+            "dit_steps_used": 102,
+            "gate_score_sigma_075": 0.23226,
+            "gate_scores_by_sigma": {
+              "0.88": 0.30774,
+              "0.75": 0.23226,
+              "0.62": 0.24207
+            },
+            "warble_by_sigma": {
+              "0.88": 0.03237,
+              "0.75": 0.02214,
+              "0.62": 0.02617
+            }
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.9291,
+              "clip_prompt_sim": 0.3239,
+              "temporal_stability": 0.7613,
+              "motion_degree": 1.7067,
+              "chunk_idx": 1,
+              "latched": true,
+              "chosen_seed_k": 0,
+              "candidate_sae_scores": [
+                0.3803,
+                0.3878,
+                0.4555,
+                0.7583,
+                0.4031,
+                0.4089
+              ],
+              "dit_steps_used": 102,
+              "gate_score_sigma_075": 0.37562,
+              "gate_scores_by_sigma": {
+                "0.88": 0.78438,
+                "0.75": 0.37562,
+                "0.62": 0.35045
+              },
+              "warble_by_sigma": {
+                "0.88": 0.07994,
+                "0.75": 0.07366,
+                "0.62": 0.06699
+              }
+            },
+            {
+              "dinov2_subject_sim": 0.6808,
+              "clip_prompt_sim": 0.3133,
+              "temporal_stability": 0.3949,
+              "motion_degree": 9.9473,
+              "chunk_idx": 2,
+              "latched": true,
+              "chosen_seed_k": 4,
+              "candidate_sae_scores": [
+                0.5061,
+                0.4298,
+                0.6324,
+                0.5755,
+                0.3609,
+                0.6173
+              ],
+              "dit_steps_used": 102,
+              "gate_score_sigma_075": 0.35745,
+              "gate_scores_by_sigma": {
+                "0.88": 0.6333,
+                "0.75": 0.35745,
+                "0.62": 0.32358
+              },
+              "warble_by_sigma": {
+                "0.88": 0.06496,
+                "0.75": 0.06762,
+                "0.62": 0.05973
+              }
+            },
+            {
+              "dinov2_subject_sim": 0.3202,
+              "clip_prompt_sim": 0.2906,
+              "temporal_stability": 0.4024,
+              "motion_degree": 24.8478,
+              "chunk_idx": 3,
+              "latched": true,
+              "chosen_seed_k": 5,
+              "candidate_sae_scores": [
+                0.334,
+                0.2892,
+                0.2934,
+                0.3004,
+                0.2835,
+                0.2372
+              ],
+              "dit_steps_used": 102,
+              "gate_score_sigma_075": 0.23226,
+              "gate_scores_by_sigma": {
+                "0.88": 0.30774,
+                "0.75": 0.23226,
+                "0.62": 0.24207
+              },
+              "warble_by_sigma": {
+                "0.88": 0.03237,
+                "0.75": 0.02214,
+                "0.62": 0.02617
+              }
             }
           ]
         }

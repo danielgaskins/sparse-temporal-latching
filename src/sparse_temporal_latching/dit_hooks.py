@@ -138,16 +138,19 @@ class ClosedLoopBreakerState:
     dense_step_gain: float = 0.065  # Per-block additive gain for dense baselines across 4 blocks x 12 steps
     mask_floor_w0: float = 0.72  # 0.72 = Smooth Ramp (shear-free), 0.08 = Sharp Silhouette (character identity)
     gate_sigma: float = 0.75
+    dual_gate_sigmas: tuple[float, ...] = ()  # Optional multi-step early-abort SAE scoring e.g. (0.75, 0.62)
     min_steer_sigma: float = 0.24   # Steer across structural + mid-refinement steps sigma in [0.86, 0.24]
     n_cond_tokens: int = 0  # Conditioning overlap tokens at start of sequence (never steered!)
     current_sigma: float = 1.0
     enabled_pass: bool = True  # False during auxiliary STG skip passes
+    monitor_only: bool = False  # Record gate scores & latch flag without modifying residual/attn1 activations
 
     # Telemetry populated during trajectory execution
     gate_checked: bool = False
     latched: bool = False
     peak_drift_score: float = 0.0
     gate_scores_by_sigma: dict[float, float] = field(default_factory=dict)
+    warble_by_sigma: dict[float, float] = field(default_factory=dict)
 
 
 class ClosedLoopTemporalCircuitBreaker:
@@ -273,16 +276,41 @@ class ClosedLoopTemporalCircuitBreaker:
 
                 b_idx = int(self.sae.standardizer.nearest_bin_idx(sigma).item())
 
-                # Evaluate gate on primary_layer strictly at the matched structural gate step sigma ≈ 0.75
+                # Evaluate gate on primary_layer strictly at matched structural gate step(s)
                 if layer_idx == self.primary_layer:
                     if state.mode == "always_dense":
                         state.latched = True
+                    elif state.dual_gate_sigmas:
+                        nearest_gs = min(state.dual_gate_sigmas, key=lambda g: abs(sigma - g))
+                        if abs(sigma - nearest_gs) <= 0.045 and nearest_gs not in state.gate_scores_by_sigma:
+                            if state.mode == "closed_sae":
+                                d_val, f_p = self.compute_sae_drift_distance(
+                                    h_cond, sigma, tracker.latest_mask, anchor, n_cond_tokens=n_cond
+                                )
+                                if self.drift_ids.numel() > 0:
+                                    state.warble_by_sigma[nearest_gs] = round(
+                                        float(f_p[self.drift_ids.to(f_p.device)].mean().item()), 5
+                                    )
+                            else:
+                                d_val = self.compute_dense_drift_distance(
+                                    h_cond, sigma, tracker.latest_mask, anchor, n_cond_tokens=n_cond
+                                )
+                            state.gate_scores_by_sigma[nearest_gs] = round(d_val, 5)
+                            if nearest_gs <= state.gate_sigma + 0.02:
+                                if d_val > state.peak_drift_score:
+                                    state.peak_drift_score = d_val
+                                if d_val > state.threshold_tau:
+                                    state.latched = True
                     elif not state.gate_checked and abs(sigma - state.gate_sigma) <= 0.045:
                         state.gate_checked = True
                         if state.mode == "closed_sae":
-                            d_val, _ = self.compute_sae_drift_distance(
+                            d_val, f_p = self.compute_sae_drift_distance(
                                 h_cond, sigma, tracker.latest_mask, anchor, n_cond_tokens=n_cond
                             )
+                            if self.drift_ids.numel() > 0:
+                                state.warble_by_sigma[round(float(sigma), 3)] = round(
+                                    float(f_p[self.drift_ids.to(f_p.device)].mean().item()), 5
+                                )
                         else:
                             d_val = self.compute_dense_drift_distance(
                                 h_cond, sigma, tracker.latest_mask, anchor, n_cond_tokens=n_cond
@@ -293,7 +321,7 @@ class ClosedLoopTemporalCircuitBreaker:
                         if d_val > state.threshold_tau:
                             state.latched = True
 
-                if not state.latched or layer_idx not in self.steering_layers:
+                if state.monitor_only or not state.latched or layer_idx not in self.steering_layers:
                     return out
 
                 # Subject spatial routing mask `w in [0, 1]^(N_gen, 1)` so background & conditioning frames stay untouched!
@@ -347,6 +375,7 @@ class ClosedLoopTemporalCircuitBreaker:
             def _attn1_hook(_mod: nn.Module, _inp: Any, out: Any):
                 if (
                     not state.enabled_pass
+                    or state.monitor_only
                     or state.mode != "closed_sae"
                     or not state.latched
                     or state.current_sigma < state.min_steer_sigma

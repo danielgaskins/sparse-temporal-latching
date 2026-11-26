@@ -48,6 +48,10 @@ class EncodedPromptBundle:
     subject_token_indices: list[int]
 
 
+class _EarlyAbortDiffusion(Exception):
+    """Internal control-flow signal to halt denoising immediately at `early_abort_sigma` without VAE decoding."""
+
+
 class LTXMechanisticEngine:
     """End-to-end LTX-Video 2B mechanistic probing, Tweedie preview decoding, and closed-loop steering engine."""
 
@@ -187,6 +191,8 @@ class LTXMechanisticEngine:
         breaker_state: ClosedLoopBreakerState | None = None,
         stg_scale: float = 0.0,
         capture_tweedie_sigmas: tuple[float, ...] = (),
+        early_abort_sigma: float | None = None,
+        abort_only_if_latched: bool = False,
     ) -> dict[str, Any]:
         """Run a single 49-frame LTX chunk (unconditioned Chunk 0 or video-conditioned `Extend` Chunk c>=1),
         optionally recording matched-sigma layer activations, Tweedie clean previews, STG guidance, or Circuit-Breaker steering.
@@ -286,6 +292,10 @@ class LTXMechanisticEngine:
                 # inside LTXConditionPipeline's packed latent step we apply temporal-high-pass regularization + attn1 skip hook!
                 pass
 
+            if early_abort_sigma is not None and next_sigma < early_abort_sigma:
+                if not abort_only_if_latched or (breaker_state is not None and breaker_state.latched):
+                    raise _EarlyAbortDiffusion()
+
             if step_index + 1 >= self.cfg.num_inference_steps and torch.cuda.is_available():
                 torch.cuda.empty_cache()
 
@@ -328,6 +338,8 @@ class LTXMechanisticEngine:
             for b_i in self.cfg.steering_layers:
                 stg_handles.append(blocks[b_i].attn1.register_forward_hook(_stg_attn1_boost))
 
+        aborted_early = False
+        out = None
         try:
             if breaker is not None and anchor is not None and breaker_state is not None:
                 with breaker.attach_to_transformer(self.pipe.transformer, tracker, anchor, breaker_state):
@@ -358,13 +370,18 @@ class LTXMechanisticEngine:
                     callback_on_step_end=_on_step_end,
                     **self._cond_kwargs(bundle),
                 )
+        except _EarlyAbortDiffusion:
+            aborted_early = True
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
         finally:
             for h in extra_handles + stg_handles:
                 h.remove()
 
-        frames: list[Image.Image] = list(out.frames[0])
+        frames: list[Image.Image] = [] if (aborted_early or out is None) else list(out.frames[0])
         return {
             "frames": frames,
+            "aborted_early": aborted_early,
             "recorded_acts": recorded_acts,
             "recorded_masks": recorded_masks,
             "tweedie_previews": tweedie_frames_by_sigma,
