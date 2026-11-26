@@ -1155,3 +1155,128 @@ def run_study3_circuit_breaker(
     res_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
     engine.store.push(res_path)
     return summary
+
+
+def export_showcase_videos(
+    cfg: LTXExperimentConfig = DEFAULT_CONFIG,
+    scenario_ids: list[str] | None = None,
+) -> dict[str, Any]:
+    """Export matched-seed 4-chunk (`169`-frame) qualitative comparison videos and per-chunk telemetry
+    across Unsteered `Extend`, High STG (`3.2`), Always-On Dense, and Closed-Loop 16k SAE Circuit Breakers
+    (`w_0 = 0.08` Sharp Mask & `w_0 = 0.72` Smooth Ramp) using a shared Chunk-0 anchor per scenario.
+    """
+    target_ids = scenario_ids or ["drift_002", "drift_047", "drift_016", "drift_015", "drift_000"]
+    s3_path = cfg.local_root / "results" / "study3_circuit_breaker.json"
+    engine = LTXMechanisticEngine(cfg)
+    engine.store.pull_if_missing(s3_path)
+    s3_meta = json.loads(s3_path.read_text(encoding="utf-8")) if s3_path.is_file() else {}
+    tau_sae = float(s3_meta.get("tau_sae", 0.29928))
+
+    sae, attrib = _load_trained_sae(cfg, engine)
+    breaker = ClosedLoopTemporalCircuitBreaker(
+        sae=sae,
+        identity_latent_ids=attrib["identity_latent_ids"],
+        drift_latent_ids=attrib["drift_latent_ids"],
+        primary_layer=cfg.primary_layer,
+        steering_layers=cfg.steering_layers,
+    )
+    evaluator = VideoMetricsEvaluator(str(engine.device))
+    splits = build_benchmark(n_train=cfg.n_sae_train_clips)
+    all_by_id = {sc.scenario_id: sc for sc in splits["eval_drift"] + splits["eval_control"]}
+    selected = [all_by_id[sid] for sid in target_ids if sid in all_by_id]
+    if not selected:
+        raise ValueError(f"No matching scenario_ids found for {target_ids}")
+
+    bundles = engine.preencode_prompts(selected)
+    out_dir = cfg.local_root / "rollouts" / "hero_showcase"
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    regimes = [
+        ("unsteered", "closed_sae", 999.0, 0.0, 0.72),
+        ("stg_high", "unsteered", 999.0, 3.2, 0.72),
+        ("always_dense", "always_dense", 0.0, 0.0, 0.72),
+        ("closed_sae_sharp", "closed_sae", tau_sae, 0.0, 0.08),
+        ("closed_sae", "closed_sae", tau_sae, 0.0, 0.72),
+    ]
+
+    manifest: dict[str, Any] = {"tau_sae": tau_sae, "scenarios": {}}
+    manifest_path = out_dir / "hero_showcase_manifest.json"
+
+    for sc in tqdm(selected, desc="Exporting Hero Qualitative Showcase Videos", mininterval=10.0):
+        b = bundles[sc.scenario_id]
+        c0 = engine.generate_chunk(
+            b,
+            seed=sc.seed,
+            capture_layers=cfg.steering_layers,
+            capture_sigmas=cfg.target_sigmas,
+        )
+        anchor = engine.build_anchor_signature(c0["recorded_acts"], c0["recorded_masks"], sae)
+        c0_self_m = asdict(evaluator.evaluate_chunk(c0["frames"][:24], c0["frames"][24:], sc.prompt))
+
+        sc_entry: dict[str, Any] = {
+            "scenario_id": sc.scenario_id,
+            "taxonomy": sc.taxonomy,
+            "subject_phrase": sc.subject_phrase,
+            "prompt": sc.prompt,
+            "seed": sc.seed,
+            "chunk0_anchor_metrics": c0_self_m,
+            "regimes": {},
+        }
+
+        for reg_name, b_mode, tau_val, stg_val, w0_val in regimes:
+            chunks_frames = [c0["frames"]]
+            tripped_chunks = 0
+            latched_boundary = False
+            per_chunk = []
+
+            for ch_i in range(1, cfg.num_chunks):
+                st = ClosedLoopBreakerState(
+                    mode=b_mode,
+                    threshold_tau=tau_val,
+                    mask_floor_w0=w0_val,
+                    gate_sigma=cfg.gate_sigma,
+                )
+                if latched_boundary and b_mode == "closed_sae" and tau_val < 100.0:
+                    st.latched = True
+                    st.gate_checked = True
+                cond_seq = chunks_frames[-1][-cfg.cond_overlap_frames :]
+                ch = engine.generate_chunk(
+                    b,
+                    seed=sc.seed + ch_i * 1000,
+                    cond_frames=cond_seq,
+                    breaker=breaker if b_mode != "unsteered" else None,
+                    anchor=anchor,
+                    breaker_state=st,
+                    stg_scale=stg_val,
+                )
+                if st.latched and tau_val < 100.0:
+                    tripped_chunks += 1
+                    latched_boundary = True
+                chunks_frames.append(ch["frames"])
+                m = asdict(evaluator.evaluate_chunk(c0["frames"], ch["frames"][cfg.cond_overlap_frames :], sc.prompt))
+                m["chunk_idx"] = ch_i
+                m["latched"] = bool(st.latched and tau_val < 100.0)
+                m["gate_score_sigma_075"] = round(float(st.peak_drift_score), 5)
+                per_chunk.append(m)
+
+            mp4_name = f"{sc.scenario_id}_{sc.taxonomy}_{reg_name}.mp4"
+            mp4_path = out_dir / mp4_name
+            stitch_chunks_to_mp4(
+                chunks_frames,
+                overlap=cfg.cond_overlap_frames,
+                out_path=mp4_path,
+                fps=cfg.fps,
+            )
+            sc_entry["regimes"][reg_name] = {
+                "mp4_file": mp4_name,
+                "triggered": tripped_chunks > 0,
+                "tripped_chunks_of_3": tripped_chunks,
+                "chunk3_final": per_chunk[-1],
+                "chunks_1_to_3": per_chunk,
+            }
+
+        manifest["scenarios"][sc.scenario_id] = sc_entry
+        manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+        engine.store.push(out_dir)
+
+    return manifest

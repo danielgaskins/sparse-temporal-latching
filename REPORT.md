@@ -85,6 +85,10 @@ We show that the exact control-theoretic framework established for preventing co
 | **Articulated / Fluid Physics** | `0.8251` | `0.8509` | **`0.8781`** | `0.7706` | `0.8246` | `0.8198` |
 | **Camera Occlusion Re-Entry** | `0.7646` | **`0.7830`** | `0.7429` | `0.6295` | `0.7803` | `0.7810` (`0.7818` + warble) |
 
+### Qualitative Filmstrip (`Chunk 0` Shared Anchor $\to$ `Chunk 3`, `169` Frames)
+
+![Qualitative Capabilities Showcase](figures/4_qualitative_showcase.png)
+
 ---
 
 ## Reproducibility & Google Drive Artifact Layout

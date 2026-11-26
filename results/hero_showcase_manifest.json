@@ -1,0 +1,1155 @@
+{
+  "tau_sae": 0.29928,
+  "scenarios": {
+    "drift_002": {
+      "scenario_id": "drift_002",
+      "taxonomy": "character_identity",
+      "subject_phrase": "a young marathon runner in a cobalt singlet",
+      "prompt": "Cinematic tracking shot of a young marathon runner in a cobalt singlet sprinting down a rain-slicked Tokyo boulevard at dusk as neon signs reflect off puddles, overcast diffused daylight, realistic materials, high detail, smooth 24fps motion.",
+      "seed": 10002,
+      "chunk0_anchor_metrics": {
+        "dinov2_subject_sim": 0.9455,
+        "clip_prompt_sim": 0.3716,
+        "temporal_stability": 0.9278,
+        "motion_degree": 0.5871
+      },
+      "regimes": {
+        "unsteered": {
+          "mp4_file": "drift_002_character_identity_unsteered.mp4",
+          "triggered": false,
+          "tripped_chunks_of_3": 0,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.8632,
+            "clip_prompt_sim": 0.4045,
+            "temporal_stability": 0.9507,
+            "motion_degree": 0.4845,
+            "chunk_idx": 3,
+            "latched": false,
+            "gate_score_sigma_075": 0.3161
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.9309,
+              "clip_prompt_sim": 0.3563,
+              "temporal_stability": 0.9389,
+              "motion_degree": 0.9614,
+              "chunk_idx": 1,
+              "latched": false,
+              "gate_score_sigma_075": 0.18076
+            },
+            {
+              "dinov2_subject_sim": 0.8764,
+              "clip_prompt_sim": 0.3759,
+              "temporal_stability": 0.8368,
+              "motion_degree": 1.2814,
+              "chunk_idx": 2,
+              "latched": false,
+              "gate_score_sigma_075": 0.18021
+            },
+            {
+              "dinov2_subject_sim": 0.8632,
+              "clip_prompt_sim": 0.4045,
+              "temporal_stability": 0.9507,
+              "motion_degree": 0.4845,
+              "chunk_idx": 3,
+              "latched": false,
+              "gate_score_sigma_075": 0.3161
+            }
+          ]
+        },
+        "stg_high": {
+          "mp4_file": "drift_002_character_identity_stg_high.mp4",
+          "triggered": false,
+          "tripped_chunks_of_3": 0,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.8072,
+            "clip_prompt_sim": 0.3588,
+            "temporal_stability": 0.9872,
+            "motion_degree": 0.134,
+            "chunk_idx": 3,
+            "latched": false,
+            "gate_score_sigma_075": 0.0
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.9106,
+              "clip_prompt_sim": 0.3557,
+              "temporal_stability": 0.9488,
+              "motion_degree": 0.645,
+              "chunk_idx": 1,
+              "latched": false,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.8702,
+              "clip_prompt_sim": 0.3475,
+              "temporal_stability": 0.9786,
+              "motion_degree": 0.2484,
+              "chunk_idx": 2,
+              "latched": false,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.8072,
+              "clip_prompt_sim": 0.3588,
+              "temporal_stability": 0.9872,
+              "motion_degree": 0.134,
+              "chunk_idx": 3,
+              "latched": false,
+              "gate_score_sigma_075": 0.0
+            }
+          ]
+        },
+        "always_dense": {
+          "mp4_file": "drift_002_character_identity_always_dense.mp4",
+          "triggered": true,
+          "tripped_chunks_of_3": 3,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.6208,
+            "clip_prompt_sim": 0.357,
+            "temporal_stability": 0.9485,
+            "motion_degree": 0.2794,
+            "chunk_idx": 3,
+            "latched": true,
+            "gate_score_sigma_075": 0.0
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.8716,
+              "clip_prompt_sim": 0.3692,
+              "temporal_stability": 0.9185,
+              "motion_degree": 1.3223,
+              "chunk_idx": 1,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.7073,
+              "clip_prompt_sim": 0.3686,
+              "temporal_stability": 0.9494,
+              "motion_degree": 0.3387,
+              "chunk_idx": 2,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.6208,
+              "clip_prompt_sim": 0.357,
+              "temporal_stability": 0.9485,
+              "motion_degree": 0.2794,
+              "chunk_idx": 3,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            }
+          ]
+        },
+        "closed_sae_sharp": {
+          "mp4_file": "drift_002_character_identity_closed_sae_sharp.mp4",
+          "triggered": true,
+          "tripped_chunks_of_3": 1,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.869,
+            "clip_prompt_sim": 0.4075,
+            "temporal_stability": 0.9521,
+            "motion_degree": 0.4936,
+            "chunk_idx": 3,
+            "latched": true,
+            "gate_score_sigma_075": 0.3161
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.9309,
+              "clip_prompt_sim": 0.3563,
+              "temporal_stability": 0.9389,
+              "motion_degree": 0.9614,
+              "chunk_idx": 1,
+              "latched": false,
+              "gate_score_sigma_075": 0.18076
+            },
+            {
+              "dinov2_subject_sim": 0.8764,
+              "clip_prompt_sim": 0.3759,
+              "temporal_stability": 0.8368,
+              "motion_degree": 1.2814,
+              "chunk_idx": 2,
+              "latched": false,
+              "gate_score_sigma_075": 0.18021
+            },
+            {
+              "dinov2_subject_sim": 0.869,
+              "clip_prompt_sim": 0.4075,
+              "temporal_stability": 0.9521,
+              "motion_degree": 0.4936,
+              "chunk_idx": 3,
+              "latched": true,
+              "gate_score_sigma_075": 0.3161
+            }
+          ]
+        },
+        "closed_sae": {
+          "mp4_file": "drift_002_character_identity_closed_sae.mp4",
+          "triggered": true,
+          "tripped_chunks_of_3": 1,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.8729,
+            "clip_prompt_sim": 0.4069,
+            "temporal_stability": 0.9522,
+            "motion_degree": 0.4914,
+            "chunk_idx": 3,
+            "latched": true,
+            "gate_score_sigma_075": 0.3161
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.9309,
+              "clip_prompt_sim": 0.3563,
+              "temporal_stability": 0.9389,
+              "motion_degree": 0.9614,
+              "chunk_idx": 1,
+              "latched": false,
+              "gate_score_sigma_075": 0.18076
+            },
+            {
+              "dinov2_subject_sim": 0.8764,
+              "clip_prompt_sim": 0.3759,
+              "temporal_stability": 0.8368,
+              "motion_degree": 1.2814,
+              "chunk_idx": 2,
+              "latched": false,
+              "gate_score_sigma_075": 0.18021
+            },
+            {
+              "dinov2_subject_sim": 0.8729,
+              "clip_prompt_sim": 0.4069,
+              "temporal_stability": 0.9522,
+              "motion_degree": 0.4914,
+              "chunk_idx": 3,
+              "latched": true,
+              "gate_score_sigma_075": 0.3161
+            }
+          ]
+        }
+      }
+    },
+    "drift_047": {
+      "scenario_id": "drift_047",
+      "taxonomy": "camera_occlusion_reentry",
+      "subject_phrase": "a scuba diver in a silver wetsuit",
+      "prompt": "Cinematic tracking shot of a scuba diver in a silver wetsuit swimming behind swaying kelp fronds and re-emerging into open blue water, overcast diffused daylight, realistic materials, high detail, smooth 24fps motion.",
+      "seed": 10047,
+      "chunk0_anchor_metrics": {
+        "dinov2_subject_sim": 0.9774,
+        "clip_prompt_sim": 0.3301,
+        "temporal_stability": 0.9884,
+        "motion_degree": 0.4593
+      },
+      "regimes": {
+        "unsteered": {
+          "mp4_file": "drift_047_camera_occlusion_reentry_unsteered.mp4",
+          "triggered": false,
+          "tripped_chunks_of_3": 0,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.8674,
+            "clip_prompt_sim": 0.3438,
+            "temporal_stability": 0.9953,
+            "motion_degree": 0.2119,
+            "chunk_idx": 3,
+            "latched": false,
+            "gate_score_sigma_075": 0.38104
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.9583,
+              "clip_prompt_sim": 0.3358,
+              "temporal_stability": 0.9912,
+              "motion_degree": 0.4365,
+              "chunk_idx": 1,
+              "latched": false,
+              "gate_score_sigma_075": 0.56393
+            },
+            {
+              "dinov2_subject_sim": 0.9078,
+              "clip_prompt_sim": 0.3441,
+              "temporal_stability": 0.9925,
+              "motion_degree": 0.4696,
+              "chunk_idx": 2,
+              "latched": false,
+              "gate_score_sigma_075": 0.49231
+            },
+            {
+              "dinov2_subject_sim": 0.8674,
+              "clip_prompt_sim": 0.3438,
+              "temporal_stability": 0.9953,
+              "motion_degree": 0.2119,
+              "chunk_idx": 3,
+              "latched": false,
+              "gate_score_sigma_075": 0.38104
+            }
+          ]
+        },
+        "stg_high": {
+          "mp4_file": "drift_047_camera_occlusion_reentry_stg_high.mp4",
+          "triggered": false,
+          "tripped_chunks_of_3": 0,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.8759,
+            "clip_prompt_sim": 0.3185,
+            "temporal_stability": 0.995,
+            "motion_degree": 0.1751,
+            "chunk_idx": 3,
+            "latched": false,
+            "gate_score_sigma_075": 0.0
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.961,
+              "clip_prompt_sim": 0.3344,
+              "temporal_stability": 0.9926,
+              "motion_degree": 0.2629,
+              "chunk_idx": 1,
+              "latched": false,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.9238,
+              "clip_prompt_sim": 0.3336,
+              "temporal_stability": 0.994,
+              "motion_degree": 0.226,
+              "chunk_idx": 2,
+              "latched": false,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.8759,
+              "clip_prompt_sim": 0.3185,
+              "temporal_stability": 0.995,
+              "motion_degree": 0.1751,
+              "chunk_idx": 3,
+              "latched": false,
+              "gate_score_sigma_075": 0.0
+            }
+          ]
+        },
+        "always_dense": {
+          "mp4_file": "drift_047_camera_occlusion_reentry_always_dense.mp4",
+          "triggered": true,
+          "tripped_chunks_of_3": 3,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.8486,
+            "clip_prompt_sim": 0.3347,
+            "temporal_stability": 0.9863,
+            "motion_degree": 0.4743,
+            "chunk_idx": 3,
+            "latched": true,
+            "gate_score_sigma_075": 0.0
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.9645,
+              "clip_prompt_sim": 0.3403,
+              "temporal_stability": 0.9846,
+              "motion_degree": 0.506,
+              "chunk_idx": 1,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.9064,
+              "clip_prompt_sim": 0.3277,
+              "temporal_stability": 0.9802,
+              "motion_degree": 0.6759,
+              "chunk_idx": 2,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.8486,
+              "clip_prompt_sim": 0.3347,
+              "temporal_stability": 0.9863,
+              "motion_degree": 0.4743,
+              "chunk_idx": 3,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            }
+          ]
+        },
+        "closed_sae_sharp": {
+          "mp4_file": "drift_047_camera_occlusion_reentry_closed_sae_sharp.mp4",
+          "triggered": true,
+          "tripped_chunks_of_3": 3,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.8939,
+            "clip_prompt_sim": 0.3374,
+            "temporal_stability": 0.9934,
+            "motion_degree": 0.4379,
+            "chunk_idx": 3,
+            "latched": true,
+            "gate_score_sigma_075": 0.0
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.9594,
+              "clip_prompt_sim": 0.3326,
+              "temporal_stability": 0.9913,
+              "motion_degree": 0.4261,
+              "chunk_idx": 1,
+              "latched": true,
+              "gate_score_sigma_075": 0.56393
+            },
+            {
+              "dinov2_subject_sim": 0.9211,
+              "clip_prompt_sim": 0.336,
+              "temporal_stability": 0.993,
+              "motion_degree": 0.4523,
+              "chunk_idx": 2,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.8939,
+              "clip_prompt_sim": 0.3374,
+              "temporal_stability": 0.9934,
+              "motion_degree": 0.4379,
+              "chunk_idx": 3,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            }
+          ]
+        },
+        "closed_sae": {
+          "mp4_file": "drift_047_camera_occlusion_reentry_closed_sae.mp4",
+          "triggered": true,
+          "tripped_chunks_of_3": 3,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.9042,
+            "clip_prompt_sim": 0.3475,
+            "temporal_stability": 0.9926,
+            "motion_degree": 0.5339,
+            "chunk_idx": 3,
+            "latched": true,
+            "gate_score_sigma_075": 0.0
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.9621,
+              "clip_prompt_sim": 0.3315,
+              "temporal_stability": 0.9914,
+              "motion_degree": 0.4259,
+              "chunk_idx": 1,
+              "latched": true,
+              "gate_score_sigma_075": 0.56393
+            },
+            {
+              "dinov2_subject_sim": 0.9289,
+              "clip_prompt_sim": 0.3349,
+              "temporal_stability": 0.9933,
+              "motion_degree": 0.4476,
+              "chunk_idx": 2,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.9042,
+              "clip_prompt_sim": 0.3475,
+              "temporal_stability": 0.9926,
+              "motion_degree": 0.5339,
+              "chunk_idx": 3,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            }
+          ]
+        }
+      }
+    },
+    "drift_016": {
+      "scenario_id": "drift_016",
+      "taxonomy": "rigid_object_geometry",
+      "subject_phrase": "a brushed-aluminum espresso machine with twin pressure gauges",
+      "prompt": "Cinematic tracking shot of a brushed-aluminum espresso machine with twin pressure gauges pulling a rich crema shot as camera slowly orbits the steam wand, golden hour sidelight, sharp textures, natural camera dynamics, high temporal stability.",
+      "seed": 10016,
+      "chunk0_anchor_metrics": {
+        "dinov2_subject_sim": 0.9464,
+        "clip_prompt_sim": 0.3443,
+        "temporal_stability": 0.935,
+        "motion_degree": 1.1729
+      },
+      "regimes": {
+        "unsteered": {
+          "mp4_file": "drift_016_rigid_object_geometry_unsteered.mp4",
+          "triggered": false,
+          "tripped_chunks_of_3": 0,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.8088,
+            "clip_prompt_sim": 0.3373,
+            "temporal_stability": 0.986,
+            "motion_degree": 0.4284,
+            "chunk_idx": 3,
+            "latched": false,
+            "gate_score_sigma_075": 0.2785
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.8918,
+              "clip_prompt_sim": 0.3425,
+              "temporal_stability": 0.9302,
+              "motion_degree": 1.3443,
+              "chunk_idx": 1,
+              "latched": false,
+              "gate_score_sigma_075": 0.39273
+            },
+            {
+              "dinov2_subject_sim": 0.8622,
+              "clip_prompt_sim": 0.3371,
+              "temporal_stability": 0.9581,
+              "motion_degree": 1.0226,
+              "chunk_idx": 2,
+              "latched": false,
+              "gate_score_sigma_075": 0.44389
+            },
+            {
+              "dinov2_subject_sim": 0.8088,
+              "clip_prompt_sim": 0.3373,
+              "temporal_stability": 0.986,
+              "motion_degree": 0.4284,
+              "chunk_idx": 3,
+              "latched": false,
+              "gate_score_sigma_075": 0.2785
+            }
+          ]
+        },
+        "stg_high": {
+          "mp4_file": "drift_016_rigid_object_geometry_stg_high.mp4",
+          "triggered": false,
+          "tripped_chunks_of_3": 0,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.4172,
+            "clip_prompt_sim": 0.3096,
+            "temporal_stability": 0.9794,
+            "motion_degree": 0.7475,
+            "chunk_idx": 3,
+            "latched": false,
+            "gate_score_sigma_075": 0.0
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.7819,
+              "clip_prompt_sim": 0.3355,
+              "temporal_stability": 0.9596,
+              "motion_degree": 0.8841,
+              "chunk_idx": 1,
+              "latched": false,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.5072,
+              "clip_prompt_sim": 0.2908,
+              "temporal_stability": 0.9702,
+              "motion_degree": 0.9057,
+              "chunk_idx": 2,
+              "latched": false,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.4172,
+              "clip_prompt_sim": 0.3096,
+              "temporal_stability": 0.9794,
+              "motion_degree": 0.7475,
+              "chunk_idx": 3,
+              "latched": false,
+              "gate_score_sigma_075": 0.0
+            }
+          ]
+        },
+        "always_dense": {
+          "mp4_file": "drift_016_rigid_object_geometry_always_dense.mp4",
+          "triggered": true,
+          "tripped_chunks_of_3": 3,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.5845,
+            "clip_prompt_sim": 0.3233,
+            "temporal_stability": 0.9338,
+            "motion_degree": 1.6408,
+            "chunk_idx": 3,
+            "latched": true,
+            "gate_score_sigma_075": 0.0
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.8559,
+              "clip_prompt_sim": 0.3449,
+              "temporal_stability": 0.957,
+              "motion_degree": 1.0305,
+              "chunk_idx": 1,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.8009,
+              "clip_prompt_sim": 0.3439,
+              "temporal_stability": 0.9655,
+              "motion_degree": 0.7926,
+              "chunk_idx": 2,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.5845,
+              "clip_prompt_sim": 0.3233,
+              "temporal_stability": 0.9338,
+              "motion_degree": 1.6408,
+              "chunk_idx": 3,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            }
+          ]
+        },
+        "closed_sae_sharp": {
+          "mp4_file": "drift_016_rigid_object_geometry_closed_sae_sharp.mp4",
+          "triggered": true,
+          "tripped_chunks_of_3": 3,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.8051,
+            "clip_prompt_sim": 0.3393,
+            "temporal_stability": 0.9871,
+            "motion_degree": 0.4108,
+            "chunk_idx": 3,
+            "latched": true,
+            "gate_score_sigma_075": 0.0
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.8908,
+              "clip_prompt_sim": 0.3428,
+              "temporal_stability": 0.9326,
+              "motion_degree": 1.3441,
+              "chunk_idx": 1,
+              "latched": true,
+              "gate_score_sigma_075": 0.39273
+            },
+            {
+              "dinov2_subject_sim": 0.8545,
+              "clip_prompt_sim": 0.3352,
+              "temporal_stability": 0.9596,
+              "motion_degree": 1.0383,
+              "chunk_idx": 2,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.8051,
+              "clip_prompt_sim": 0.3393,
+              "temporal_stability": 0.9871,
+              "motion_degree": 0.4108,
+              "chunk_idx": 3,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            }
+          ]
+        },
+        "closed_sae": {
+          "mp4_file": "drift_016_rigid_object_geometry_closed_sae.mp4",
+          "triggered": true,
+          "tripped_chunks_of_3": 3,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.797,
+            "clip_prompt_sim": 0.3372,
+            "temporal_stability": 0.9874,
+            "motion_degree": 0.4155,
+            "chunk_idx": 3,
+            "latched": true,
+            "gate_score_sigma_075": 0.0
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.8899,
+              "clip_prompt_sim": 0.3439,
+              "temporal_stability": 0.9333,
+              "motion_degree": 1.3437,
+              "chunk_idx": 1,
+              "latched": true,
+              "gate_score_sigma_075": 0.39273
+            },
+            {
+              "dinov2_subject_sim": 0.8449,
+              "clip_prompt_sim": 0.3342,
+              "temporal_stability": 0.9612,
+              "motion_degree": 1.0378,
+              "chunk_idx": 2,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.797,
+              "clip_prompt_sim": 0.3372,
+              "temporal_stability": 0.9874,
+              "motion_degree": 0.4155,
+              "chunk_idx": 3,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            }
+          ]
+        }
+      }
+    },
+    "drift_015": {
+      "scenario_id": "drift_015",
+      "taxonomy": "rigid_object_geometry",
+      "subject_phrase": "a cherry-red 1967 coupe with chrome bumpers",
+      "prompt": "Cinematic tracking shot of a cherry-red 1967 coupe with chrome bumpers cruising along a coastal cliff highway, rounding sharp bends above crashing surf, cinematic natural lighting, crisp 35mm lens fidelity, coherent physical motion.",
+      "seed": 10015,
+      "chunk0_anchor_metrics": {
+        "dinov2_subject_sim": 0.9894,
+        "clip_prompt_sim": 0.3589,
+        "temporal_stability": 0.9406,
+        "motion_degree": 1.5615
+      },
+      "regimes": {
+        "unsteered": {
+          "mp4_file": "drift_015_rigid_object_geometry_unsteered.mp4",
+          "triggered": false,
+          "tripped_chunks_of_3": 0,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.9271,
+            "clip_prompt_sim": 0.3427,
+            "temporal_stability": 0.9827,
+            "motion_degree": 0.4241,
+            "chunk_idx": 3,
+            "latched": false,
+            "gate_score_sigma_075": 0.16264
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.9827,
+              "clip_prompt_sim": 0.359,
+              "temporal_stability": 0.9643,
+              "motion_degree": 1.6586,
+              "chunk_idx": 1,
+              "latched": false,
+              "gate_score_sigma_075": 0.22979
+            },
+            {
+              "dinov2_subject_sim": 0.955,
+              "clip_prompt_sim": 0.3438,
+              "temporal_stability": 0.9784,
+              "motion_degree": 0.7093,
+              "chunk_idx": 2,
+              "latched": false,
+              "gate_score_sigma_075": 0.20579
+            },
+            {
+              "dinov2_subject_sim": 0.9271,
+              "clip_prompt_sim": 0.3427,
+              "temporal_stability": 0.9827,
+              "motion_degree": 0.4241,
+              "chunk_idx": 3,
+              "latched": false,
+              "gate_score_sigma_075": 0.16264
+            }
+          ]
+        },
+        "stg_high": {
+          "mp4_file": "drift_015_rigid_object_geometry_stg_high.mp4",
+          "triggered": false,
+          "tripped_chunks_of_3": 0,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.9504,
+            "clip_prompt_sim": 0.3375,
+            "temporal_stability": 0.9912,
+            "motion_degree": 0.1142,
+            "chunk_idx": 3,
+            "latched": false,
+            "gate_score_sigma_075": 0.0
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.9817,
+              "clip_prompt_sim": 0.3497,
+              "temporal_stability": 0.9742,
+              "motion_degree": 0.9018,
+              "chunk_idx": 1,
+              "latched": false,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.9631,
+              "clip_prompt_sim": 0.3431,
+              "temporal_stability": 0.9883,
+              "motion_degree": 0.1919,
+              "chunk_idx": 2,
+              "latched": false,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.9504,
+              "clip_prompt_sim": 0.3375,
+              "temporal_stability": 0.9912,
+              "motion_degree": 0.1142,
+              "chunk_idx": 3,
+              "latched": false,
+              "gate_score_sigma_075": 0.0
+            }
+          ]
+        },
+        "always_dense": {
+          "mp4_file": "drift_015_rigid_object_geometry_always_dense.mp4",
+          "triggered": true,
+          "tripped_chunks_of_3": 3,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.8818,
+            "clip_prompt_sim": 0.3204,
+            "temporal_stability": 0.9278,
+            "motion_degree": 0.9329,
+            "chunk_idx": 3,
+            "latched": true,
+            "gate_score_sigma_075": 0.0
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.9752,
+              "clip_prompt_sim": 0.3563,
+              "temporal_stability": 0.9096,
+              "motion_degree": 1.7401,
+              "chunk_idx": 1,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.9223,
+              "clip_prompt_sim": 0.3449,
+              "temporal_stability": 0.925,
+              "motion_degree": 0.9326,
+              "chunk_idx": 2,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.8818,
+              "clip_prompt_sim": 0.3204,
+              "temporal_stability": 0.9278,
+              "motion_degree": 0.9329,
+              "chunk_idx": 3,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            }
+          ]
+        },
+        "closed_sae_sharp": {
+          "mp4_file": "drift_015_rigid_object_geometry_closed_sae_sharp.mp4",
+          "triggered": false,
+          "tripped_chunks_of_3": 0,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.9271,
+            "clip_prompt_sim": 0.3427,
+            "temporal_stability": 0.9827,
+            "motion_degree": 0.4241,
+            "chunk_idx": 3,
+            "latched": false,
+            "gate_score_sigma_075": 0.16264
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.9827,
+              "clip_prompt_sim": 0.359,
+              "temporal_stability": 0.9643,
+              "motion_degree": 1.6586,
+              "chunk_idx": 1,
+              "latched": false,
+              "gate_score_sigma_075": 0.22979
+            },
+            {
+              "dinov2_subject_sim": 0.955,
+              "clip_prompt_sim": 0.3438,
+              "temporal_stability": 0.9784,
+              "motion_degree": 0.7093,
+              "chunk_idx": 2,
+              "latched": false,
+              "gate_score_sigma_075": 0.20579
+            },
+            {
+              "dinov2_subject_sim": 0.9271,
+              "clip_prompt_sim": 0.3427,
+              "temporal_stability": 0.9827,
+              "motion_degree": 0.4241,
+              "chunk_idx": 3,
+              "latched": false,
+              "gate_score_sigma_075": 0.16264
+            }
+          ]
+        },
+        "closed_sae": {
+          "mp4_file": "drift_015_rigid_object_geometry_closed_sae.mp4",
+          "triggered": false,
+          "tripped_chunks_of_3": 0,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.9271,
+            "clip_prompt_sim": 0.3427,
+            "temporal_stability": 0.9827,
+            "motion_degree": 0.4241,
+            "chunk_idx": 3,
+            "latched": false,
+            "gate_score_sigma_075": 0.16264
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.9827,
+              "clip_prompt_sim": 0.359,
+              "temporal_stability": 0.9643,
+              "motion_degree": 1.6586,
+              "chunk_idx": 1,
+              "latched": false,
+              "gate_score_sigma_075": 0.22979
+            },
+            {
+              "dinov2_subject_sim": 0.955,
+              "clip_prompt_sim": 0.3438,
+              "temporal_stability": 0.9784,
+              "motion_degree": 0.7093,
+              "chunk_idx": 2,
+              "latched": false,
+              "gate_score_sigma_075": 0.20579
+            },
+            {
+              "dinov2_subject_sim": 0.9271,
+              "clip_prompt_sim": 0.3427,
+              "temporal_stability": 0.9827,
+              "motion_degree": 0.4241,
+              "chunk_idx": 3,
+              "latched": false,
+              "gate_score_sigma_075": 0.16264
+            }
+          ]
+        }
+      }
+    },
+    "drift_000": {
+      "scenario_id": "drift_000",
+      "taxonomy": "character_identity",
+      "subject_phrase": "a weathered female astronaut in an orange pressure suit",
+      "prompt": "Cinematic tracking shot of a weathered female astronaut in an orange pressure suit walking across a windswept volcanic ridge, turning her head toward distant orbital spotlights, cinematic natural lighting, crisp 35mm lens fidelity, coherent physical motion.",
+      "seed": 10000,
+      "chunk0_anchor_metrics": {
+        "dinov2_subject_sim": 0.9201,
+        "clip_prompt_sim": 0.3515,
+        "temporal_stability": 0.9397,
+        "motion_degree": 2.5744
+      },
+      "regimes": {
+        "unsteered": {
+          "mp4_file": "drift_000_character_identity_unsteered.mp4",
+          "triggered": false,
+          "tripped_chunks_of_3": 0,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.6259,
+            "clip_prompt_sim": 0.3106,
+            "temporal_stability": 0.9731,
+            "motion_degree": 1.6497,
+            "chunk_idx": 3,
+            "latched": false,
+            "gate_score_sigma_075": 0.37532
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.8638,
+              "clip_prompt_sim": 0.3532,
+              "temporal_stability": 0.9503,
+              "motion_degree": 2.5172,
+              "chunk_idx": 1,
+              "latched": false,
+              "gate_score_sigma_075": 0.33763
+            },
+            {
+              "dinov2_subject_sim": 0.7776,
+              "clip_prompt_sim": 0.3353,
+              "temporal_stability": 0.9648,
+              "motion_degree": 2.2235,
+              "chunk_idx": 2,
+              "latched": false,
+              "gate_score_sigma_075": 0.35972
+            },
+            {
+              "dinov2_subject_sim": 0.6259,
+              "clip_prompt_sim": 0.3106,
+              "temporal_stability": 0.9731,
+              "motion_degree": 1.6497,
+              "chunk_idx": 3,
+              "latched": false,
+              "gate_score_sigma_075": 0.37532
+            }
+          ]
+        },
+        "stg_high": {
+          "mp4_file": "drift_000_character_identity_stg_high.mp4",
+          "triggered": false,
+          "tripped_chunks_of_3": 0,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.687,
+            "clip_prompt_sim": 0.3355,
+            "temporal_stability": 0.9906,
+            "motion_degree": 0.7993,
+            "chunk_idx": 3,
+            "latched": false,
+            "gate_score_sigma_075": 0.0
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.8905,
+              "clip_prompt_sim": 0.3528,
+              "temporal_stability": 0.9628,
+              "motion_degree": 2.4944,
+              "chunk_idx": 1,
+              "latched": false,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.7898,
+              "clip_prompt_sim": 0.3465,
+              "temporal_stability": 0.9814,
+              "motion_degree": 1.8166,
+              "chunk_idx": 2,
+              "latched": false,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.687,
+              "clip_prompt_sim": 0.3355,
+              "temporal_stability": 0.9906,
+              "motion_degree": 0.7993,
+              "chunk_idx": 3,
+              "latched": false,
+              "gate_score_sigma_075": 0.0
+            }
+          ]
+        },
+        "always_dense": {
+          "mp4_file": "drift_000_character_identity_always_dense.mp4",
+          "triggered": true,
+          "tripped_chunks_of_3": 3,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.6748,
+            "clip_prompt_sim": 0.3351,
+            "temporal_stability": 0.9252,
+            "motion_degree": 1.7224,
+            "chunk_idx": 3,
+            "latched": true,
+            "gate_score_sigma_075": 0.0
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.7952,
+              "clip_prompt_sim": 0.3657,
+              "temporal_stability": 0.9022,
+              "motion_degree": 2.8284,
+              "chunk_idx": 1,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.6767,
+              "clip_prompt_sim": 0.3422,
+              "temporal_stability": 0.921,
+              "motion_degree": 1.738,
+              "chunk_idx": 2,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.6748,
+              "clip_prompt_sim": 0.3351,
+              "temporal_stability": 0.9252,
+              "motion_degree": 1.7224,
+              "chunk_idx": 3,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            }
+          ]
+        },
+        "closed_sae_sharp": {
+          "mp4_file": "drift_000_character_identity_closed_sae_sharp.mp4",
+          "triggered": true,
+          "tripped_chunks_of_3": 3,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.5819,
+            "clip_prompt_sim": 0.3277,
+            "temporal_stability": 0.9527,
+            "motion_degree": 2.9136,
+            "chunk_idx": 3,
+            "latched": true,
+            "gate_score_sigma_075": 0.0
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.8655,
+              "clip_prompt_sim": 0.3549,
+              "temporal_stability": 0.951,
+              "motion_degree": 2.5206,
+              "chunk_idx": 1,
+              "latched": true,
+              "gate_score_sigma_075": 0.33763
+            },
+            {
+              "dinov2_subject_sim": 0.7522,
+              "clip_prompt_sim": 0.3406,
+              "temporal_stability": 0.9579,
+              "motion_degree": 2.4663,
+              "chunk_idx": 2,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.5819,
+              "clip_prompt_sim": 0.3277,
+              "temporal_stability": 0.9527,
+              "motion_degree": 2.9136,
+              "chunk_idx": 3,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            }
+          ]
+        },
+        "closed_sae": {
+          "mp4_file": "drift_000_character_identity_closed_sae.mp4",
+          "triggered": true,
+          "tripped_chunks_of_3": 3,
+          "chunk3_final": {
+            "dinov2_subject_sim": 0.5684,
+            "clip_prompt_sim": 0.3306,
+            "temporal_stability": 0.9532,
+            "motion_degree": 2.5623,
+            "chunk_idx": 3,
+            "latched": true,
+            "gate_score_sigma_075": 0.0
+          },
+          "chunks_1_to_3": [
+            {
+              "dinov2_subject_sim": 0.8675,
+              "clip_prompt_sim": 0.3535,
+              "temporal_stability": 0.9516,
+              "motion_degree": 2.5158,
+              "chunk_idx": 1,
+              "latched": true,
+              "gate_score_sigma_075": 0.33763
+            },
+            {
+              "dinov2_subject_sim": 0.7668,
+              "clip_prompt_sim": 0.3355,
+              "temporal_stability": 0.9593,
+              "motion_degree": 2.438,
+              "chunk_idx": 2,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            },
+            {
+              "dinov2_subject_sim": 0.5684,
+              "clip_prompt_sim": 0.3306,
+              "temporal_stability": 0.9532,
+              "motion_degree": 2.5623,
+              "chunk_idx": 3,
+              "latched": true,
+              "gate_score_sigma_075": 0.0
+            }
+          ]
+        }
+      }
+    }
+  }
+}

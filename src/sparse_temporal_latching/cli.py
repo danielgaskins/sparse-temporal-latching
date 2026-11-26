@@ -8,6 +8,7 @@ import sys
 
 from .config import DEFAULT_CONFIG
 from .pipeline import (
+    export_showcase_videos,
     refresh_probes_study1_and_study2,
     run_study1_sae_and_depth,
     run_study2_silent_drift,
@@ -38,6 +39,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     rp = sub.add_parser("refresh-probes", help="Evaluate per-clip standardized 7-layer depth sweep & instance-indexed SAE Study 2 probes + latency.")
     rp.add_argument("--n-trajectories", type=int, default=32)
+
+    es = sub.add_parser("export-showcase", help="Export 4-chunk matched-seed qualitative showcase MP4s & per-chunk telemetry.")
+    es.add_argument("--scenarios", nargs="+", default=["drift_002", "drift_047", "drift_016", "drift_015", "drift_000"])
 
     sub.add_parser("plot-all", help="Render 300-DPI publication figures from results/*.json.")
 
@@ -83,6 +87,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "refresh-probes":
         res = refresh_probes_study1_and_study2(cfg, n_trajectories=args.n_trajectories)
         print(json.dumps(res, indent=2))
+        return 0
+
+    if args.cmd == "export-showcase":
+        res = export_showcase_videos(cfg, scenario_ids=args.scenarios)
+        print(json.dumps({"tau_sae": res["tau_sae"], "exported": list(res["scenarios"].keys())}, indent=2))
         return 0
 
     if args.cmd == "plot-all":

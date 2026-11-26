@@ -136,6 +136,7 @@ class ClosedLoopBreakerState:
     alpha_id: float = 0.18       # Contractive restoration gain per planning block toward Chunk-0 sparse projection c_0
     beta_drift: float = 0.10     # Contractive orthogonal damping per planning block on 48 universal drift/warble latents
     dense_step_gain: float = 0.065  # Per-block additive gain for dense baselines across 4 blocks x 12 steps
+    mask_floor_w0: float = 0.72  # 0.72 = Smooth Ramp (shear-free), 0.08 = Sharp Silhouette (character identity)
     gate_sigma: float = 0.75
     min_steer_sigma: float = 0.24   # Steer across structural + mid-refinement steps sigma in [0.86, 0.24]
     n_cond_tokens: int = 0  # Conditioning overlap tokens at start of sequence (never steered!)
@@ -372,9 +373,9 @@ class ClosedLoopTemporalCircuitBreaker:
                 u_3d = cond_u.view(t_slices, s_lat, -1)
                 if tracker.latest_mask is not None and tracker.latest_mask.shape[0] == cond_u.shape[0]:
                     w_3d = tracker.latest_mask.to(cond_u.device, dtype=torch.float32).view(t_slices, s_lat, 1)
-                    # Smooth shear-free spatial profile (`0.72 -> 1.00`): eliminates rigid-edge boundary shear
-                    # while concentrating full prefix coherence on the tracked subject!
-                    w_subj = 0.72 + 0.28 * w_3d.clamp(0.0, 1.0)
+                    # Spatial profile `w_subj(w) = w_0 + (1 - w_0)*w`: Smooth Ramp (0.72) vs Sharp Mask (0.08)
+                    w0 = float(state.mask_floor_w0)
+                    w_subj = w0 + (1.0 - w0) * w_3d.clamp(0.0, 1.0)
                 else:
                     w_subj = torch.full((t_slices, s_lat, 1), 0.85, device=cond_u.device, dtype=torch.float32)
                 mix = 0.24 * w_subj

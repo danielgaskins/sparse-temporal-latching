@@ -19,6 +19,12 @@
 
 ---
 
+## Qualitative Capabilities (`4` Chunks / `169` Frames on `LTX-Video-0.9.5`)
+
+![Qualitative Capabilities Filmstrip](figures/4_qualitative_showcase.png)
+
+---
+
 ## Quickstart & Reproducible CLI
 
 ```bash
@@ -30,6 +36,7 @@ python -m sparse_temporal_latching.cli build-data
 python -m sparse_temporal_latching.cli run-study1 --n-train-clips 195
 python -m sparse_temporal_latching.cli run-study2 --n-eval-drift 32
 python -m sparse_temporal_latching.cli run-study3 --n-eval-drift 16 --n-eval-controls 16
+python -m sparse_temporal_latching.cli export-showcase --scenarios drift_016 drift_047 drift_015
 python -m sparse_temporal_latching.cli plot-all
 ```
 
