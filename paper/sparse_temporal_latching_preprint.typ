@@ -23,7 +23,8 @@
     #text(size: 9.9pt)[
       *#link("https://danielgaskins.com/")[Daniel Gaskins]*\
       #text(size: 8.8pt, fill: rgb("#4b5563"))[Independent Researcher · #link("https://danielgaskins.com/")[`danielgaskins.com`] · #link("mailto:hello@danielgaskins.com")[`hello@danielgaskins.com`]\
-      Code & Benchmark: #link("https://github.com/danielgaskins/sparse-temporal-latching")[`github.com/danielgaskins/sparse-temporal-latching`] · Sibling Paper (LLMs): #link("https://doi.org/10.5281/zenodo.24520830")[`doi:10.5281/zenodo.24520830`]]
+      Code: #link("https://github.com/danielgaskins/sparse-temporal-latching")[`github.com/danielgaskins/sparse-temporal-latching`] · Case Study: #link("https://danielgaskins.com/sparse-temporal-latching.html")[`danielgaskins.com/sparse-temporal-latching.html`]\
+      Companion LLM Paper: #link("https://doi.org/10.5281/zenodo.24520830")[`doi:10.5281/zenodo.24520830`]]
     ]
     #v(0.45em)
   ]
@@ -36,7 +37,7 @@
     fill: rgb("#f9fafb"),
   )[
     #align(left)[
-      #text(weight: "bold")[Abstract.] Autoregressive sliding-window conditioning (`Extend`) enables open-weights Video Diffusion Transformers (Video DiTs) such as `LTX-Video` to synthesize clips beyond their native context window, yet induces compounding *identity drift*, *rigid-geometry morphing*, and *high-frequency temporal warble*. Current training-free remedies such as Spatio-Temporal Skip Guidance (STG) globally damp self-attention variance across spacetime patches—trading visual stability against a severe *Motion-Freezing Cliff*—while recent LLM steering benchmarks (*AxBench*; Wu et al., 2025) question whether Sparse Autoencoders (SAEs) offer any causal control advantage over dense residual vectors. Here we extend mid-network JumpReLU SAE circuit breakers from autoregressive tool agents (Gaskins, 2026) to 3D spacetime Video DiTs (`Lightricks/LTX-Video-0.9.5`, 28 layers, $d = 2048$). In *Study 1*, we remove AdaLN flow-schedule shift via a per-$sigma$ `TimestepStandardizer` and train a 16,384-latent JumpReLU SAE on 1.31M 3D spacetime tokens at Layer 16 (`57.1%` depth; $R^2 = 0.7084$, mean $L_0 = 111.1$, $99.94%$ live latents). Because 3D video tokens densely superimpose camera pan, foreground velocity, and geometry, dense residual drift probes collapse across mid-network blocks (`0.292–0.444` AUROC; `0.364` at Layer 16, peaking at `0.633` at Layer 27), whereas an *Instance-Indexed Top-64 Sparse Identity Support* paired with a universal 48-latent warble subspace reaches *`0.9083 ± 0.0764` AUROC* at Layer 16 (`+54.4` AUROC points over Layer-16 dense). In *Study 2 ("Silent Drift")*, our in-stream Layer-16 SAE gate (`11.06 ms`) reaches `0.881` AUROC by $sigma = 0.75$ (22.5/30 denoising steps early; `0.913` at $sigma = 0.48$) at a *`109.4×` speedup* over Tweedie `VAE + DINOv2` clean-preview decoding (`1,209.8 ms`), predicts next-chunk collapse from Chunk-1 latents at *`0.897` AUROC* vs. `0.857` for a black-box VBench `DINOv2` monitor, and catches *`85.7%` (6/7)* of monitor-evading collapses passing `DINOv2 >= 0.90`. In *Study 3*, whereas unconditional dense steering suffers a Video Polysemantic Cliff (`DINOv2` `0.782 -> 0.675`), Closed-Loop Dense is blind at `0%` FPR (`0.0%` catch rate), and Always-On STG slashes RAFT optical flow by `28.4%–54.4%`, our training-free *Subject-Routed SAE Circuit Breaker* (`0.0%` held-out benign FPR) preserves *`110.4%–111.9%`* of unsteered dynamic motion (`0.718–0.727` vs. `0.650` px/frame), lifts *Character Identity* to `0.8007` (`#1` across all regimes, `+3.97` pts over unsteered) and *Camera Occlusion Re-Entry* to `0.7810` (`+1.64` pts), and exposes a fundamental spatial-routing boundary-shear tradeoff on translating rigid geometry (`0.7116` sharp vs. `0.7708` smooth ramp vs. `0.6283` high STG).
+      #text(weight: "bold")[Abstract.] Autoregressive sliding-window conditioning (`Extend`) enables open-weights Video Diffusion Transformers (Video DiTs) such as `LTX-Video` to synthesize clips beyond their native context window, yet induces compounding *identity drift*, *rigid-geometry morphing*, and *high-frequency temporal warble*. Current training-free remedies such as Spatio-Temporal Skip Guidance (STG) globally damp self-attention variance across spacetime patches—trading visual stability against a severe *Motion-Freezing Cliff*—while recent LLM steering benchmarks (*AxBench*; Wu et al., 2025) question whether Sparse Autoencoders (SAEs) offer any causal control advantage over dense residual vectors. Here we extend mid-network JumpReLU SAE circuit breakers from autoregressive tool agents (Gaskins, 2026) to 3D spacetime Video DiTs (`Lightricks/LTX-Video-0.9.5`, 28 layers, $d = 2048$). In *Study 1*, we remove AdaLN flow-schedule shift via a per-$sigma$ `TimestepStandardizer` and train a 16,384-latent JumpReLU SAE on 1.31M 3D spacetime tokens at Layer 16 (`57.1%` depth; $R^2 = 0.7084$, mean $L_0 = 111.1$, $99.94%$ live latents). Because 3D video tokens densely superimpose camera pan, foreground velocity, and geometry, dense residual drift probes collapse across mid-network blocks (`0.292–0.444` AUROC; `0.364` at Layer 16, peaking at `0.633` at Layer 27), whereas an *Instance-Indexed Top-64 Sparse Identity Support* paired with a universal 48-latent warble subspace reaches *`0.9083 ± 0.0764` AUROC* at Layer 16 (`+54.4` AUROC points over Layer-16 dense). In *Study 2 ("Silent Drift")*, our in-stream Layer-16 SAE gate (`11.06 ms`) reaches `0.881` AUROC by $sigma = 0.75$ (22.5/30 denoising steps early; `0.913` at $sigma = 0.48$) at a *`109.4×` speedup* over Tweedie `VAE + DINOv2` clean-preview decoding (`1,209.8 ms`), predicts next-chunk collapse from Chunk-1 latents at *`0.897` AUROC* vs. `0.857` for a black-box VBench `DINOv2` monitor, and catches *`85.7%` (6/7)* of monitor-evading collapses passing `DINOv2 ≥ 0.90`. In *Study 3*, whereas unconditional dense steering suffers a Video Polysemantic Cliff (`DINOv2` `0.782 → 0.675`), Closed-Loop Dense is blind at `0%` FPR (`0.0%` catch rate), and Always-On STG slashes RAFT optical flow by `28.4%–54.4%`, our training-free *Subject-Routed SAE Circuit Breaker* (`0.0%` held-out benign FPR) preserves *`110.4%–111.9%`* of unsteered dynamic motion (`0.718–0.727` vs. `0.650` px/frame), lifts *Character Identity* to `0.8007` (`#1` across all regimes, `+3.97` pts over unsteered) and *Camera Occlusion Re-Entry* to `0.7810` (`+1.64` pts), and exposes a fundamental spatial-routing boundary-shear tradeoff on translating rigid geometry (`0.7116` sharp vs. `0.7708` smooth ramp vs. `0.6283` high STG). Finally, pairing our zero-decode SAE gate with Step-12 ($sigma = 0.58$) early-abort seed latching ($K = 6$, zero 3D-VAE decodes on rejected draws) rescues severe trajectory collapses by up to *`+11.6` `DINOv2` points* (`0.626 → 0.742`) while avoiding High STG's `-98%` motion freeze (`0.04` vs. `1.74` px/frame).
     ]
   ]
   #v(0.25em)
@@ -91,10 +92,10 @@ Evaluating strictly in-fold standardized 5-fold stratified CV probes across $N =
 
 #figure(
   table(
-    columns: (1.52fr, 0.68fr, 1.04fr),
+    columns: (1.58fr, 0.54fr, 1.08fr),
     inset: 3.4pt,
     align: (left, right, right),
-    [*Representation & DiT Block*], [*Depth*], [*5-Fold CV AUROC*],
+    [*Representation & DiT Block*], [*Depth*], [*5-Fold AUROC*],
     [Dense Residual (`Layer 4`)], [14.3%], [`0.4139 ± 0.2188`],
     [Dense Residual (`Layer 8`)], [28.6%], [`0.2917 ± 0.1648`],
     [Dense Residual (`Layer 12`)], [42.9%], [`0.4444 ± 0.2324`],
@@ -169,8 +170,8 @@ Evaluating across $N = 16$ 4-chunk drift scenarios evenly stratified across *Cha
 
 #figure(
   table(
-    columns: (1.44fr, 0.62fr, 0.62fr, 0.62fr, 0.96fr),
-    inset: 3.2pt,
+    columns: (1.56fr, 0.66fr, 0.62fr, 0.62fr, 0.94fr),
+    inset: 3.1pt,
     align: (left, right, right, right, right),
     [*Control Regime*], [*DINO $arrow.t$*], [*Stab $arrow.t$*], [*Flow $arrow.t$*], [*Trig (D / B)*],
     [Unsteered `Extend`], [`0.7819`], [`0.9630`], [`0.6501`], [`0.0 / 0.0%`],
@@ -179,7 +180,7 @@ Evaluating across $N = 16$ 4-chunk drift scenarios evenly stratified across *Cha
     [Always-On Dense], [`0.6745`], [`0.9206`], [`0.9313`], [`100 / 100%`],
     [Closed-Loop Dense], [`0.7819`], [`0.9630`], [`0.6501`], [`0.0 / 0.0%`],
     [*SAE (Sharp Mask)*], [`0.7793`], [`0.9623`], [*`0.7274`*], [*`68.8 / 0.0%`*],
-    [*SAE (Smooth Ramp)*], [`0.7819`], [`0.9611`], [*`0.7175`*], [*`62.5 / 0.0%`*],
+    [*SAE (Smooth)*], [`0.7819`], [`0.9611`], [*`0.7175`*], [*`62.5 / 0.0%`*],
   ),
   caption: [Study 3 Chunk-3 (`~169`-frame) metrics (`DINOv2` subject consistency, Laplacian stability, RAFT optical flow in px/frame; Teed & Deng, 2020; Huang et al., 2024). *Trig (D / B)* = trigger % on Drift vs. held-out Benign controls.],
 )
@@ -188,8 +189,42 @@ Evaluating across $N = 16$ 4-chunk drift scenarios evenly stratified across *Cha
 2. *Zero Benign Tax & Full Motion Preservation:* Both *Subject-Routed 16k SAE Breakers* achieve *`0.0%` (`0/4`) false triggers* on held-out faithful benign controls (preserving bit-exact `0.0718` benign motion) while latching on *`62.5%–68.8%`* of drifting rollouts and preserving *`110.4%–111.9%`* of unsteered dynamic motion (`0.7175–0.7274` px/frame—*`+54%` to `+145%` higher optical flow* than STG!).
 3. *Sharp Silhouette vs. Smooth Ramp Geometry Tradeoff:* On deformable/occluded entities (`Figure 3B`), *Sharp Mask* ($w_0 = 0.08$ + 48-latent warble damping) reaches *`0.8007` on Character Identity* (*`#1` across all regimes*, `+3.97` pts over `unsteered` `0.7610`, beating both `stg_medium` `0.7967` and `stg_high` `0.7888`) and *`0.7803` on Camera Occlusion Re-Entry* (`+1.57` pts over `unsteered`, `+3.74` pts over `stg_high`); ablating warble damping drops *Character Identity* `-4.47` pts (`0.8007 -> 0.7560`). Conversely, on fast-translating rigid vehicles, a `12.5×` mask edge shears moving boundaries (`0.7116`), whereas *Smooth Ramp* ($w_0 = 0.72$) restores *Rigid Object Geometry* to *`0.7708`* (`+14.25` pts over `stg_high`) and *Camera Occlusion Re-Entry* to *`0.7810`* (`0.7818` with warble damping).
 
+#place(
+  top + center,
+  scope: "parent",
+  float: true,
+)[
+  #figure(
+    image("../figures/4_paper_qualitative_strip.png", width: 100%),
+    caption: [Qualitative capabilities across 4-chunk (`169`-frame) `LTX-Video-0.9.5` rollouts (`Chunk 0` anchor shared across all rows). *(A)* *Step-12 Zero-Decode SAE Early-Abort Seed Latching* (`drift_033` golden retriever shaking water): `Unsteered` warps droplets into parallel streaks (`0.626` `DINOv2`) and `Always-On Dense` hallucinates a glowing orb (`0.682`), whereas aborting drifting seeds at $sigma = 0.58$ via Layer-16 SAE scores (`0` VAE decodes on rejected draws) rescues consistency to *`0.742` (`+11.6` pts)* at full `1.56` px/f motion. *(B)* *Motion & Rigid Cliffs* (`drift_008` mountaineer & `drift_016` espresso machine): `High STG 3.2` freezes climbing (`0.04` vs. `1.74` px/f, `-97.6%`) and warps 2 dials into 6 diamonds (`0.417`), while `Always-On Dense` melts geometry (`0.497–0.585`).],
+  )
+  #v(0.18em)
+]
+
+== Step-12 Zero-Decode Early-Abort Seed Latching
+While in-flight linear and `attn1` steering inside a fixed noise trajectory provides zero-tax stabilization (`+1.6` to `+4.0` `DINOv2` pts on *Occlusion* and *Character Identity*), severe 3D drift often originates when a chunk's initial Gaussian noise draw $epsilon_0 tilde.op cal(N)(0, I)$ enters a corrupted pose or physics basin that linear mid-layer nudges cannot geometrically reconstruct without boundary shear. Because our Layer-16 SAE probe already reaches *`0.8810`–`0.9087` AUROC* across $sigma in {0.75, 0.62}$ (`Table 2`) with *zero 3D-VAE decoding*, it directly enables *Step-12 Zero-Decode Early-Abort Seed Latching* (`Figure 4A`):
+1. Run default noise draw $k = 0$ in passive monitor mode (`monitor_only = True`). Whenever $D_"SAE"^((c, 0))(sigma) <= tau_"SAE"$ for $sigma in {0.75, 0.62}$, generation finishes in *one unsteered 30-step pass* (`0.0%` benign tax, `1.00×` compute).
+2. Whenever $D_"SAE"^((c, 0)) > tau_"SAE"$, immediately *abort* denoising at $sigma = 0.58$ (`Step 12/30`, skipping `60%` of DiT steps and `100%` of 3D-VAE decoding), probe $K - 1 = 5$ alternate noise seeds up to Step 12 (`11.1 ms` SAE check per step, zero pixel access), and run only $k^* = op("arg min")_k overline(D)_"SAE"^((c, k))({0.75, 0.62})$ to 30-step completion.
+
+On severe multi-chunk collapses (`Figure 4`), Step-12 SAE early-abort latching lifts Chunk-3 `DINOv2` by *`+11.60` points* on high-velocity articulated water-spray physics (`drift_033`: `0.6256 -> 0.7416`, `1.56` px/f motion) and *`+5.25` points* on quadruped stair locomotion (`drift_017`: `0.6596 -> 0.7121`, `1.66` px/f vs. `0.37` High STG and `0.352` Dense melt). On steep mountain climbing (`drift_008`, `Figure 4B`), where `High STG 3.2` induces a *`-97.6%` statue freeze* (`0.039` vs. `1.623` px/f) and `Always-On Dense` melts the climber (`0.4970`), our gate stays `0%`-tax off during faithful Chunks 1–2 (`D = 0.25 <= 0.30`) and resamples only Chunk 3 (`D = 0.48 > 0.30`), preserving full `1.737` px/f ascent (`+2.82` `DINOv2` pts).
+
 = Limitations & Conclusion
-Our experiments evaluate `Lightricks/LTX-Video-0.9.5` (2B 3D DiT) on a single 24 GB L4 GPU across 4-chunk (`169`-frame) rollouts; coupling flow-advected `SAM-2` masks with JumpReLU SAEs on 14B–19B audio-video DiTs (`LTX-2`, `Wan-14B`) should unite sharp character-identity gains (`0.8007`) with shear-free rigid translation. Alongside our LLM sabotage results (Gaskins, 2026), this work establishes a unified control principle across autoregressive agents and video world models: *57.1%-depth JumpReLU sparse decomposition unlocks early silent-drift detection and zero-tax closed-loop circuit breaking where dense representations fail.*
+Our experiments evaluate `Lightricks/LTX-Video-0.9.5` (2B 3D DiT) on a single 24 GB L4 GPU across 4-chunk (`169`-frame) rollouts; coupling flow-advected `SAM-2` masks with JumpReLU SAEs on 14B–19B audio-video DiTs (`LTX-2`, `Wan-14B`) should unite sharp character-identity gains (`0.8007`) with shear-free rigid translation. Alongside our LLM sabotage results (`Table 4`; Gaskins, 2026), this work establishes a unified control principle across autoregressive agents and video world models: *57.1%-depth JumpReLU sparse decomposition unlocks early silent-drift detection and zero-tax closed-loop circuit breaking where dense representations fail.*
+
+#figure(
+  table(
+    columns: (0.94fr, 1.12fr, 1.24fr),
+    inset: 3.1pt,
+    align: (left, left, left),
+    [*Control Axis*], [*Tool Agents (Gaskins, 2026)*], [*3D Video DiTs (This Work)*],
+    [Planning Depth], [`57.1%` (`L24/42`, `L16/28`)], [`57.1%` (`L16/28`, `1.31M` tok)],
+    [Dense vs. 16k SAE], [`0.953` vs. `0.959` (`9B` parity)], [`0.364 →` *`0.908`* (`+54.4` pts)],
+    [Silent Evasion], [`92–100%` `<think>` (`~30` tok)], [*`85.7%`* C1 (`22.5` steps, `109×`)],
+    [*AxBench* Dense], [`2.1%` sab (`9B`); `0%` acc (`2B`)], [`-10.7` pt *Polysemantic Cliff*],
+    [Closed-Loop Latch], [`0%` FPR; `66.7% → 5.6%` sab], [`0%` FPR; `#1` CharID; *`+11.6` EA*],
+  ),
+  caption: [Unified mechanistic control comparison between 1D autoregressive tool agents and 4D continuous flow-matching Video DiTs.],
+)
 
 = References
 #set text(size: 7.35pt)

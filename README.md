@@ -1,7 +1,17 @@
 # Sparse Temporal Latching (`LTX-Video` 3D DiT Mechanistic Control Suite)
 
+[![Case Study](https://img.shields.io/badge/Case_Study-danielgaskins.com-8cbf24.svg)](https://danielgaskins.com/sparse-temporal-latching.html)
+[![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/sparse_temporal_latching_preprint.pdf)
+[![arXiv Source](https://img.shields.io/badge/arXiv-LaTeX_Bundle-b31b1b.svg)](paper/sparse_temporal_latching_arxiv_source.tar.gz)
+[![Sibling LLM Paper](https://zenodo.org/badge/DOI/10.5281/zenodo.24520830.svg)](https://doi.org/10.5281/zenodo.24520830)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 **Preventing Long-Horizon Identity and Physics Drift in Video Diffusion Transformers via Subject-Routed SAE Circuit Breakers**  
-*Author:* [Daniel Gaskins](https://danielgaskins.com/) · *Paper:* [`paper/sparse_temporal_latching_preprint.pdf`](paper/sparse_temporal_latching_preprint.pdf) · *arXiv Bundle:* [`paper/sparse_temporal_latching_arxiv_source.tar.gz`](paper/sparse_temporal_latching_arxiv_source.tar.gz) · *Full Empirical Report:* [`REPORT.md`](REPORT.md) · *Sibling Paper (LLMs):* [`agentic-sabotage` (`doi:10.5281/zenodo.24520830`)](https://doi.org/10.5281/zenodo.24520830)
+*Author:* [Daniel Gaskins](https://danielgaskins.com/) · *Interactive Video Case Study:* [danielgaskins.com/sparse-temporal-latching.html](https://danielgaskins.com/sparse-temporal-latching.html) · *Preprint PDF:* [`paper/sparse_temporal_latching_preprint.pdf`](paper/sparse_temporal_latching_preprint.pdf) · *Full Empirical Report:* [`REPORT.md`](REPORT.md)
+
+![X-Ray Silent-Drift Monitor & Step-12 SAE Early-Abort Rescue](figures/showcase_xray_rescue.gif)
+
+![Complete 4-Way Motion Freeze & Dense Polysemantic Cliff](figures/showcase_4way_motion_freeze.gif)
 
 ---
 
