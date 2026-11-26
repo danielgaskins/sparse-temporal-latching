@@ -24,7 +24,7 @@
       *#link("https://danielgaskins.com/")[Daniel Gaskins]*\
       #text(size: 8.8pt, fill: rgb("#4b5563"))[Independent Researcher · #link("https://danielgaskins.com/")[`danielgaskins.com`] · #link("mailto:hello@danielgaskins.com")[`hello@danielgaskins.com`]\
       Code: #link("https://github.com/danielgaskins/sparse-temporal-latching")[`github.com/danielgaskins/sparse-temporal-latching`] · Case Study: #link("https://danielgaskins.com/sparse-temporal-latching.html")[`danielgaskins.com/sparse-temporal-latching.html`]\
-      Companion LLM Paper: #link("https://doi.org/10.5281/zenodo.24520830")[`doi:10.5281/zenodo.24520830`]]
+      DOI: #link("https://doi.org/10.5281/zenodo.24569368")[`doi:10.5281/zenodo.24569368`] · Companion LLM Paper: #link("https://doi.org/10.5281/zenodo.24520830")[`doi:10.5281/zenodo.24520830`]]
     ]
     #v(0.45em)
   ]

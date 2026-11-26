@@ -2,12 +2,12 @@
 
 [![Case Study](https://img.shields.io/badge/Case_Study-danielgaskins.com-8cbf24.svg)](https://danielgaskins.com/sparse-temporal-latching.html)
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/sparse_temporal_latching_preprint.pdf)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24569368.svg)](https://doi.org/10.5281/zenodo.24569368)
 [![arXiv Source](https://img.shields.io/badge/arXiv-LaTeX_Bundle-b31b1b.svg)](paper/sparse_temporal_latching_arxiv_source.tar.gz)
-[![Sibling LLM Paper](https://zenodo.org/badge/DOI/10.5281/zenodo.24520830.svg)](https://doi.org/10.5281/zenodo.24520830)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **Preventing Long-Horizon Identity and Physics Drift in Video Diffusion Transformers via Subject-Routed SAE Circuit Breakers**  
-*Author:* [Daniel Gaskins](https://danielgaskins.com/) · *Interactive Video Case Study:* [danielgaskins.com/sparse-temporal-latching.html](https://danielgaskins.com/sparse-temporal-latching.html) · *Preprint PDF:* [`paper/sparse_temporal_latching_preprint.pdf`](paper/sparse_temporal_latching_preprint.pdf) · *Full Empirical Report:* [`REPORT.md`](REPORT.md)
+*Author:* [Daniel Gaskins](https://danielgaskins.com/) · *Interactive Video Case Study:* [danielgaskins.com/sparse-temporal-latching.html](https://danielgaskins.com/sparse-temporal-latching.html) · *Preprint & Archive DOI:* [`10.5281/zenodo.24569368`](https://doi.org/10.5281/zenodo.24569368) · *PDF:* [`paper/sparse_temporal_latching_preprint.pdf`](paper/sparse_temporal_latching_preprint.pdf) · *Full Report:* [`REPORT.md`](REPORT.md) · *Companion LLM Paper:* [`10.5281/zenodo.24520830`](https://doi.org/10.5281/zenodo.24520830)
 
 ![X-Ray Silent-Drift Monitor & Step-12 SAE Early-Abort Rescue](figures/showcase_xray_rescue.gif)
 
@@ -68,6 +68,18 @@ sparse-temporal-latching/
 ├── figures/               # 300-DPI PNG figures
 ├── paper/                 # Two-column Typst PDF preprint + self-contained arXiv LaTeX bundle
 └── tests/                 # Unit tests covering standardizer, JumpReLU STE grads, hooks & metrics
+```
+
+## Citation
+
+```bibtex
+@article{gaskins2026sparsetemporallatching,
+  title   = {Sparse Temporal Latching: Preventing Long-Horizon Identity and Physics Drift in Video Diffusion Transformers via Subject-Routed SAE Circuit Breakers},
+  author  = {Gaskins, Daniel},
+  year    = {2026},
+  doi     = {10.5281/zenodo.24569368},
+  url     = {https://danielgaskins.com/sparse-temporal-latching.html}
+}
 ```
 
 ## License

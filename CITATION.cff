@@ -3,7 +3,8 @@ message: "If you use this benchmark, spatiotemporal JumpReLU SAE checkpoint, or 
 title: "Sparse Temporal Latching: Preventing Long-Horizon Identity and Physics Drift in Video Diffusion Transformers via Subject-Routed SAE Circuit Breakers"
 type: software
 version: 1.0.0
-date-released: "2026-11-25"
+doi: 10.5281/zenodo.24569368
+date-released: "2026-11-26"
 license: MIT
 url: "https://danielgaskins.com/sparse-temporal-latching.html"
 repository-code: "https://github.com/danielgaskins/sparse-temporal-latching"
