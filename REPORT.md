@@ -2,8 +2,8 @@
 
 **Author:** [Daniel Gaskins](https://danielgaskins.com/) (`hello@danielgaskins.com`)  
 **Model Backbone:** `Lightricks/LTX-Video-0.9.5` (28-layer 3D Video DiT, $d = 2048$, causal $32 \times 32 \times 8$ Video-VAE)  
-**Preprint PDF:** [`paper/sparse_temporal_latching_preprint.pdf`](paper/sparse_temporal_latching_preprint.pdf) · **Zenodo DOI:** [`10.5281/zenodo.24569368`](https://doi.org/10.5281/zenodo.24569368) · **arXiv Source:** [`paper/sparse_temporal_latching_arxiv_source.tar.gz`](paper/sparse_temporal_latching_arxiv_source.tar.gz)  
-**Sibling Paper (LLMs / Agent Safety):** [*Mechanistic Debugging of Agentic Sabotage and Unfaithful Chain-of-Thought*](https://doi.org/10.5281/zenodo.24520830) (`doi:10.5281/zenodo.24520830`)
+**Preprint PDF:** [`paper/sparse_temporal_latching_preprint.pdf`](paper/sparse_temporal_latching_preprint.pdf) · **Zenodo DOI:** [`10.5281/zenodo.24596273`](https://doi.org/10.5281/zenodo.24596273) · **arXiv Source:** [`paper/sparse_temporal_latching_arxiv_source.tar.gz`](paper/sparse_temporal_latching_arxiv_source.tar.gz)  
+**Sibling Paper (LLMs / Agent Safety):** [*Mechanistic Debugging of Agentic Sabotage and Unfaithful Chain-of-Thought*](https://doi.org/10.5281/zenodo.24596272) (`doi:10.5281/zenodo.24596272`)
 
 ---
 

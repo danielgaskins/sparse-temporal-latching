@@ -24,7 +24,7 @@
       *#link("https://danielgaskins.com/")[Daniel Gaskins]*\
       #text(size: 8.8pt, fill: rgb("#4b5563"))[Independent Researcher · #link("https://danielgaskins.com/")[`danielgaskins.com`] · #link("mailto:hello@danielgaskins.com")[`hello@danielgaskins.com`]\
       Code: #link("https://github.com/danielgaskins/sparse-temporal-latching")[`github.com/danielgaskins/sparse-temporal-latching`] · Case Study: #link("https://danielgaskins.com/sparse-temporal-latching.html")[`danielgaskins.com/sparse-temporal-latching.html`]\
-      DOI: #link("https://doi.org/10.5281/zenodo.24569368")[`doi:10.5281/zenodo.24569368`] · Companion LLM Paper: #link("https://doi.org/10.5281/zenodo.24520830")[`doi:10.5281/zenodo.24520830`]]
+      DOI: #link("https://doi.org/10.5281/zenodo.24596273")[`doi:10.5281/zenodo.24596273`] · Companion LLM Paper: #link("https://doi.org/10.5281/zenodo.24596272")[`doi:10.5281/zenodo.24596272`]]
     ]
     #v(0.45em)
   ]
@@ -234,7 +234,7 @@ Our experiments evaluate `Lightricks/LTX-Video-0.9.5` (2B 3D DiT) on a single 24
 - Cassano et al. (2026). *orthSAE: Orthogonal Sparse Autoencoders for Diffusion Models*. #link("https://arxiv.org/abs/2606.31699")[arXiv:2606.31699].
 - Chen et al. (2024). *StreamingT2V: Consistent, Dynamic, and Extendable Long Video Generation from Text*. #link("https://arxiv.org/abs/2403.14773")[arXiv:2403.14773] / #link("https://arxiv.org/abs/2407.01392")[arXiv:2407.01392].
 - Cywiński & Deja (2025). *SAeUron: Interpretable Concept Unlearning in Diffusion Models with Sparse Autoencoders*. ICML 2025, #link("https://arxiv.org/abs/2501.18052")[arXiv:2501.18052].
-- Gaskins, D. (2026). *Mechanistic Debugging of Agentic Sabotage and Unfaithful Chain-of-Thought: Sparse Autoencoder Circuits, Silent Commitment & Probe-Gated Circuit Breakers*. #link("https://doi.org/10.5281/zenodo.24520830")[doi:10.5281/zenodo.24520830].
+- Gaskins, D. (2026). *Mechanistic Debugging of Agentic Sabotage and Unfaithful Chain-of-Thought: Sparse Autoencoder Circuits, Silent Commitment & Probe-Gated Circuit Breakers*. #link("https://doi.org/10.5281/zenodo.24596272")[doi:10.5281/zenodo.24596272].
 - HaCohen et al. (2024). *LTX-Video: Realtime Video Latent Diffusion*. Lightricks, #link("https://arxiv.org/abs/2501.00103")[arXiv:2501.00103].
 - Huang et al. (2024). *VBench: Comprehensive Benchmark Suite for Video Generative Models*. CVPR 2024, #link("https://arxiv.org/abs/2311.17982")[arXiv:2311.17982].
 - Hyung et al. (2025). *Spatiotemporal Skip Guidance for Enhanced Video Diffusion Sampling (STG)*. CVPR 2025, #link("https://arxiv.org/abs/2411.18664")[arXiv:2411.18664].
