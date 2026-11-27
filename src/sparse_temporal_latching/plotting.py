@@ -132,11 +132,11 @@ def render_all_figures(results_dir: str | Path, figures_dir: str | Path) -> list
         palette = {
             "unsteered": ("#495057", "o", "Unsteered Extend"),
             "stg_medium": ("#f08c00", "s", "Always-On STG (1.5)"),
-            "stg_high": ("#e03131", "v", "Always-On High STG (3.2 — Motion Cliff)"),
+            "stg_high": ("#e03131", "v", "Always-On High STG (3.2, Motion Cliff)"),
             "always_dense": ("#7048e8", "D", "Always-On Dense Steer"),
             "closed_dense": ("#1c7ed6", "^", "Closed-Loop Dense Breaker"),
-            "closed_sae_sharp": ("#0ca678", "P", "Closed-Loop 16k SAE — Sharp Mask (CharID #1)"),
-            "closed_sae": ("#2b8a3e", "*", "Closed-Loop 16k SAE — Smooth Ramp (Shear-Free)"),
+            "closed_sae_sharp": ("#0ca678", "P", "Closed-Loop 16k SAE: Sharp Mask (CharID #1)"),
+            "closed_sae": ("#2b8a3e", "*", "Closed-Loop 16k SAE: Smooth Ramp (Shear-Free)"),
         }
         # Connect STG trajectory to highlight the Motion-Freezing Cliff
         stg_pts = [ps[k] for k in ("unsteered", "stg_medium", "stg_high") if k in ps]
@@ -157,8 +157,8 @@ def render_all_figures(results_dir: str | Path, figures_dir: str | Path) -> list
             ax1.set_ylim(min(all_y) - 0.62 * y_span, max(all_y) + 0.16 * y_span)
             x_span = max(0.20, max(all_x) - min(all_x))
             ax1.set_xlim(max(0.0, min(all_x) - 0.14 * x_span), max(all_x) + 0.16 * x_span)
-        ax1.set_xlabel("Dynamic Motion Degree — RAFT Optical Flow (px/frame) ↑")
-        ax1.set_ylabel("Long-Horizon Subject Consistency — Chunk-3 DINOv2 ↑")
+        ax1.set_xlabel("Dynamic Motion Degree: RAFT Optical Flow (px/frame) ↑")
+        ax1.set_ylabel("Long-Horizon Subject Consistency: Chunk-3 DINOv2 ↑")
         ax1.set_title("(A) Consistency–Dynamism Pareto Frontier (Chunk 3 / ~169 Frames)")
         ax1.grid(alpha=0.25)
         ax1.legend(loc="lower left", fontsize=7.1, framealpha=0.93)

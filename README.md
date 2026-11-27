@@ -84,4 +84,4 @@ sparse-temporal-latching/
 
 ## License
 
-MIT License — see [`LICENSE`](LICENSE) and [`CITATION.cff`](CITATION.cff).
+MIT License; see [`LICENSE`](LICENSE) and [`CITATION.cff`](CITATION.cff).
