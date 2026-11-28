@@ -2,12 +2,13 @@
 
 [![Case Study](https://img.shields.io/badge/Case_Study-danielgaskins.com-8cbf24.svg)](https://danielgaskins.com/sparse-temporal-latching.html)
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/sparse_temporal_latching_preprint.pdf)
+[![YouTube Overview](https://img.shields.io/badge/YouTube-8m_Overview-ff0000.svg)](https://youtu.be/hLvGv44Wbgo)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24596273.svg)](https://doi.org/10.5281/zenodo.24596273)
 [![arXiv Source](https://img.shields.io/badge/arXiv-LaTeX_Bundle-b31b1b.svg)](paper/sparse_temporal_latching_arxiv_source.tar.gz)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **Preventing Long-Horizon Identity and Physics Drift in Video Diffusion Transformers via Subject-Routed SAE Circuit Breakers**  
-*Author:* [Daniel Gaskins](https://danielgaskins.com/) · *Interactive Video Case Study:* [danielgaskins.com/sparse-temporal-latching.html](https://danielgaskins.com/sparse-temporal-latching.html) · *Preprint & Archive DOI:* [`10.5281/zenodo.24596273`](https://doi.org/10.5281/zenodo.24596273) · *PDF:* [`paper/sparse_temporal_latching_preprint.pdf`](paper/sparse_temporal_latching_preprint.pdf) · *Full Report:* [`REPORT.md`](REPORT.md) · *Companion LLM Paper:* [`10.5281/zenodo.24596272`](https://doi.org/10.5281/zenodo.24596272)
+*Author:* [Daniel Gaskins](https://danielgaskins.com/) · *Interactive Video Case Study:* [danielgaskins.com/sparse-temporal-latching.html](https://danielgaskins.com/sparse-temporal-latching.html) · *Video Overview (8:02):* [Watch on YouTube](https://youtu.be/hLvGv44Wbgo) · *Preprint & Archive DOI:* [`10.5281/zenodo.24596273`](https://doi.org/10.5281/zenodo.24596273) · *PDF:* [`paper/sparse_temporal_latching_preprint.pdf`](paper/sparse_temporal_latching_preprint.pdf) · *Full Report:* [`REPORT.md`](REPORT.md) · *Companion LLM Paper:* [`10.5281/zenodo.24596272`](https://doi.org/10.5281/zenodo.24596272)
 
 ![X-Ray Silent-Drift Monitor & Step-12 SAE Early-Abort Rescue](figures/showcase_xray_rescue.gif)
 

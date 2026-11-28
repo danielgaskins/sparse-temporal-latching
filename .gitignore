@@ -25,3 +25,4 @@ rollouts/
 !paper/*_arxiv_source.tar.gz
 !figures/**/*.png
 !results/**/*.json
+videos/
